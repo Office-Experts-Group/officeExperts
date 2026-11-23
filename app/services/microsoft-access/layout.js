@@ -1,45 +1,58 @@
-import React from "react";
+// /app/services/microsoft-access/layout.js
+// Metadata for the Microsoft Access hub (formerly the accessexperts.com.au
+// home page). Every value reads from the constants below.
+
+const PAGE_URL = "https://www.officeexperts.com.au/services/microsoft-access";
+const PAGE_TITLE = "Microsoft Access Database Consultants | Office Experts";
+const PAGE_DESCRIPTION =
+  "Microsoft Access database consultants Australia-wide. We design, build, fix, upgrade and support Access databases, and move your data to SQL Server or Azure.";
+const PAGE_KEYWORDS = [
+  "Microsoft Access database consulting",
+  "Microsoft Access consultants",
+  "Access database developers",
+  "Access database design and development",
+  "Access database support",
+  "Access to SQL Server",
+  "Access database repair",
+  "Microsoft Access experts Australia",
+];
+const SITE_NAME = "Office Experts";
+const TWITTER_HANDLE = "@OfficeExpertsG1";
+const OG_IMAGE = "/logo.png"; // confirm it exists in OE /public
 
 export const metadata = {
-  // Basic metadata
-  title: "Microsoft Access Services | Office Experts Group",
-  description:
-    "Professional Microsoft Access database consulting and development services across Australia. Specialising in custom database solutions, cloud integration, and business automation.",
-
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  keywords: PAGE_KEYWORDS,
   alternates: {
-    canonical: "https://www.accessexperts.com.au",
+    canonical: PAGE_URL,
   },
-
-  // OpenGraph
   openGraph: {
-    title: "Microsoft Access Services | Office Experts Group",
-    description:
-      "Professional Microsoft Access database consulting and development services across Australia. Specialising in custom database solutions, cloud integration, and business automation.",
-    url: "https://www.accessexperts.com.au",
-    siteName: "Office Experts Group",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
+    siteName: SITE_NAME,
     images: [
       {
-        url: "/logo.png",
+        url: OG_IMAGE,
         width: 1200,
-        height: 630,
-        alt: "Office Experts Group Logo",
+        height: 620,
+        alt: `${SITE_NAME} logo`,
       },
     ],
     locale: "en-AU",
     type: "website",
   },
-
-  // Twitter Card
   twitter: {
     card: "summary_large_image",
-    site: "@OfficeExpertsG1",
-    title: "Microsoft Access Services | Office Experts Group",
-    description:
-      "Professional Microsoft Access database consulting and development services across Australia. Specialising in custom database solutions, cloud integration, and business automation.",
-    images: ["/logo.png"],
+    site: TWITTER_HANDLE,
+    creator: TWITTER_HANDLE,
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
-export default function RootLayout({ children }) {
-  return <>{children}</>;
+export default function MicrosoftAccessLayout({ children }) {
+  return children;
 }

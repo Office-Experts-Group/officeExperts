@@ -1,0 +1,283 @@
+// /styles/accessServices.module.scss
+@use "./globals" as *;
+
+.accessServices {
+  background: $white;
+  padding: 7rem $gutter;
+  scroll-margin-top: $scroll-offset;
+
+  @include belowDesktop {
+    padding: 5rem $mobGutter;
+  }
+  @include phone {
+    padding: 4rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  @include eyebrow;
+}
+
+.heading {
+  margin: 0 0 1rem;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.intro {
+  margin: 0;
+  @include lede;
+}
+
+// ── Bento ────────────────────────────────────────────────────────────────────
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border-radius: $radius;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: $shadow-card-hover;
+    }
+  }
+  @include phone {
+    padding: 1.4rem;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  @include card-title;
+}
+
+.text {
+  margin: 0;
+  @include small-text;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.4rem;
+}
+
+.link {
+  @include arrow-link;
+}
+
+.art svg,
+.featureArt svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+// ── Feature tile (dark, two rows tall on desktop) ───────────────────────────
+.featureTile {
+  grid-column: span 3;
+  grid-row: span 2;
+  justify-content: space-between;
+  background: $dark-bg;
+
+  .title {
+    @include card-title(lg, $white);
+  }
+  .text {
+    color: $white-75;
+  }
+  .link {
+    margin-top: 0.6rem;
+    color: $accent-on-dark;
+  }
+
+  @include belowDesktop {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  @include mobile {
+    grid-column: span 1;
+  }
+}
+
+.featureArt {
+  max-width: 460px;
+}
+
+.listLabel {
+  margin: 0.6rem 0 0;
+  @include label($accent-on-dark);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    @include small-text($white-88);
+  }
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    color: $accent-on-dark;
+  }
+
+  @include phone {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// ── Wide tiles: art beside the text ─────────────────────────────────────────
+.wideTile {
+  grid-column: span 3;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.75rem;
+
+  .art {
+    flex: 0 0 40%;
+    max-width: 230px;
+  }
+
+  @include belowDesktop {
+    grid-column: span 2;
+  }
+  @include mobile {
+    grid-column: span 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+
+    .art {
+      flex: none;
+      max-width: 220px;
+    }
+  }
+}
+
+// ── Small tiles: art above the text ─────────────────────────────────────────
+.smallTile {
+  grid-column: span 2;
+
+  .art {
+    max-width: 220px;
+  }
+
+  @include belowDesktop {
+    grid-column: span 1;
+
+    // The third small tile fills its row on tablets, art beside text
+    &:nth-child(6) {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.75rem;
+
+      .art {
+        flex: 0 0 34%;
+      }
+    }
+  }
+  @include mobile {
+    &:nth-child(6) {
+      grid-column: span 1;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.5rem;
+
+      .art {
+        flex: none;
+      }
+    }
+  }
+}
+
+// ── Tones ────────────────────────────────────────────────────────────────────
+.lightTile {
+  background: $light-bg;
+  border: 1px solid $line;
+}
+
+.accentTile {
+  background: $accent;
+
+  .title {
+    color: $white;
+  }
+  .text {
+    color: $white-88;
+  }
+  .link {
+    color: $white;
+  }
+}
+
+.darkTile {
+  background: $dark-bg;
+
+  .title {
+    color: $white;
+  }
+  .text {
+    color: $white-75;
+  }
+  .link {
+    color: $accent-on-dark;
+  }
+}

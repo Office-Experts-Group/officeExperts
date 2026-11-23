@@ -1,0 +1,443 @@
+// /styles/accessHeroStory.module.scss
+// Colours and type for AccessHeroStory. Every position, opacity and text value
+// is set by sceneAt(t) in accessHeroStoryScene.js, so nothing here moves.
+// Sits directly on the dark hero background: no panel, border or fill of its own.
+@use "./globals" as *;
+
+$err-on-dark: #f08a8a; // error tint for lines and text on $dark-bg (no token)
+
+.story {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+// ── Caption bar ──────────────────────────────────────────────────────────────
+.captions {
+  display: grid;
+  min-height: 2.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.caption {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: $white-88;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+
+  &[data-on="true"] {
+    opacity: 1;
+  }
+}
+
+.tag {
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: $radius-pill;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: $white-08;
+  color: $white-75;
+
+  .caption[data-tone="error"] & {
+    background: rgba(197, 48, 48, 0.22);
+    color: $err-on-dark;
+  }
+  .caption[data-tone="accent"] & {
+    background: rgba(111, 195, 232, 0.16);
+    color: $accent-on-dark;
+  }
+  .caption[data-tone="success"] & {
+    background: rgba(14, 170, 14, 0.18);
+    color: #7fdc7f;
+  }
+}
+
+.stage {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+// ── Gradient stops ───────────────────────────────────────────────────────────
+.stopWhite {
+  stop-color: $white;
+}
+.stopError {
+  stop-color: $error;
+}
+.stopAccent {
+  stop-color: $accent;
+}
+.stopBright {
+  stop-color: $accent-on-dark;
+}
+.stopMid {
+  stop-color: $dark-mid;
+}
+.stopSurface {
+  stop-color: #22374b;
+}
+
+.dot {
+  fill: $white-18;
+}
+
+// ── Window ───────────────────────────────────────────────────────────────────
+.win {
+  fill: $dark-surface;
+  stroke: $white-12;
+  stroke-width: 1.2;
+}
+.winRule {
+  fill: none;
+  stroke: $white-12;
+  stroke-width: 1;
+}
+.winDot {
+  fill: $white-18;
+}
+.winTitle {
+  font-size: 14px;
+  font-weight: 700;
+  fill: $white-75;
+}
+.dim {
+  fill: $dark-bg;
+}
+
+.check {
+  fill: rgba(14, 170, 14, 0.16);
+}
+.checkTick {
+  fill: none;
+  stroke: #7fdc7f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.checkText {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #7fdc7f;
+}
+
+.navActive {
+  fill: rgba(111, 195, 232, 0.14);
+}
+.navGlyph {
+  fill: none;
+  stroke: $white-55;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.navText {
+  font-size: 14px;
+  fill: $white-65;
+}
+.navTextOn {
+  font-size: 14px;
+  font-weight: 700;
+  fill: $accent-on-dark;
+}
+
+.formTitle {
+  font-size: 15px;
+  font-weight: 700;
+  fill: $white;
+}
+.fieldLabel {
+  font-size: 14px;
+  fill: $white-55;
+}
+.field {
+  fill: $dark-mid;
+  stroke: $white-12;
+}
+.fieldText {
+  font-size: 14px;
+  fill: $white-90;
+}
+
+.saved {
+  fill: $success;
+}
+.savedTick {
+  fill: none;
+  stroke: $white;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.savedText {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #7fdc7f;
+}
+
+.grid {
+  fill: $dark-mid;
+  stroke: $white-12;
+}
+.gridLine {
+  fill: none;
+  stroke: $white-08;
+}
+.gridHead {
+  font-size: 14px;
+  font-weight: 700;
+  fill: $white-65;
+}
+.gridBar {
+  fill: $white-18;
+}
+
+.linkedGlyph {
+  fill: none;
+  stroke: $accent-on-dark;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.linkedText {
+  font-size: 14px;
+  font-weight: 700;
+  fill: $white-88;
+}
+
+.cut {
+  fill: none;
+  stroke: $accent-on-dark;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+.cutChip {
+  fill: $accent;
+}
+.cutText {
+  font-size: 14px;
+  font-weight: 700;
+  fill: $white;
+}
+
+.statusText {
+  font-size: 14px;
+  fill: $white-65;
+}
+.statusValue {
+  font-size: 14px;
+  font-weight: 700;
+  fill: $white-88;
+}
+.track {
+  fill: $white-08;
+}
+.trackFill {
+  fill: $accent-on-dark;
+}
+.trackWarn {
+  fill: $error;
+}
+
+.endLabel {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  fill: $accent-on-dark;
+}
+
+// ── Files ────────────────────────────────────────────────────────────────────
+.file {
+  fill: $dark-mid;
+  stroke: $white-35;
+  stroke-width: 1.2;
+}
+.fileFold {
+  fill: none;
+  stroke: $white-35;
+  stroke-width: 1.2;
+}
+.fileBadge {
+  fill: $accent-dark;
+}
+.fileBadgeText {
+  font-size: 14px;
+  font-weight: 800;
+  fill: $white;
+}
+.fileLabel {
+  font-size: 14px;
+  fill: $white-75;
+}
+.warnDot {
+  fill: $error;
+}
+.warnText {
+  font-size: 14px;
+  font-weight: 800;
+  fill: $white;
+}
+
+// ── Server ───────────────────────────────────────────────────────────────────
+.cylBody {
+  stroke: $white-18;
+  stroke-width: 1.2;
+}
+.cylTop {
+  fill: #22374b;
+  stroke: $white-35;
+  stroke-width: 1.2;
+}
+.cylBand {
+  fill: none;
+  stroke: $white-18;
+  stroke-width: 1.2;
+}
+.cylTitle {
+  font-size: 16px;
+  font-weight: 800;
+  fill: $white;
+}
+.cylText {
+  font-size: 14px;
+  fill: $white-75;
+}
+.ring {
+  fill: none;
+  stroke: $accent-on-dark;
+  stroke-width: 1.5;
+}
+
+.speedChip {
+  fill: $dark-surface;
+  stroke: $white-12;
+}
+.speedLabel {
+  font-size: 14px;
+  fill: $white-65;
+}
+.speedValue {
+  font-size: 15px;
+  font-weight: 800;
+  fill: $accent-on-dark;
+}
+
+// ── Lines and pulses ─────────────────────────────────────────────────────────
+.wire {
+  fill: none;
+  stroke: $white-35;
+  stroke-width: 1.6;
+}
+.wireBroken {
+  fill: none;
+  stroke: $err-on-dark;
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+}
+.wireTag {
+  fill: $dark-surface;
+  stroke: $white-18;
+}
+.wireTagText {
+  font-size: 14px;
+  font-weight: 700;
+  fill: $white-75;
+}
+.link,
+.cloudLink {
+  fill: none;
+  stroke: $accent-on-dark;
+  stroke-width: 1.8;
+}
+.pulse {
+  fill: $white;
+}
+
+// ── People ───────────────────────────────────────────────────────────────────
+.avatar {
+  fill: $dark-surface;
+  stroke: $white-35;
+  stroke-width: 1.2;
+}
+.avatarGlyph {
+  fill: none;
+  stroke: $white-75;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.userLabel {
+  font-size: 14px;
+  font-weight: 700;
+  fill: $white-75;
+}
+
+// ── Pop-ups ──────────────────────────────────────────────────────────────────
+.toast {
+  fill: $error;
+}
+.toastText {
+  font-size: 14px;
+  font-weight: 700;
+  fill: $white;
+}
+
+// ── Live report ──────────────────────────────────────────────────────────────
+.dashCard {
+  fill: $dark-surface;
+  stroke: $white-12;
+}
+.dashTitle {
+  font-size: 14px;
+  font-weight: 700;
+  fill: $white;
+}
+.dashLabel {
+  font-size: 14px;
+  fill: $white-55;
+}
+.dashValue {
+  font-size: 28px;
+  font-weight: 800;
+  fill: $accent-on-dark;
+}
+.live {
+  fill: $success;
+}
+.bar {
+  fill: rgba(111, 195, 232, 0.45);
+}
+.barLast {
+  fill: $accent-on-dark;
+}
+.axis {
+  fill: none;
+  stroke: $white-18;
+}
+.trend {
+  fill: none;
+  stroke: $white;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+// ── Analysis sweep ───────────────────────────────────────────────────────────
+.scanLine {
+  fill: none;
+  stroke: $accent-on-dark;
+  stroke-width: 1.5;
+}
+
+// Small labels drop out on phones, where they would render too small to read
+.minor {
+  @include phone {
+    display: none;
+  }
+}

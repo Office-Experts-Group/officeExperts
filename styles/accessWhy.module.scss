@@ -1,0 +1,260 @@
+// /styles/accessWhy.module.scss
+@use "./globals" as *;
+
+.accessWhy {
+  background: $dark-bg;
+  color: $white;
+  padding: 7rem $gutter;
+
+  @include belowDesktop {
+    padding: 5rem $mobGutter;
+  }
+  @include phone {
+    padding: 4rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  @include eyebrow-on-dark;
+}
+
+.heading {
+  margin: 0 0 1rem;
+  @include heading-section-on-dark;
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.intro {
+  margin: 0;
+  @include lede($white-75);
+}
+
+// ── Bento ────────────────────────────────────────────────────────────────────
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border-radius: $radius;
+  background: $dark-surface;
+  border: 1px solid $white-08;
+
+  @include phone {
+    padding: 1.4rem;
+  }
+}
+
+.art {
+  margin-bottom: 0.75rem;
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  @include card-title(md, $white);
+}
+
+.text {
+  margin: 0;
+  @include small-text($white-75);
+}
+
+.link {
+  @include arrow-link($accent-on-dark);
+}
+
+// ── Placement ────────────────────────────────────────────────────────────────
+.specialists,
+.honest {
+  grid-column: span 2;
+
+  @include belowDesktop {
+    grid-column: span 1;
+  }
+}
+
+.stack {
+  grid-column: span 4;
+}
+
+.reach {
+  grid-column: span 3;
+}
+
+.stack,
+.reach {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.75rem;
+
+  .art {
+    flex: 0 0 40%;
+    margin-bottom: 0;
+  }
+
+  @include belowDesktop {
+    grid-column: span 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+
+    .art {
+      flex: none;
+      margin-bottom: 0.75rem;
+    }
+  }
+}
+
+.ways {
+  grid-column: span 4;
+  gap: 1.25rem;
+
+  @include belowDesktop {
+    grid-column: span 2;
+  }
+  @include mobile {
+    grid-column: span 1;
+  }
+}
+
+.wayList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.1rem;
+  border-radius: 1rem;
+  background: $dark-mid;
+}
+
+.wayIcon svg {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.wayTitle {
+  margin-top: 0.4rem;
+  @include card-title(sm, $white);
+}
+
+.wayText {
+  @include small-text($white-65);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.chip {
+  padding: 0.4rem 0.85rem;
+  border-radius: $radius-pill;
+  border: 1px solid $white-18;
+  color: $white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    background: $white-08;
+    border-color: $accent-on-dark;
+  }
+}
+
+// ── Closing accent tile ──────────────────────────────────────────────────────
+.ctaTile {
+  grid-column: span 3;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  background: $accent;
+  border-color: transparent;
+
+  a {
+    background: $white;
+    color: $accent;
+  }
+
+  @include belowDesktop {
+    grid-column: span 2;
+  }
+  @include mobile {
+    grid-column: span 1;
+  }
+}
+
+.ctaTitle {
+  margin: 0;
+  @include card-title(lg, $white);
+}
+
+.ctaText {
+  margin: 0 0 0.5rem;
+  max-width: 32rem;
+  @include body-text($white-88);
+}
