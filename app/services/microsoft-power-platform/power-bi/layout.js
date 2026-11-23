@@ -5,12 +5,7 @@ const PAGE_URL =
 const PAGE_TITLE = "Microsoft Power BI Services | Office Experts";
 const PAGE_DESCRIPTION =
   "Power BI consultants across Australia. Custom dashboards, data modelling, security and training, with fixed quotes or hourly rates and support after launch.";
-const PAGE_KEYWORDS = [
-  "Power BI dashboard development Australia",
-  "Microsoft Power BI services",
-  "Power BI consultants Australia",
-  "Power BI reporting and analytics",
-];
+const PAGE_KEYWORDS = ["Power BI dashboard development Australia"];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";
 const OG_IMAGE = "/logo.png"; // confirm it exists in OE /public
@@ -45,7 +40,6 @@ export const metadata = {
     creator: TWITTER_HANDLE,
     images: [OG_IMAGE],
   },
-  alternates: { canonical: PAGE_URL },
 };
 
 export default function PowerBiLayout({ children }) {

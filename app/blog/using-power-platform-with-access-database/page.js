@@ -1059,7 +1059,7 @@ export default function UsingPowerPlatformWithAccessDatabasePage() {
               <p>
                 Not sure where yours fits? Our{" "}
                 <a
-                  href="https://www.accessexperts.com.au/access-azure-cloud-based-solutions"
+                  href="/services/microsoft-access/access-azure-cloud-based-solutions"
                   className={styles.inlineLink}
                 >
                   Access cloud and Azure solutions
@@ -1365,7 +1365,7 @@ export default function UsingPowerPlatformWithAccessDatabasePage() {
               <p>
                 If your database is slow or has grown messy, tidy it first. Our{" "}
                 <a
-                  href="https://www.accessexperts.com.au/access-database-optimisation-and-repair"
+                  href="/services/microsoft-access/access-database-optimisation-and-repair"
                   className={styles.inlineLink}
                 >
                   Access database optimisation and repair
@@ -1582,7 +1582,7 @@ export default function UsingPowerPlatformWithAccessDatabasePage() {
                       keep things comfortable, which is a key reason to run a
                       pilot first. If performance is already a concern, our{" "}
                       <a
-                        href="https://www.accessexperts.com.au/access-database-optimisation-and-repair"
+                        href="/services/microsoft-access/access-database-optimisation-and-repair"
                         className={styles.inlineLink}
                       >
                         Access database optimisation and repair

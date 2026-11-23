@@ -16,19 +16,19 @@ const signals = [
 // Specialist articles on Access Experts that go deeper on each signal above
 const reading = [
   {
-    href: `/services/microsoft-access/blog/2gb-access-database-limit`,
+    href: `/blog/2gb-access-database-limit`,
     text: "The 2GB Access database limit explained",
   },
   {
-    href: `/services/microsoft-access/blog/access-database-slow-performance`,
+    href: `/blog/access-database-slow-performance`,
     text: "Why your Access database is slow",
   },
   {
-    href: `/services/microsoft-access/blog/why-dropbox-fails-with-access-databases`,
+    href: `/blog/why-dropbox-fails-with-access-databases`,
     text: "Why Dropbox fails with Access databases",
   },
   {
-    href: `/services/microsoft-access/blog/your-access-database-needs-a-cloud-strategy`,
+    href: `/blog/your-access-database-needs-a-cloud-strategy`,
     text: "Your Access database needs a cloud strategy",
   },
 ];

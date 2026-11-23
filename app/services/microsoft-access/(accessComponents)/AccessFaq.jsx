@@ -35,7 +35,7 @@ const ACCESS_FAQS = [
     answer:
       "Yes, with the right setup. Running an Access file over a VPN or from a synced folder such as Dropbox or OneDrive often leads to corruption. Safer options include moving the data to Azure SQL, using a remote desktop service, or adding a web front end for staff on the road.",
     link: {
-      href: "https://www.accessexperts.com.au/blog/your-access-database-needs-a-cloud-strategy",
+      href: "/blog/your-access-database-needs-a-cloud-strategy",
       label: "Why your Access database needs a cloud strategy",
     },
   },
@@ -44,7 +44,7 @@ const ACCESS_FAQS = [
     answer:
       "Not directly. Access only runs on Windows, so Mac users usually run it through a Windows virtual machine or a remote desktop connection. If most of your team uses a Mac, a web front end may be a better long-term option.",
     link: {
-      href: "https://www.accessexperts.com.au/blog/microsoft-access-on-mac",
+      href: "/blog/microsoft-access-on-mac",
       label: "Using Microsoft Access on a Mac",
     },
   },

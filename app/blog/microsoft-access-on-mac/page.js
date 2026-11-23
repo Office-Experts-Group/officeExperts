@@ -72,8 +72,7 @@ const formatDate = (iso) =>
     timeZone: "Australia/Sydney",
   });
 
-// Sister-site Access pages stay absolute until the Access wave moves them
-const AE = "https://www.accessexperts.com.au";
+const AE = "/services/microsoft-access";
 
 // ───────────────────────── Small helpers ─────────────────────────
 const A = ({ href, children, rel }) => {
@@ -1007,10 +1006,8 @@ export default function AccessOnMacBlogPost() {
                 Access Runtime includes the main functionality most end users
                 need, such as viewing and editing data, running queries, using
                 forms and reports, and{" "}
-                <A href="/services/microsoft-excel/vba-macro-development">
-                  executing macros
-                </A>
-                . The limitation? You cannot modify the database design (tables,
+                <A href="/services/vba-macro-development">executing macros</A>.
+                The limitation? You cannot modify the database design (tables,
                 queries, forms or reports).
               </P>
               <div className={styles.canGrid}>

@@ -71,7 +71,7 @@ const AccessOnAzure = () => {
             <p className={styles.note}>
               Is the database already struggling with size, speed or remote
               access? Our article on{" "}
-              <Link href="/services/microsoft-access/blog/your-access-database-needs-a-cloud-strategy">
+              <Link href="/blog/your-access-database-needs-a-cloud-strategy">
                 why your Access database needs a cloud strategy
               </Link>{" "}
               covers the warning signs. If it is also stuck on an old version of

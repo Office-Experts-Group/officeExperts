@@ -37,12 +37,12 @@ const pathsWithDifferentCanonicals = new Set([
   "/services/microsoft-excel/upgrades-and-migration",
   "/services/microsoft-excel/vba-macro-development",
   // access
-  "/services/microsoft-access",
+  // "/services/microsoft-access",
   "/services/microsoft-access/3rd-party-product-integration",
   "/services/microsoft-access/access-azure-cloud-based-solutions",
   "/services/microsoft-access/access-online",
   "/services/microsoft-access/access-support",
-  "/services/microsoft-access/is-access-right-for-your-company",
+  // "/services/microsoft-access/is-access-right-for-your-company",
   "/services/microsoft-access/upgrades-and-migration",
   // power platform
   // "/services/microsoft-power-platform",

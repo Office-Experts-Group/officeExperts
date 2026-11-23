@@ -1296,7 +1296,7 @@ export const caseStudies = [
       },
       {
         label: "Upgrading with Access",
-        href: "/upgrades-and-migration",
+        href: "/services/upgrades-and-migration",
       },
     ],
   },

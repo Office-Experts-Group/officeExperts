@@ -163,13 +163,16 @@ export const platforms = [
     links: [
       {
         label: "Access upgrades and migration",
-        href: `${ACCESS}/upgrades-and-migration`,
+        href: `/services/upgrades-and-migration`,
       },
       {
         label: "Access repair and optimisation",
         href: `${ACCESS}/access-database-optimisation-and-repair`,
       },
-      { label: "Access support", href: `${ACCESS}/access-support` },
+      {
+        label: "Access support",
+        href: `/microsoft-support-and-training-australia`,
+      },
     ],
   },
   {
@@ -304,7 +307,7 @@ export const resilience = [
     text: "Old Access databases and Excel-based systems moved in stages to SQL Server or the cloud, so one failure does not take everything with it.",
     link: {
       label: "Access upgrades and migration",
-      href: `${ACCESS}/upgrades-and-migration`,
+      href: `/services/microsoft-access/upgrades-and-migration`,
     },
   },
 ];

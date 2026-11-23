@@ -83,10 +83,7 @@ const AccessDatabases = () => {
             Access is included in several Microsoft 365 business plans on
             Windows, so many clients already have it installed. If you're unsure
             which tool you need, our guide to{" "}
-            <Link
-              href={`/services/microsoft-access/blog/access-vs-excel`}
-              className={styles.link}
-            >
+            <Link href={`/blog/access-vs-excel`} className={styles.link}>
               Access vs Excel
             </Link>{" "}
             covers the differences.

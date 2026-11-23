@@ -45,7 +45,7 @@ const PBSV_FRESH_SOURCES = [
   { label: "Dataverse and Dynamics" },
   {
     label: "Access databases",
-    href: "/integrate-access-with-power-bi",
+    href: "/services/microsoft-access/integrate-access-with-power-bi",
   },
 ];
 

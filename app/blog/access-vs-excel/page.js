@@ -62,11 +62,8 @@ const MS_ACCESS_OR_EXCEL =
   "https://support.microsoft.com/en-us/excel/using-access-or-excel-to-manage-your-data";
 const MS_TOP_10 =
   "https://support.microsoft.com/en-us/excel/top-10-reasons-to-use-access-with-excel";
-const ACCESS_JUMPSTART =
-  "https://www.accessjumpstart.com/when-to-use-access-excel-or-both/";
-const AE_HOME = "https://www.accessexperts.com.au";
-const AE_2GB =
-  "https://www.accessexperts.com.au/blog/2gb-access-database-limit";
+const AE_HOME = "/services/microsoft-access";
+const AE_2GB = "/blog/2gb-access-database-limit";
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleDateString("en-AU", {
@@ -894,9 +891,7 @@ const AccessVsExcelBlogPost = () => {
                 Independent Access trainers make the same point. Once data
                 structures become more complex, with large datasets, many users
                 and related tables, the choice shifts towards Access rather than
-                Excel (see{" "}
-                <L href={ACCESS_JUMPSTART}>when to use Access, Excel or both</L>
-                ).
+                Excel.
               </P>
 
               <Callout Icon={IconInfo} label="Check your licence first">

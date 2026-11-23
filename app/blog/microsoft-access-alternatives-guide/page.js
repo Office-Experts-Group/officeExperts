@@ -59,7 +59,7 @@ const URL_POWER_BI =
 const URL_MIGRATION = "/services/upgrades-and-migration";
 const URL_DATABASE_DEV = "/services/database-development-and-solutions";
 const URL_OPTIMISE =
-  "https://www.accessexperts.com.au/access-database-optimisation-and-repair";
+  "/services/microsoft-access/access-database-optimisation-and-repair";
 const URL_BLOG_2GB = "/blog/2gb-access-database-limit";
 const URL_BLOG_CLOUD = "/blog/your-access-database-needs-a-cloud-strategy";
 const URL_BLOG_PLATFORM = "/blog/using-power-platform-with-access-database";

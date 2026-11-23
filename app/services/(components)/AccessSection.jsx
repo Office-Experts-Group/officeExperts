@@ -23,7 +23,7 @@ const rows = [
   },
   {
     name: "Azure cloud solutions",
-    href: "/services/microsoft-access/access-azure-cloud-based-solutions",
+    href: "/services/cloud-based-solutions-with-azure",
     helps: "Reaching your database from anywhere.",
   },
   {
@@ -38,7 +38,7 @@ const rows = [
   },
   {
     name: "3rd party product integration",
-    href: "/services/microsoft-access/3rd-party-application-or-office-integration",
+    href: "/services/3rd-party-application-or-office-integration",
     helps: "Connecting Access to the other tools you use.",
   },
   {

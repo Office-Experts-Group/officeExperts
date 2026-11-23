@@ -110,10 +110,7 @@ const AccessFit = () => {
               >
                 Is Access right for your company? <ArrowIcon />
               </Link>
-              <a
-                href="https://www.accessexperts.com.au/blog/access-vs-excel"
-                className={styles.link}
-              >
+              <a href="/blog/access-vs-excel" className={styles.link}>
                 Access or Excel? <ArrowIcon />
               </a>
             </div>

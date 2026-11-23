@@ -46,7 +46,7 @@ const ACCESS_SIGNS = [
       <>
         Running Access over a VPN, or from a synced folder like Dropbox or
         OneDrive, risks corrupting your data.{" "}
-        <a href="https://www.accessexperts.com.au/blog/why-dropbox-fails-with-access-databases">
+        <a href="/blog/why-dropbox-fails-with-access-databases">
           Why cloud sync folders and Access don’t mix
         </a>
         .

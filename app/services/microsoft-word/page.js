@@ -32,6 +32,12 @@ import { testimonials } from "@/testimonials";
 
 import faqSchema from "./wordFaqs/homeSchema";
 
+import {
+  generateProfessionalServiceSchema,
+  generateOrganizationSchema,
+  generateWebSiteSchema,
+} from "@/utils/schemaGenerators";
+
 const DESCRIPTION =
   "Our Word Experts team has Australia's leading Microsoft Word designers and developers. Australia-wide senior consultants with 25+ years of experience.";
 const TITLE = "Microsoft Word Consultants & Designers | Office Experts";
@@ -72,6 +78,9 @@ export const metadata = {
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
+    generateProfessionalServiceSchema(),
+    generateOrganizationSchema(),
+    generateWebSiteSchema(),
     {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,

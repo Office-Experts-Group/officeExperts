@@ -31,7 +31,7 @@ const CaseStudyRow = ({ study, reverse = false }) => {
 
       <div className={styles.rowBody}>
         <span className={styles.industry}>{industry}</span>
-        <h2 className={styles.rowTitle}>{title}</h2>
+        <h3 className={styles.rowTitle}>{title}</h3>
         <p className={styles.rowSummary}>{summary}</p>
 
         {/* Full results list — the row format has room to show every outcome */}

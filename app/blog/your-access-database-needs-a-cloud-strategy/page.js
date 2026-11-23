@@ -64,7 +64,7 @@ const formatDate = (iso) =>
     timeZone: "Australia/Sydney",
   });
 
-const AE = "https://www.accessexperts.com.au";
+const AE = "/services/microsoft-access";
 
 const TOC = [
   ["intro", "Introduction"],

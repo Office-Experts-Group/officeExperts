@@ -43,13 +43,13 @@ const IARC_STACK = [
   {
     name: "SharePoint",
     text: "Share lists and documents with the team and keep Access working alongside them.",
-    href: "/services/microsoft-access/access-online",
+    href: "/services/online-solutions",
     Icon: IarcSharepointIcon,
   },
   {
     name: "Azure",
     text: "Host your data and apps in the cloud so people can work from anywhere.",
-    href: "/services/microsoft-access/access-azure-cloud-based-solutions",
+    href: "/services/cloud-based-solutions-with-azure",
     Icon: IarcCloudIcon,
   },
   {

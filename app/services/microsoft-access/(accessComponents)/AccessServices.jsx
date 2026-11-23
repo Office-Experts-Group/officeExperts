@@ -98,7 +98,7 @@ const ACCESS_SERVICES = [
     text: "Link Access to your accounting package, CRM, Office apps or other systems, or extend what they can do.",
     links: [
       {
-        href: "/services/microsoft-access/3rd-party-application-or-office-integration",
+        href: "/services/3rd-party-application-or-office-integration",
         label: "Product integration",
       },
     ],

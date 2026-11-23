@@ -143,7 +143,7 @@ const Page = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <ServiceHero
-        title={"FAQ'S"}
+        title={"Frequently Asked Questions"}
         altDesk={"Question mark"}
         altMob={"Question mark"}
         desktopImage={faq}

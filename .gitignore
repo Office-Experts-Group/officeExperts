@@ -43,6 +43,10 @@ genAiFindings.md
 internal-linking.md
 auditContent.mjs
 content-audit.csv
+content-audit-links.csv
+content-audit-duplicates.csv
+content-audit-sitemap-diff.csv
+
 aiContentAdditions.md
 auditUsage.mjs
 mapStructure.mjs

@@ -6,16 +6,7 @@ const PAGE_URL = "https://www.officeexperts.com.au/services/microsoft-access";
 const PAGE_TITLE = "Microsoft Access Database Consultants | Office Experts";
 const PAGE_DESCRIPTION =
   "Microsoft Access database consultants Australia-wide. We design, build, fix, upgrade and support Access databases, and move your data to SQL Server or Azure.";
-const PAGE_KEYWORDS = [
-  "Microsoft Access database consulting",
-  "Microsoft Access consultants",
-  "Access database developers",
-  "Access database design and development",
-  "Access database support",
-  "Access to SQL Server",
-  "Access database repair",
-  "Microsoft Access experts Australia",
-];
+const PAGE_KEYWORDS = ["Microsoft Access database consulting"];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";
 const OG_IMAGE = "/logo.png"; // confirm it exists in OE /public

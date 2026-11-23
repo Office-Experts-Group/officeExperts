@@ -356,10 +356,7 @@ const FAQS = [
         Access is open, and a laptop that sleeps or loses its connection
         mid-save can damage it. Close Access before you leave, keep dated backup
         copies, and keep an eye on the file size. The{" "}
-        <a
-          href="https://www.accessexperts.com.au/blog/2gb-access-database-limit"
-          className={styles.inlineLink}
-        >
+        <a href="/blog/2gb-access-database-limit" className={styles.inlineLink}>
           2 GB Access database limit
         </a>{" "}
         applies to a single-user file too.
@@ -856,7 +853,7 @@ export default function DropboxAccessBlogPost() {
                       A file creeping towards the 2 GB limit (see our guide to
                       the{" "}
                       <a
-                        href="https://www.accessexperts.com.au/blog/2gb-access-database-limit"
+                        href="/blog/2gb-access-database-limit"
                         className={styles.inlineLink}
                       >
                         2 GB Access database limit
@@ -898,7 +895,7 @@ export default function DropboxAccessBlogPost() {
                 Slow performance for remote staff is a common early signal. If
                 that’s your main symptom, our guide to{" "}
                 <a
-                  href="https://www.accessexperts.com.au/blog/access-database-slow-performance"
+                  href="/blog/access-database-slow-performance"
                   className={styles.inlineLink}
                 >
                   slow Access database performance
@@ -1105,7 +1102,7 @@ export default function DropboxAccessBlogPost() {
                 Indicative only. Highlighted rows are the options we recommend
                 most often. For more on the cloud side, see{" "}
                 <a
-                  href="https://www.accessexperts.com.au/blog/your-access-database-needs-a-cloud-strategy"
+                  href="/blog/your-access-database-needs-a-cloud-strategy"
                   className={styles.inlineLink}
                 >
                   your Access database needs a cloud strategy
