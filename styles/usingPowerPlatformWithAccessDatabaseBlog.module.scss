@@ -1,0 +1,1395 @@
+// /styles/usingPowerPlatformWithAccessDatabaseBlog.module.scss
+@use "./globals" as *;
+
+$rail: 1400px;
+$article-width: 820px;
+$r-card: 16px;
+$r-small: 10px;
+
+// ── page wrapper ─────────────────────────────────────────────────────────────
+.page {
+  overflow-x: clip;
+}
+
+// ── hero ─────────────────────────────────────────────────────────────────────
+.hero {
+  position: relative;
+  padding: 14rem 0 8rem 6rem;
+  background: linear-gradient(135deg, $dark-bg 0%, $dark-mid 100%);
+  color: $white;
+
+  @include belowDesktop {
+    padding: 11rem 2rem 7rem 2rem;
+  }
+
+  @include mobile {
+    padding: 6.5rem 1.25rem 6rem 1.25rem;
+  }
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.heroCopy {
+  max-width: 40rem;
+}
+
+.title {
+  margin: 0 0 1.5rem;
+  @include heading-main($white);
+}
+
+.accentOnDark {
+  color: $accent-on-dark;
+}
+
+.lede {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: $white-75;
+}
+
+.authorRow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2.25rem;
+}
+
+.avatar,
+.avatarLarge {
+  flex-shrink: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 4px solid $accent;
+  background: $dark-surface;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+  }
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+}
+
+.avatarLarge {
+  width: 56px;
+  height: 56px;
+}
+
+.authorMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: $white-65;
+}
+
+.authorName {
+  font-weight: 700;
+  color: $white;
+}
+
+.heroArt {
+  justify-self: end;
+  width: 100%;
+  max-width: 640px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @include belowDesktop {
+    justify-self: start;
+    max-width: 560px;
+  }
+}
+
+@keyframes pabFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow {
+    animation: pabFlow 2.4s linear infinite;
+  }
+}
+
+// ── at a glance ──────────────────────────────────────────────────────────────
+.glance {
+  position: relative;
+  z-index: 2;
+  margin-top: -4.5rem;
+  padding: 0 1.5rem;
+
+  @include mobile {
+    margin-top: -3.5rem;
+    padding: 0 1.25rem;
+  }
+}
+
+.glanceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin-inline: auto;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include belowDesktop {
+    gap: 1rem;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.glanceCard {
+  padding: 1.5rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $r-card;
+  box-shadow: $shadow-panel;
+}
+
+.glanceValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: $accent;
+}
+
+.glanceLabel {
+  margin-top: 0.35rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.glanceText {
+  margin: 0.4rem 0 0;
+  @include small-text;
+}
+
+// ── layout: contents rail + centred article ─────────────────────────────────
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  max-width: calc(#{$article-width} + 3rem);
+  margin-inline: auto;
+  padding: 4rem 1.5rem 2rem;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include mobile {
+    padding: 3rem 1.25rem 1.5rem;
+  }
+
+  @media (min-width: $rail) {
+    grid-template-columns: minmax(0, 1fr) $article-width minmax(0, 1fr);
+    max-width: none;
+    padding: 5rem 2rem 3rem;
+  }
+}
+
+.toc {
+  background: $light-bg;
+  border-radius: $r-card;
+  padding: 1.5rem 1.4rem;
+
+  @media (min-width: $rail) {
+    grid-column: 1;
+    justify-self: end;
+    width: 210px;
+    margin-right: 1.5rem;
+    position: sticky;
+    top: $scroll-offset;
+    max-height: calc(100vh - #{$scroll-offset} - 2rem);
+    overflow-y: auto;
+    padding: 0.35rem 0;
+    background: transparent;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: $rail) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.1rem;
+    }
+  }
+}
+
+.tocTitle {
+  display: block;
+  line-height: 1.6;
+  @include label($accent);
+}
+
+.tocLink {
+  display: block;
+  padding: 0.38rem 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: $text-secondary;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent;
+  }
+}
+
+// ── article ──────────────────────────────────────────────────────────────────
+.article {
+  min-width: 0;
+
+  @media (min-width: $rail) {
+    grid-column: 2;
+  }
+
+  h2 {
+    margin: 0 0 1.25rem;
+    @include heading-section;
+  }
+
+  h3 {
+    margin: 2.25rem 0 0.75rem;
+    @include card-title(lg);
+  }
+
+  p {
+    margin: 0 0 1.1rem;
+    @include lede;
+  }
+}
+
+.section {
+  margin-bottom: 4.5rem;
+  scroll-margin-top: $scroll-offset;
+}
+
+.accent {
+  color: $accent;
+}
+
+.inlineLink {
+  color: $accent;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.article .inlineLink {
+  color: $accent;
+}
+
+.srOnly {
+  @include visually-hidden;
+}
+
+// ── callouts ─────────────────────────────────────────────────────────────────
+.callout {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem 1.1rem;
+  margin: 1.75rem 0;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid $accent-border;
+  border-radius: $r-card;
+  background: linear-gradient(135deg, $accent-light 0%, $white 100%);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border: 1px solid $accent-border;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -42px;
+    right: -42px;
+    width: 130px;
+    height: 130px;
+  }
+
+  &::after {
+    top: -84px;
+    right: -84px;
+    width: 214px;
+    height: 214px;
+    opacity: 0.55;
+  }
+}
+
+.calloutWarn {
+  border-color: $line-strong;
+  background: linear-gradient(135deg, $light-bg 0%, $white 100%);
+
+  &::before,
+  &::after {
+    border-color: $line-strong;
+  }
+
+  .calloutIcon {
+    background: $text-primary;
+  }
+
+  .calloutLabel {
+    color: $text-secondary;
+  }
+}
+
+.calloutIcon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $r-small;
+  background: $accent;
+  color: $white;
+
+  svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+}
+
+.calloutBody {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.calloutLabel {
+  display: block;
+  margin-bottom: 0.35rem;
+  @include label($accent);
+}
+
+.callout .calloutText {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: $text-primary;
+}
+
+// ── dark pull quote ──────────────────────────────────────────────────────────
+.pullQuote {
+  position: relative;
+  overflow: hidden;
+  margin: 2.25rem 0;
+  padding: 2.25rem 2rem 2rem;
+  border-radius: $r-card;
+  background: $dark-bg;
+
+  &::before {
+    content: "\201C";
+    position: absolute;
+    top: 0.2rem;
+    left: 1.25rem;
+    font-size: 5rem;
+    line-height: 1;
+    font-weight: 700;
+    color: $accent-on-dark;
+    opacity: 0.35;
+  }
+}
+
+.article .pullQuote .pullText {
+  position: relative;
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: $white;
+}
+
+// ── lists ────────────────────────────────────────────────────────────────────
+.tickList {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.97rem;
+    line-height: 1.65;
+    color: $text-secondary;
+  }
+}
+
+.tickIcon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  margin-top: 0.12rem;
+  border-radius: 50%;
+  background: $accent-light;
+  color: $accent;
+
+  svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    stroke-width: 2.6;
+  }
+}
+
+// ── reason cards (2x2) ───────────────────────────────────────────────────────
+.reasonGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 1.5rem 0 2rem;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.reasonCard {
+  padding: 1.5rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $r-card;
+  box-shadow: $shadow-row;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: $shadow-card-hover;
+    }
+  }
+}
+
+.reasonIcon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $r-small;
+  background: $accent-light;
+  color: $accent;
+
+  svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
+.reasonCard .reasonTitle {
+  margin: 1rem 0 0.5rem;
+  @include card-title(md);
+}
+
+.reasonCard .reasonText {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+// ── diagrams ─────────────────────────────────────────────────────────────────
+.diagram {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $r-card;
+  box-shadow: $shadow-panel;
+}
+
+.diagramScroll {
+  overflow-x: auto;
+}
+
+.diagramInner {
+  min-width: 640px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.diagramInnerWide {
+  min-width: 680px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.diagramCaption {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  @include small-text;
+}
+
+// ── numbers band ─────────────────────────────────────────────────────────────
+.statsPanel {
+  margin: 2rem 0 2.5rem;
+  padding: 2rem;
+  border-radius: $r-card;
+  background: $dark-bg;
+  color: $white;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.statValue {
+  display: block;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: $accent-on-dark;
+}
+
+.statsPanel .statText {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: $white-88;
+}
+
+.statSource {
+  font-size: 0.8rem;
+  color: $white-55;
+}
+
+.statsPanel .statNote {
+  margin: 1.5rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid $white-18;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: $white-65;
+}
+
+// ── benefit rows ─────────────────────────────────────────────────────────────
+.benefitList {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.benefit {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.6rem 0;
+  border-top: 1px solid $line;
+
+  &:last-child {
+    border-bottom: 1px solid $line;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+.benefitIcon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: $accent;
+  color: $white;
+
+  svg {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+}
+
+.benefit .benefitTitle {
+  margin: 0 0 0.5rem;
+  @include card-title(lg);
+}
+
+.benefit .benefitText {
+  margin: 0 0 0.9rem;
+}
+
+// ── keep tiles ───────────────────────────────────────────────────────────────
+.keepGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.75rem 0 2rem;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.keepTile {
+  padding: 1.6rem;
+  border-radius: $r-card;
+  background: $light-bg;
+}
+
+.keepIcon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: $r-small;
+  background: $text-primary;
+  color: $white;
+
+  svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+}
+
+.keepTile .keepTitle {
+  margin: 1rem 0 0.5rem;
+  @include card-title(md);
+}
+
+.keepTile .keepText {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+// ── comparison table ─────────────────────────────────────────────────────────
+.tableWrap {
+  margin: 1.75rem 0 2rem;
+  overflow-x: auto;
+  border: 1px solid $line;
+  border-radius: $r-card;
+  background: $white;
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.55;
+
+  th,
+  td {
+    padding: 0.95rem 1.1rem;
+    text-align: left;
+    vertical-align: top;
+    color: $text-secondary;
+  }
+
+  thead th {
+    background: $dark-bg;
+    color: $white;
+    font-weight: 700;
+  }
+
+  thead th.tableHybrid {
+    background: $accent;
+  }
+
+  tbody th {
+    width: 22%;
+    color: $text-primary;
+    font-weight: 700;
+  }
+
+  tbody tr:nth-child(even) {
+    background: $light-bg;
+  }
+}
+
+// ── step timeline ────────────────────────────────────────────────────────────
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 2rem 0;
+  padding: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    left: calc(1.35rem - 1px);
+    width: 2px;
+    background: $accent-border;
+  }
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.7rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-bottom: 1.75rem;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  @include mobile {
+    gap: 0.9rem;
+  }
+}
+
+.stepBadge {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  background: $accent;
+  color: $white;
+  font-weight: 700;
+  box-shadow: 0 0 0 6px $white;
+}
+
+.stepBody {
+  min-width: 0;
+  padding: 1.5rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $r-card;
+  box-shadow: $shadow-row;
+}
+
+.stepBody .stepTitle {
+  margin: 0 0 0.75rem;
+  @include card-title(lg);
+}
+
+.stepBody .stepText {
+  margin: 0 0 0.9rem;
+}
+
+.proTip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: $r-small;
+  background: $accent-light;
+
+  svg {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    color: $accent;
+  }
+}
+
+.proTipLabel {
+  display: block;
+  margin-bottom: 0.15rem;
+  @include label($accent);
+}
+
+.proTip .proTipText {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: $text-primary;
+}
+
+// ── scenarios ────────────────────────────────────────────────────────────────
+.scenario {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $r-card;
+  box-shadow: $shadow-row;
+}
+
+.scenarioHead {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.scenario .scenarioTitle {
+  margin: 0;
+  @include card-title(lg);
+}
+
+.scenarioCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.scenarioCol {
+  padding: 1.15rem;
+  border-radius: $r-small;
+  background: $light-bg;
+}
+
+.scenarioChange {
+  background: $accent-light;
+}
+
+.scenarioResult {
+  background: $dark-bg;
+  color: $white;
+
+  .scenarioLabel {
+    color: $accent-on-dark;
+  }
+
+  .scenarioText,
+  li {
+    color: $white-88;
+  }
+}
+
+.scenarioLabel {
+  display: block;
+  margin-bottom: 0.5rem;
+  @include label($accent);
+}
+
+.scenarioCol .scenarioText {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.scenarioList {
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: $text-secondary;
+
+  li + li {
+    margin-top: 0.3rem;
+  }
+}
+
+// ── alternatives ─────────────────────────────────────────────────────────────
+.altGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 1.5rem;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.altCard {
+  padding: 1.6rem;
+  border-radius: $r-card;
+  background: $dark-surface;
+  color: $white;
+
+  .inlineLink {
+    color: $accent-on-dark;
+  }
+}
+
+.altCard .altTitle {
+  margin: 0 0 0.6rem;
+  @include card-title(md, $white);
+}
+
+.altCard .altText {
+  margin: 0 0 0.8rem;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: $white-75;
+}
+
+.altTag {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: $radius-pill;
+  background: $white-12;
+  @include label($accent-on-dark);
+}
+
+// ── walkthrough cards ────────────────────────────────────────────────────────
+.walkGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 1.75rem 0;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.walkCard {
+  padding: 1.5rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $r-card;
+  box-shadow: $shadow-row;
+}
+
+.walkCard .walkTitle {
+  margin: 0 0 0.5rem;
+  @include card-title(md);
+}
+
+.walkCard .walkText {
+  margin: 0 0 0.9rem;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+.miniSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: $text-secondary;
+  }
+}
+
+.miniNum {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: $accent;
+  color: $white;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+// ── mistakes ─────────────────────────────────────────────────────────────────
+.mistakeList {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.75rem 0 2.25rem;
+}
+
+.mistake {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.6rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $r-card;
+  box-shadow: $shadow-row;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+.mistakeNum {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px $accent;
+}
+
+.mistake .mistakeTitle {
+  margin: 0.5rem 0 0.6rem;
+  @include card-title(lg);
+}
+
+.mistake .mistakeText {
+  margin: 0 0 0.9rem;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+.insteadPill {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: $radius-pill;
+  background: $accent;
+  color: $white;
+  @include label($white);
+}
+
+.insteadText {
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: $text-primary;
+}
+
+.sketch {
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.checklist {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+    border-radius: $r-small;
+    background: $light-bg;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: $text-primary;
+  }
+}
+
+// ── CTA band ─────────────────────────────────────────────────────────────────
+.ctaBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: center;
+  margin: 0 0 4.5rem;
+  padding: 2.5rem;
+  border-radius: $r-card;
+  background: linear-gradient(135deg, $dark-bg 0%, $dark-mid 100%);
+  color: $white;
+  scroll-margin-top: $scroll-offset;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+  }
+}
+
+.article .ctaBand h2 {
+  margin: 0 0 0.75rem;
+  @include heading-section-on-dark;
+}
+
+.article .ctaBand .ctaText {
+  margin: 0;
+  color: $white-75;
+}
+
+.ctaActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.ctaButton {
+  @include btn;
+}
+
+.ctaLink {
+  @include arrow-link($accent-on-dark);
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+// ── FAQ ──────────────────────────────────────────────────────────────────────
+.faqList {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.faqItem {
+  overflow: hidden;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $r-small;
+
+  &[open] {
+    border-color: $accent-border;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 1.4;
+    color: $text-primary;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 1.3rem;
+      height: 1.3rem;
+      color: $accent;
+    }
+  }
+
+  &[open] summary svg {
+    transform: rotate(180deg);
+  }
+}
+
+.faqItem .faqAnswer {
+  padding: 0 1.4rem 1.2rem;
+
+  p {
+    margin: 0 0 0.8rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// ── author box and related reading ──────────────────────────────────────────
+.authorBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  padding: 1.75rem;
+  background: $light-bg;
+  border: 1px solid $line;
+  border-radius: $r-card;
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+.authorBox .authorBoxTitle {
+  margin: 0 0 0.35rem;
+  @include card-title(md);
+}
+
+.authorBox .authorBoxText {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+.related {
+  margin-bottom: 1rem;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+
+  > * {
+    min-width: 0;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.relatedCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $r-card;
+  text-decoration: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: $shadow-card-hover;
+    }
+  }
+}
+
+.relatedType {
+  @include label($accent);
+}
+
+.relatedTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: $text-primary;
+}
+
+.relatedText {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: $text-secondary;
+}
+
+.relatedMore {
+  margin-top: auto;
+  @include arrow-link;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
