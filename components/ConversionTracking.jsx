@@ -8,9 +8,9 @@ import Script from "next/script";
 // Events pushed:
 //   ads_conversion       window.gtag_report_conversion(url), e.g. phone links
 //   contact_form_submit  contact form success message appeared
-export default function ConversionTracking({ nonce }) {
+export default function ConversionTracking() {
   return (
-    <Script id="conversion-tracking" strategy="afterInteractive" nonce={nonce}>
+    <Script id="conversion-tracking" strategy="afterInteractive">
       {`
 (function () {
   if (window.__oeConversionTracking) return;

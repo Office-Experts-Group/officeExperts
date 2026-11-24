@@ -17,11 +17,11 @@
 }
 
 .inner {
-  @include container;
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: 4rem;
   align-items: start;
+  @include container;
 
   @include tablet {
     grid-template-columns: 1fr;

@@ -81,13 +81,13 @@ $shadow-card: 0 10px 30px rgba(13, 27, 42, 0.08);
 }
 
 .heroInner {
-  @include container;
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 3rem;
   align-items: center;
+  @include container;
 
   @include belowDesktop {
     grid-template-columns: 1fr;
@@ -198,13 +198,13 @@ $shadow-card: 0 10px 30px rgba(13, 27, 42, 0.08);
 /* ---------- At a glance ---------- */
 
 .glance {
-  @include container;
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
   margin-top: -3rem;
+  @include container;
 
   @include mobile {
     grid-template-columns: 1fr;
@@ -263,13 +263,13 @@ $sidebar-min: 1400px;
 }
 
 .layout {
-  @include container;
   display: grid;
   grid-template-columns: minmax(0, 820px);
   justify-content: center;
   gap: 2rem;
   padding-top: 4.5rem;
   padding-bottom: 4rem;
+  @include container;
 
   // Three columns: [rail] [article, centred on the page] [balancing space]
   @include hasSidebar {

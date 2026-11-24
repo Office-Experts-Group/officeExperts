@@ -5,21 +5,20 @@ import Script from "next/script";
 // Loads on every page, independent of the cookie banner.
 const GTM_ID = "GTM-PGD2FFPK";
 
-// Goes anywhere in the layout. Both scripts are async and injected after
-// hydration, so they never block rendering. The nonce satisfies the CSP
-// script-src-elem 'nonce-...' directive.
-export default function GoogleTagManager({ nonce }) {
+// gtm-init only sets up dataLayer, so events from ConversionTracking queue safely.
+// gtm-script uses lazyOnload: it waits for the window load event and then idle time,
+// so GTM's tags don't compete with hydration.
+export default function GoogleTagManager() {
   return (
     <>
-      <Script id="gtm-init" strategy="afterInteractive" nonce={nonce}>
+      <Script id="gtm-init" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
 window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });`}
       </Script>
       <Script
         id="gtm-script"
         src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-        strategy="afterInteractive"
-        nonce={nonce}
+        strategy="lazyOnload"
       />
     </>
   );

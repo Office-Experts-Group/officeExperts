@@ -44,6 +44,7 @@ export default function MobileNavList({
             </button>
           ) : (
             <Link
+              prefetch={false}
               href={item.href}
               className={styles.navLink}
               onClick={() => handleClick(item)}

@@ -67,6 +67,7 @@ export default function DropdownItem({ item, handleLinkClick }) {
     return (
       <li>
         <Link
+          prefetch={false}
           href={item.href}
           onClick={() => handleLinkClick && handleLinkClick(item.label)}
         >
@@ -79,6 +80,7 @@ export default function DropdownItem({ item, handleLinkClick }) {
   return (
     <li className={styles.nestedDropdown}>
       <Link
+        prefetch={false}
         href={item.href}
         onClick={() => handleLinkClick && handleLinkClick(item.label)}
       >

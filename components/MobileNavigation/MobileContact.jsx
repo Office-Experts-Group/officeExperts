@@ -17,14 +17,14 @@ const MobileContact = ({ styles }) => {
         </div>
         <div className={styles.navContact}>
           <Image src={emailSlide} alt="email" width={15} height={9} />
-          <Link href="mailto:consult@officeexperts.com.au">
+          <Link prefetch={false} href="mailto:consult@officeexperts.com.au">
             <span>consult@officeexperts.com.au</span>
           </Link>
         </div>
 
         <div className={styles.navContact}>
           <Image src={msg} alt="email" width={12} height={12} />
-          <Link href="tel:+61-1300-102-810">
+          <Link prefetch={false} href="tel:+61-1300-102-810">
             <span>1300 102 810</span>
           </Link>
         </div>

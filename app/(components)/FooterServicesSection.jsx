@@ -36,10 +36,18 @@ const FooterServicesSection = () => {
       {/* Main Business Links - Always Visible */}
       <div className={styles.mainLinks}>
         <h3>Our Business</h3>
-        <Link href="/about-us">Our Company</Link>
-        <Link href="/meet-the-team">Our Team</Link>
-        <Link href="/client-testimonials">Testimonials</Link>
-        <Link href={"/blog"}>Blog</Link>
+        <Link prefetch={false} href="/about-us">
+          Our Company
+        </Link>
+        <Link prefetch={false} href="/meet-the-team">
+          Our Team
+        </Link>
+        <Link prefetch={false} href="/client-testimonials">
+          Testimonials
+        </Link>
+        <Link prefetch={false} href={"/blog"}>
+          Blog
+        </Link>
       </div>
 
       {/* Power Platform Services Dropdown */}
@@ -55,32 +63,29 @@ const FooterServicesSection = () => {
         <div className={styles.dropdownContainer}>
           <div className={styles.dropdownBackground}></div>
           <div className={styles.dropdownContent}>
-            <Link
-              rel="nofollow noopener noreferrer"
-              href="/services/microsoft-power-platform"
-            >
+            <Link prefetch={false} href="/services/microsoft-power-platform">
               Power Platform Services
             </Link>
             <Link
-              rel="nofollow noopener noreferrer"
+              prefetch={false}
               href="/services/microsoft-power-platform/power-apps"
             >
               Microsoft Power Apps
             </Link>
             <Link
-              rel="nofollow noopener noreferrer"
+              prefetch={false}
               href="/services/microsoft-power-platform/power-bi"
             >
               Microsoft Power BI
             </Link>
             <Link
-              rel="nofollow noopener noreferrer"
+              prefetch={false}
               href="/services/microsoft-power-platform/power-automate"
             >
               Microsoft Power Automate
             </Link>
             <Link
-              rel="nofollow noopener noreferrer"
+              prefetch={false}
               href="/services/microsoft-power-platform/power-pages"
             >
               Microsoft Power Pages
@@ -100,13 +105,19 @@ const FooterServicesSection = () => {
         <div className={styles.dropdownContainer}>
           <div className={styles.dropdownBackground}></div>
           <div className={styles.dropdownContent}>
-            <Link href="/services/microsoft-excel">Microsoft Excel</Link>
-            <Link href="/services/microsoft-access">Microsoft Access</Link>
-            <Link href="/services/microsoft-word">Microsoft Word</Link>
-            <Link href="/services/microsoft-powerpoint">
+            <Link prefetch={false} href="/services/microsoft-excel">
+              Microsoft Excel
+            </Link>
+            <Link prefetch={false} href="/services/microsoft-access">
+              Microsoft Access
+            </Link>
+            <Link prefetch={false} href="/services/microsoft-word">
+              Microsoft Word
+            </Link>
+            <Link prefetch={false} href="/services/microsoft-powerpoint">
               Microsoft PowerPoint
             </Link>
-            <Link href="/services/microsoft-office-365">
+            <Link prefetch={false} href="/services/microsoft-office-365">
               Microsoft Office 365
             </Link>
           </div>
@@ -124,18 +135,28 @@ const FooterServicesSection = () => {
         <div className={styles.dropdownContainer}>
           <div className={styles.dropdownBackground}></div>
           <div className={styles.dropdownContent}>
-            <Link href="/services/cloud-based-solutions-with-azure">
+            <Link
+              prefetch={false}
+              href="/services/cloud-based-solutions-with-azure"
+            >
               Microsoft Azure
             </Link>
-            <Link href="/services/sql-server-and-access-integration">
+            <Link
+              prefetch={false}
+              href="/services/sql-server-and-access-integration"
+            >
               Microsoft SQL Server
             </Link>
-            <Link href="/services/online-solutions">Microsoft SharePoint</Link>
-            <Link href="/services/microsoft-dot-net">Microsoft .NET</Link>
-            <Link href="/services/custom-office-solutions">
+            <Link prefetch={false} href="/services/online-solutions">
+              Microsoft SharePoint
+            </Link>
+            <Link prefetch={false} href="/services/microsoft-dot-net">
+              Microsoft .NET
+            </Link>
+            <Link prefetch={false} href="/services/custom-office-solutions">
               Microsoft Outlook
             </Link>
-            <Link href="/services/microsoft-publisher">
+            <Link prefetch={false} href="/services/microsoft-publisher">
               Microsoft Publisher
             </Link>
           </div>

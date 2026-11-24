@@ -20,17 +20,17 @@ import "./global.css";
 const aptos = localFont({
   src: [
     {
-      path: "../public/fonts/aptos/Aptos.ttf",
+      path: "../public/fonts/aptos/Aptos.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../public/fonts/aptos/Aptos-SemiBold.ttf",
+      path: "../public/fonts/aptos/Aptos-SemiBold.woff2",
       weight: "600",
       style: "normal",
     },
     {
-      path: "../public/fonts/aptos/Aptos-Bold.ttf",
+      path: "../public/fonts/aptos/Aptos-Bold.woff2",
       weight: "700",
       style: "normal",
     },
@@ -119,7 +119,7 @@ export const metadata = {
   ),
 };
 
-export default async function RootLayout({ children }) {
+export default function RootLayout({ children }) {
   return (
     <html lang="en-AU">
       <body className={`${aptos.variable} ${garamond.variable}`}>

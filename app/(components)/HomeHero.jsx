@@ -156,7 +156,7 @@ const HomeHero = () => {
             <a href="#contact" className="btn">
               Book a free consultation
             </a>
-            <Link href="/faq" className={styles.link}>
+            <Link prefetch={false} href="/faq" className={styles.link}>
               More answers <ArrowIcon />
             </Link>
           </div>

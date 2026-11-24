@@ -48,7 +48,7 @@ const Header = () => {
       <div
         className={`${styles.logo} ${isScrolled ? styles.scrolledLogo : ""}`}
       >
-        <Link href="/">
+        <Link prefetch={false} href="/">
           <Image
             src={logo}
             alt="Office experts logo"
@@ -93,14 +93,22 @@ const Header = () => {
           {/* Static Links */}
           {navigationData.staticLinks.map((link, index) => (
             <li key={index} className={styles.navItem}>
-              <Link href={link.href} className={styles.navLink}>
+              <Link
+                prefetch={false}
+                href={link.href}
+                className={styles.navLink}
+              >
                 <span>{link.label}</span>
               </Link>
             </li>
           ))}
 
           <li className={styles.navItem}>
-            <Link href="/case-studies" className={styles.navLink}>
+            <Link
+              prefetch={false}
+              href="/case-studies"
+              className={styles.navLink}
+            >
               <span>Case Studies</span>
             </Link>
           </li>
@@ -142,6 +150,7 @@ const Header = () => {
           <SocialLinks />
         </div> */}
         <Link
+          prefetch={false}
           href="/contact-us"
           className="btn"
           aria-label="contact us page link"

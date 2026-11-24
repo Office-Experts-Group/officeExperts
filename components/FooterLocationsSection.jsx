@@ -65,7 +65,7 @@ export default function FooterLocationsSection() {
 
   return (
     <div className={styles.locationsSection}>
-      <Link href="/locations">
+      <Link prefetch={false} href="/locations">
         <h3>Our Locations</h3>
       </Link>
       <p className={styles.remoteAccess}>Australia-wide via remote access</p>
@@ -94,7 +94,11 @@ export default function FooterLocationsSection() {
                 <div className={styles.dropdownContent}>
                   {Object.entries(locations).map(([city, url]) => (
                     <div key={city} className={styles.cityItem}>
-                      <Link href={url} className={styles.cityLink}>
+                      <Link
+                        prefetch={false}
+                        href={url}
+                        className={styles.cityLink}
+                      >
                         {city}
                       </Link>
                     </div>
