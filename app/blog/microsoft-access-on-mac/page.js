@@ -302,8 +302,7 @@ const REASONS = [
         Microsoft’s database strategy has shifted. They’re pushing organisations
         toward cloud solutions like{" "}
         <A href="/services/microsoft-power-platform/power-apps">Power Apps</A>,
-        Dataverse and{" "}
-        <A href={`${AE}/sql-server-backend-business-solutions`}>Azure SQL</A>,
+        Dataverse and <A href={`${AE}/sql-server-solutions`}>Azure SQL</A>,
         rather than desktop databases. Investing resources to port an
         application to a competitor’s platform (macOS) doesn’t align with their
         cloud-first roadmap or their business priorities.
@@ -905,9 +904,11 @@ export default function AccessOnMacBlogPost() {
               <P>
                 This guide examines five genuine solutions for running Access on
                 Mac, from virtualisation to cloud hosting to{" "}
-                <A href={`${AE}/upgrades-and-migration`}>complete migration</A>.
-                I’ll cover what works, what doesn’t and, most importantly, which
-                option makes sense for your specific situation.
+                <A href={`/services/upgrades-and-migration`}>
+                  complete migration
+                </A>
+                . I’ll cover what works, what doesn’t and, most importantly,
+                which option makes sense for your specific situation.
               </P>
               <P>
                 If you’re in a hurry, jump to the{" "}
@@ -1114,8 +1115,10 @@ export default function AccessOnMacBlogPost() {
                 isn’t how to run Access on a Mac, but whether the database is
                 worth keeping as it is. It may be that your problems could be
                 resolved with some{" "}
-                <A href={`${AE}/access-support`}>professional support</A>, and
-                you never need to change platform at all.
+                <A href={"/microsoft-support-and-training"}>
+                  professional support
+                </A>
+                , and you never need to change platform at all.
               </P>
             </Section>
 
@@ -1247,7 +1250,7 @@ export default function AccessOnMacBlogPost() {
                   connect to a Windows server in the cloud
                 </A>{" "}
                 where Access is installed. You interact with{" "}
-                <A href={`${AE}/access-online`}>
+                <A href={"/services/online-solutions"}>
                   Access through a remote desktop connection
                 </A>
                 , either via a web browser or a dedicated remote desktop app.
@@ -1300,9 +1303,7 @@ export default function AccessOnMacBlogPost() {
                 maintenance. Your IT burden decreases significantly compared to
                 managing local installations. For a longer look at this
                 approach, see our article on{" "}
-                <A
-                  href={`${AE}/blog/your-access-database-needs-a-cloud-strategy`}
-                >
+                <A href={`/blog/your-access-database-needs-a-cloud-strategy`}>
                   why your Access database needs a cloud strategy
                 </A>
                 .
@@ -1510,8 +1511,8 @@ export default function AccessOnMacBlogPost() {
                     Actual ODBC Driver for Access
                   </span>{" "}
                   (by Actual Technologies) - connects{" "}
-                  <A href={`${AE}/blog/access-vs-excel`}>Excel</A> and FileMaker
-                  to Access databases
+                  <A href={`/blog/access-vs-excel`}>Excel</A> and FileMaker to
+                  Access databases
                 </li>
                 <li>
                   <span className={styles.strongLine}>LibreOffice Base</span> -
@@ -1533,7 +1534,7 @@ export default function AccessOnMacBlogPost() {
                 <li>Password-protected databases are often not supported</li>
                 <li>
                   They may struggle with large files, and{" "}
-                  <A href={`${AE}/blog/2gb-access-database-limit`}>
+                  <A href={`/blog/2gb-access-database-limit`}>
                     the 2GB limit on Access databases
                   </A>{" "}
                   is a common reason files get that big
@@ -1666,7 +1667,7 @@ export default function AccessOnMacBlogPost() {
               <P>
                 It’s also a sensible first step if the database is growing or
                 struggling with several users. Our{" "}
-                <A href={`${AE}/sql-server-backend-business-solutions`}>
+                <A href={`/services/microsoft-access/sql-server-solutions`}>
                   SQL Server back-end work
                 </A>{" "}
                 covers how the split is done, and a staged move lets you retire
@@ -1696,7 +1697,9 @@ export default function AccessOnMacBlogPost() {
                     <li>Forms and reports must be rebuilt in the new system</li>
                     <li>VBA macros cannot be automatically converted</li>
                     <li>
-                      <A href={`${AE}/3rd-party-product-integration`}>
+                      <A
+                        href={`/services/3rd-party-application-or-office-integration`}
+                      >
                         Complex queries may need reconfiguration
                       </A>
                     </li>
@@ -1771,7 +1774,10 @@ export default function AccessOnMacBlogPost() {
                 team size, budget, technical expertise and long-term business
                 strategy. Is it all worth it, or could your problems be resolved
                 with some{" "}
-                <A href={`${AE}/access-support`}>professional support</A>?
+                <A href={"/microsoft-support-amd-training-australia"}>
+                  professional support
+                </A>
+                ?
               </P>
               <div className={styles.tableWrap}>
                 <table className={styles.table}>
@@ -1952,9 +1958,7 @@ export default function AccessOnMacBlogPost() {
                             <strong>{label}.</strong>{" "}
                             {w.help && label === "Consider hiring help" ? (
                               <>
-                                <A
-                                  href={`${AE}/access-database-optimisation-and-repair`}
-                                >
+                                <A href={`/services/upgrades-and-migration`}>
                                   Professional migration assistance
                                 </A>{" "}
                                 often pays for itself.
@@ -2097,7 +2101,7 @@ export default function AccessOnMacBlogPost() {
                     Contact us for a free consultation
                   </a>
                   <a
-                    href={`${AE}/is-access-right-for-your-company`}
+                    href={`/services/microsoft-access/is-access-right-for-your-company`}
                     className={styles.ctaLink}
                   >
                     Is Access right for your company? <ArrowRightIcon />
@@ -2179,7 +2183,9 @@ export default function AccessOnMacBlogPost() {
               </P>
               <H3>Need help deciding?</H3>
               <P>
-                <A href={`${AE}/is-access-right-for-your-company`}>
+                <A
+                  href={`/services/microsoft-access/is-access-right-for-your-company`}
+                >
                   Choosing the right Access solution
                 </A>{" "}
                 for your Mac environment depends on numerous factors, from your

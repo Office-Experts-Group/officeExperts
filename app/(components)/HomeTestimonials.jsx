@@ -1,7 +1,8 @@
 // app/test-page/(components)/HomeTestimonials.jsx
 // Testimonials section. Server component: it reads every testimonial from
-// testimonials.js, drops empty ones and hands the list to TestimonialShuffle,
-// which shows six at a time and swaps one card every few seconds.
+// testimonials.js, drops empty ones and hands the first twelve to
+// TestimonialShuffle, which shows six at a time and swaps one card every few
+// seconds.
 // The first six are server rendered, so they are in the page HTML.
 
 import Link from "next/link";
@@ -21,7 +22,10 @@ const HomeTestimonials = () => {
   const items = [
     ...valid.filter((item) => item.image),
     ...valid.filter((item) => !item.image),
-  ];
+    // TestimonialShuffle is a client component, so everything passed to it is
+    // also serialised into the page's RSC payload. Twelve gives it six on show
+    // and six in reserve; /client-testimonials has the full list.
+  ].slice(0, 12);
 
   return (
     <section

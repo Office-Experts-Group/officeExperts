@@ -25,7 +25,6 @@ import {
   generateProfessionalServiceSchema,
   generateOrganizationSchema,
   generateWebSiteSchema,
-  generateTestimonialSchema,
 } from "@/utils/schemaGenerators";
 
 // Swap PAGE_URL for SITE_URL when this replaces the home page
@@ -41,8 +40,10 @@ const DATE_MODIFIED = "2026-11-05T00:00:00+11:00";
 
 const schema = {
   "@context": "https://schema.org",
+  // No review or aggregateRating markup: it was about 64 KB, was sent twice
+  // (HTML and RSC payload), and an organisation's own testimonials are not
+  // eligible for review rich results anyway.
   "@graph": [
-    generateTestimonialSchema(),
     generateProfessionalServiceSchema(),
     generateOrganizationSchema(),
     generateWebSiteSchema(
@@ -89,7 +90,8 @@ const Page = () => {
         <SolutionsCarousel />
         <HomeProcess />
         <HomeTestimonials />
-        <CaseStudyCarousel />
+        {/* limit keeps the first 8 studies (caseStudies.js order); the rest stay on /case-studies */}
+        <CaseStudyCarousel limit={8} />
         <HomeLocations />
         <Contact />
       </main>
