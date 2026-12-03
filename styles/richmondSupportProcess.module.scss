@@ -1,0 +1,148 @@
+// styles/richmondSupportProcess.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 4rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// ── Timeline: four columns on desktop, stacked on smaller screens ──
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  list-style: none;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step {
+  position: relative;
+  padding-top: 4.25rem;
+
+  // Connecting line from this step's icon towards the next one
+  &::before {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    left: 3.5rem;
+    right: -2rem;
+    height: 2px;
+    background: $line;
+  }
+
+  &:last-child::before {
+    display: none;
+  }
+
+  @include belowDesktop {
+    padding-top: 0;
+    padding-left: 4.5rem;
+
+    &::before {
+      top: 3rem;
+      bottom: -2rem;
+      left: 1.5rem;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+  }
+}
+
+.icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: $accent-tint;
+  color: $accent;
+
+  svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
+.number {
+  @include label($accent);
+}
+
+.title {
+  margin-top: 0.4rem;
+  @include card-title;
+}
+
+.body {
+  margin-top: 0.5rem;
+  @include small-text;
+}
+
+// ── Ways of working ──
+.arrangements {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid $line;
+}
+
+.arrangementsLabel {
+  @include label;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.chip {
+  padding: 0.5rem 1rem;
+  border-radius: $radius-pill;
+  background: $accent-tint;
+  color: $accent;
+  font-size: 0.85rem;
+  font-weight: 700;
+}

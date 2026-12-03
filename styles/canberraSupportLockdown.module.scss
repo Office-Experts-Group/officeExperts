@@ -1,0 +1,90 @@
+// styles/canberraSupportLockdown.module.scss
+@use "./globals.scss" as *;
+
+// ── Dark band ───────────────────────────────
+.section {
+  background: $dark-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow-on-dark;
+}
+
+.heading {
+  @include heading-section-on-dark;
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.lede {
+  margin-top: 1.25rem;
+  @include lede($white-75);
+}
+
+// ── Three working principles ────────────────
+.points {
+  list-style: none;
+  margin-top: 2rem;
+}
+
+.point {
+  padding: 1.25rem 0;
+  border-top: 1px solid $white-12;
+}
+
+.pointTitle {
+  @include card-title(sm, $white);
+}
+
+.pointText {
+  margin-top: 0.35rem;
+  @include small-text($white-65);
+  @include inline-link($accent-on-dark);
+}
+
+// ── Diagram ─────────────────────────────────
+.diagram {
+  padding: 2rem;
+  background: $dark-surface;
+  border-radius: $radius;
+  color: $white-75;
+}
+
+.gate {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: 1.25rem;
+  @include small-text($white-55);
+}

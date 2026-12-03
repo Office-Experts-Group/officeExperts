@@ -1,72 +1,114 @@
+// app/microsoft-support-and-training-perth/page.js
 import React from "react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
 
+// Static imports: above the fold
 import ServiceHero from "@/components/ServiceHero";
-import Promo from "@/components/Promo";
-import Contact from "@/components/Contact";
-import ExpertsAwait from "@/components/ExpertsAwait";
-import CTASupport from "../(components)/CTASupport";
-import AnimateOnScroll from "@/components/AnimateOnScroll";
+import PerthSupportIntro from "./(components)/PerthSupportIntro";
 
-import styles from "@/styles/supportPage.module.scss";
-import perth from "@/public/pageHeros/perth.webp";
-import perthMob from "@/public/pageHeros/mob/perthMob.webp";
-import askExpert from "@/public/askExpert540x480.webp";
-import support from "@/public/support.webp";
+// Dynamically imported: below the fold
+const PerthSupportFixes = dynamic(
+  () => import("./(components)/PerthSupportFixes"),
+);
+const PerthSupportTraining = dynamic(
+  () => import("./(components)/PerthSupportTraining"),
+);
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const PerthSupportFaq = dynamic(() => import("./(components)/PerthSupportFaq"));
+const Contact = dynamic(() => import("@/components/Contact"));
 
+// Schema generators shared across the site (no LocalBusiness on support pages, so
+// this page and /microsoft-consultants-perth don't compete as the same entity)
 import {
-  generateLocalBusinessSchema,
-  generateWebSiteSchema,
   generateProfessionalServiceSchema,
+  generateWebSiteSchema,
 } from "@/utils/schemaGenerators";
 
+// Hero images
+import perth from "@/public/pageHeros/perth.webp";
+import perthMob from "@/public/pageHeros/mob/perthMob.webp";
+
+// Kept in sync with the constants in layout.js
 const PAGE_URL =
   "https://www.officeexperts.com.au/microsoft-support-and-training-perth";
+const PAGE_TITLE = "Microsoft Support and Training Perth | Office Experts";
+const PAGE_DESCRIPTION =
+  "Perth-based Microsoft specialists part of a national team. We fix Excel, Access, Power BI and Power Platform problems, then train your team to use them.";
 
-// Schema data for the page
 const schemaData = {
   "@context": "https://schema.org",
   "@graph": [
-    generateLocalBusinessSchema({
-      pageUrl: PAGE_URL,
-      city: "Perth",
-      regionCode: "WA",
-      nearbyAreas: [], // optional
-    }),
     generateProfessionalServiceSchema(),
     generateWebSiteSchema(),
 
+    // ── Service ──────────────────────────────
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Microsoft Support and Training in Perth",
+      serviceType: "Microsoft software support and training",
+      description: PAGE_DESCRIPTION,
+      url: PAGE_URL,
+      provider: {
+        "@type": "Organization",
+        name: "Office Experts Group",
+        url: "https://www.officeexperts.com.au",
+        telephone: "1300102810",
+        email: "consult@officeexperts.com.au",
+      },
+      areaServed: [
+        { "@type": "City", name: "Perth" },
+        { "@type": "AdministrativeArea", name: "Western Australia" },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Microsoft support and training in Perth",
+        itemListElement: [
+          "Excel and VBA repair and health checks",
+          "Access and SQL Server database support",
+          "Power BI report repair and clean-up",
+          "Power Automate and Power Apps fixes",
+          "Word, PowerPoint and Outlook template support",
+          "Microsoft 365, Teams and SharePoint support",
+          "Copilot and AI tool training",
+          "Microsoft Office training for teams",
+        ].map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
+      },
+    },
+
+    // ── WebPage ──────────────────────────────
     {
       "@type": "WebPage",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-perth",
-      url: "https://www.officeexperts.com.au/microsoft-support-and-training-perth",
-      name: "Microsoft Support and Training Perth | Office Experts Group",
-      description:
-        "Professional Microsoft support and training services in Perth. Our experts provide customised training, technical support and troubleshooting.",
+      "@id": PAGE_URL,
+      url: PAGE_URL,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      about: { "@id": `${PAGE_URL}#service` },
       isPartOf: {
         "@id": "https://www.officeexperts.com.au#website",
       },
       datePublished: "2025-03-13T00:00:00+00:00",
-      dateModified: "2025-07-29T00:00:00+00:00",
+      dateModified: "2026-12-01T00:00:00+08:00",
       breadcrumb: {
-        "@id":
-          "https://www.officeexperts.com.au/microsoft-support-and-training-perth#breadcrumb",
+        "@id": `${PAGE_URL}#breadcrumb`,
       },
       inLanguage: "en-AU",
       potentialAction: [
         {
           "@type": "ReadAction",
-          target: [
-            "https://www.officeexperts.com.au/microsoft-support-and-training-perth",
-          ],
+          target: [PAGE_URL],
         },
       ],
     },
+
+    // ── BreadcrumbList: Home > page (no Locations level) ──
     {
       "@type": "BreadcrumbList",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-perth#breadcrumb",
+      "@id": `${PAGE_URL}#breadcrumb`,
       itemListElement: [
         {
           "@type": "ListItem",
@@ -84,24 +126,7 @@ const schemaData = {
   ],
 };
 
-const PerthSupportTraining = () => {
-  const supportServices = [
-    "Immediate Remote Troubleshooting – Resolving critical Excel crashes, recovering corrupted Word documents or rectifying Access database errors.",
-    "Routine Maintenance & System Health Checks – Ensuring your applications and tools run efficiently with proactive monitoring and reviews.",
-    "Custom Solution Debugging – Fixing errors and improving functionality in custom-built Excel models, Access databases, Word documents or Power App solutions.",
-    "Office 365 Setup & Administration – Undergoing user management, updating security configurations and migrating data from legacy systems.",
-    "Microsoft Application Integration – Automating workflows between Excel, Outlook, SharePoint, Power Automate and other Microsoft products.",
-    "Security & Compliance Implementation – Protecting sensitive data with appropriate permission controls, encryption and audit tracking functionality.",
-    "Data Recovery & System Restoration – Recovering lost Excel spreadsheets, restoring Access database backups and repairing Power Automate flows.",
-  ];
-
-  const trainingServices = [
-    "Excel – Running through advanced formulas, Power Query automation, VBA macros, interactive dashboards and financial modelling.",
-    "Word – Efficient document formatting, automated templates, custom formatting ribbons and mail merge functionality for bulk communications.",
-    "Access – Database structuring, query optimisation and migrating legacy Access applications to the cloud.",
-    "Power Platform – Creating Power Apps for internal business workflows, automating tasks with Power Automate and visualising data in Power BI.",
-  ];
-
+const PerthSupportTrainingPage = () => {
   return (
     <>
       <script
@@ -111,168 +136,73 @@ const PerthSupportTraining = () => {
 
       <main>
         <ServiceHero
-          title="Microsoft Office Support & Personalised Training – Perth"
+          title="Microsoft Support and Training Perth"
           desktopImage={perth}
           mobileImage={perthMob}
-          altDesk="Perth"
-          altMob="Perth"
+          altDesk="Perth, Western Australia"
+          altMob="Perth, Western Australia"
         />
-        <section className={styles.supportPage}>
-          <section className={styles.pageHeader}>
-            <h2 className={styles.leadText}>
-              At Office Experts Group, we specialise in expert support and
-              tailored training for all Microsoft products including Excel,
-              Word, Access and Microsoft's Power Platform. With over 25 years of
-              industry experience, we help businesses of all sizes resolve
-              issues, optimise workflows and gain deeper expertise in their
-              Microsoft tools.
-            </h2>
-          </section>
-
-          <section className={styles.pageSegment}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={askExpert}
-                  alt="Man pulling out a card saying Ask an Expert"
-                  width={540}
-                  height={480}
-                />
-              </div>
-            </AnimateOnScroll>
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Expert Microsoft Support Services</h2>
-                <p>
-                  We provide fast, reliable assistance to keep your Microsoft
-                  Office environment and tools running smoothly. We offer both
-                  on-demand troubleshooting and ongoing support, ensuring your
-                  systems remain efficient, secure and optimised for business
-                  operations. Examples of the types of services we offer
-                  include:
-                </p>
-
-                <div className={styles.points}>
-                  {supportServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <Promo
-            h2={"Perth's Trusted Microsoft Solutions Team"}
-            p={
-              "With 25+ years of experience, our local specialists deliver the support and training your business needs to thrive with Microsoft technologies."
-            }
-          />
-
-          <section className={`${styles.pageSegment} ${styles.lastSegment}`}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Personalised Training for Your Business Needs</h2>
-                <p>
-                  Our customised Microsoft is targeted and hands-on, designed to
-                  help you or your team master specific tools and solutions. We
-                  provide practical, real-world sessions tailored to your
-                  business needs. Our sessions can be delivered one-on-one or in
-                  small teams, focusing on solving real challenges and enhancing
-                  efficiency with the right Microsoft tools.
-                </p>
-
-                <div className={styles.points}>
-                  {trainingServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={support}
-                  alt="Man in office supporting customer"
-                  width={600}
-                  height={400}
-                />
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <div className={styles.experts}>
-            <ExpertsAwait />
-          </div>
-
-          <CTASupport />
-
-          <section className={styles.conclusion}>
-            <h2>Why Choose Local Microsoft Perth Support and Training?</h2>
-            <p>
-              Working with our Perth-based Microsoft specialists ensures you
-              receive responsive, personalised service that understands local
-              business needs. Our consultants are familiar with the unique
-              requirements of WA businesses and can provide both scheduled
-              on-site visits and rapid remote assistance when urgent issues
-              arise. Our combined support and training approach has helped
-              hundreds of businesses over the last 25 years.
-            </p>
-          </section>
-
-          <Contact />
-        </section>
+        <PerthSupportIntro />
+        <PerthSupportFixes />
+        <YourArea
+          place="Perth"
+          locations={["perth"]}
+          heading="Two Perth specialists,"
+          headingAccent="one national team."
+          theme="dark"
+        >
+          <p>
+            Two of our senior analyst programmers are based in Perth, covering
+            Power Platform, Excel, VBA, Access, SQL Server and Power BI. They
+            work Perth hours and can run training and workshops across the metro
+            area, with the wider national team joining when a job needs more
+            depth.
+          </p>
+        </YourArea>
+        <PerthSupportTraining />
+        <RelatedLinks
+          theme="dark"
+          eyebrow="Case Studies"
+          heading="Repair and rebuild work"
+          headingAccent="in practice"
+          links={[
+            {
+              href: "/case-studies/community-services-excel-consolidation-rebuild",
+              linkText: "See how the workbook was rebuilt",
+              title: "Rebuilding a 400MB Excel reporting file",
+              description:
+                "A community services organisation ran its reporting from an Excel file that had grown to around 400MB. We consolidated the data and rebuilt the workbook so it opens quickly and can be maintained by the team that uses it.",
+              image: "/case-studies/community-services-excelLg.png",
+              imageAlt:
+                "Excel reporting workbook rebuilt for a community services organisation",
+            },
+            {
+              href: "/case-studies/retail-analytics-automated-review-deck-generator",
+              linkText: "Explore the deck generator",
+              title: "Turning Power BI figures into review decks automatically",
+              description:
+                "A retail analytics team was building its review presentations by hand from reporting data. We automated the deck generation from Power BI, so each review starts from a finished, consistent PowerPoint.",
+              image: "/case-studies/retail-analytics-deck-generatorLg.png",
+              imageAlt:
+                "Automated PowerPoint review deck generated from Power BI data",
+            },
+            {
+              href: "/case-studies/film-crew-booking-system-access-nextjs-rebuild",
+              linkText: "See the Azure SQL migration",
+              title: "Migrating a VM-locked Access 2000 database to Azure",
+              description:
+                "The client's entire crew booking operation ran on a native Access 2000 database that would only work inside a virtual machine, with no way for its website to connect to it. We moved the data onto Azure SQL Server, rebuilt the Access front end on the OEG Access framework, and rewrote the WordPress website in Next.js with a direct connection to the cloud database. The new site loads 10x faster.",
+              image: "/case-studies/film-crew-booking-system-rebuildLg.png",
+              imageAlt:
+                "Access booking system and Next.js website on Azure SQL Server for a freelance film and screen crew agency",
+            },
+          ]}
+        />
+        <PerthSupportFaq />
+        <Contact />
       </main>
     </>
   );
 };
 
-export default PerthSupportTraining;
+export default PerthSupportTrainingPage;

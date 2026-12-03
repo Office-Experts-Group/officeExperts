@@ -1,0 +1,105 @@
+// styles/brisbaneSupportCaseStudy.module.scss
+// Screenshot left, story and figures right (light section).
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.grid {
+  max-width: $container;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5rem;
+  align-items: center;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+// ── Screenshot ──────────────────────────────
+// next/image `fill` needs a positioned parent with a size
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: $radius;
+  overflow: hidden;
+  background: $white;
+  box-shadow: $shadow-panel;
+}
+
+// Contain, not cover, so no part of the real screenshot is cropped
+.image {
+  object-fit: contain;
+}
+
+// ── Story ───────────────────────────────────
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  margin-bottom: 1.5rem;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.body {
+  @include lede;
+
+  & + & {
+    margin-top: 1rem;
+  }
+}
+
+// ── Figures: one row each, number then label ──
+.figures {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin: 2.25rem 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: $radius;
+    background: $white;
+  }
+}
+
+.value {
+  min-width: 1.5rem;
+  font-size: 2rem;
+  font-weight: $heading-weight;
+  line-height: 1;
+  color: $accent;
+}
+
+.label {
+  @include small-text;
+}
+
+.link {
+  @include arrow-link;
+}

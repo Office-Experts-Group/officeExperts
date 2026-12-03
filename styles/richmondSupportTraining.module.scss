@@ -1,0 +1,92 @@
+// styles/sydneySupportTraining.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// Heading left, intro and button right
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  @include lede;
+}
+
+.cta {
+  margin-top: 1.5rem;
+}
+
+// ── Session formats ─────────────────────────
+.formats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-block: 3rem;
+
+  @include belowDesktop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.format {
+  padding: 1.5rem;
+  border-radius: $radius;
+  background: $white;
+}
+
+.formatTitle {
+  @include card-title(sm);
+}
+
+.formatText {
+  margin-top: 0.5rem;
+  @include small-text;
+}
+
+.formatSuits {
+  margin-top: 1rem;
+  @include label($accent);
+}

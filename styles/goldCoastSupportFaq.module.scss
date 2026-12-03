@@ -1,0 +1,79 @@
+// styles/goldCoastSupportFaq.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// ── Accordion ───────────────────────────────
+.item {
+  border-top: 1px solid $line;
+
+  &:last-child {
+    border-bottom: 1px solid $line;
+  }
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  list-style: none;
+  @include card-title;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // Plus that turns into a minus when open
+  &::after {
+    content: "+";
+    flex-shrink: 0;
+    color: $accent;
+  }
+
+  .item[open] &::after {
+    content: "\2212";
+  }
+}
+
+.answer {
+  max-width: 44rem;
+  padding-bottom: 1.5rem;
+  @include body-text;
+}

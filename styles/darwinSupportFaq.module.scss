@@ -1,0 +1,100 @@
+// styles/darwinSupportFaq.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// Two columns, one per topic group
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.groupTitle {
+  margin-bottom: 1.25rem;
+  @include card-title(lg);
+}
+
+.items {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.item {
+  background: $light-bg;
+  border-radius: $radius;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  list-style: none;
+  @include card-title(sm);
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: $accent;
+  }
+}
+
+// Swap the plus for a minus while open
+.item[open] .question::after {
+  content: "\2212";
+}
+
+.answer {
+  padding: 0 1.5rem 1.5rem;
+  @include small-text;
+}

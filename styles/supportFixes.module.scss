@@ -1,0 +1,97 @@
+// styles/supportFixes.module.scss
+// Shared by every {City}SupportFixes.jsx. Platform cards: problem, fix, link.
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.header {
+  max-width: 760px;
+  margin-bottom: 3.5rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  margin-bottom: 1.25rem;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.intro {
+  @include lede;
+}
+
+// ── Cards ───────────────────────────────────
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+
+  @include belowDesktop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 2rem 1.75rem;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+.platform {
+  margin-bottom: 1.25rem;
+  @include card-title;
+}
+
+.label {
+  margin-bottom: 0.35rem;
+  @include label;
+}
+
+.problem {
+  margin-bottom: 1.1rem;
+  @include small-text($text-primary);
+}
+
+.fix {
+  margin-bottom: 1.5rem;
+  @include small-text;
+}
+
+// Pushed to the bottom so links line up across a row
+.link {
+  margin-top: auto;
+  @include arrow-link;
+}

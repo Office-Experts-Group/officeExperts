@@ -1,0 +1,280 @@
+// styles/wollongongSupportFixes.module.scss
+@use "./globals.scss" as *;
+
+// Tile ids double as grid area names (and as the drawing keys in the JSX)
+$tiles: access, excel, word, ppt, apps, automate, bi, m365, copilot, legacy;
+
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// ── Header ──
+.header {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2rem 5rem;
+  align-items: end;
+  margin-bottom: 3rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  @include lede;
+}
+
+// ── Bento grid ──
+// Eight columns on desktop give mixed spans: 4 wide (access), 3 wide (ppt, bi, m365,
+// copilot), 2 wide (excel, word, automate), one 2 x 2 tall tile (apps) and a 6 wide band.
+// Areas exist on desktop only, so below desktop nothing can create stray implicit lines.
+.grid {
+  display: grid;
+  gap: 1.25rem;
+
+  @include tabletUp {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktopUp {
+    grid-template-columns: repeat(8, 1fr);
+    grid-auto-rows: minmax(13rem, auto);
+    grid-template-areas:
+      "access   access   access   access   excel  excel  word   word"
+      "ppt      ppt      ppt      bi       bi     bi     apps   apps"
+      "m365     m365     m365     copilot  copilot copilot apps  apps"
+      "automate automate legacy   legacy   legacy legacy legacy legacy";
+  }
+}
+
+@each $tile in $tiles {
+  .#{$tile} {
+    @include desktopUp {
+      grid-area: #{$tile};
+    }
+  }
+}
+
+// Larger tiles take two columns on tablets, and one column again on phones
+.access,
+.ppt,
+.bi,
+.m365,
+.copilot,
+.legacy {
+  @include tablet {
+    grid-column: span 2;
+  }
+  @include phoneLandscape {
+    grid-column: span 2;
+  }
+}
+
+// ── Tile ──
+// isolation + z-index -1 on the drawing keeps it behind the text without wrapping the text
+.tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  border-radius: $radius;
+}
+
+.tag {
+  margin-bottom: 0.75rem;
+  @include label;
+}
+
+.title {
+  margin-bottom: 0.75rem;
+  @include card-title(lg);
+}
+
+.desc {
+  @include body-text;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+// ── Tile drawings: one per tile, bottom-right corner, low opacity ──
+.art {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  height: 50%;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Featured tile: wide, so text on the left and the biggest drawing in the right corner
+.access {
+  .art {
+    width: 45%;
+    height: 70%;
+  }
+
+  .title,
+  .desc {
+    @include desktopUp {
+      max-width: 60%;
+    }
+  }
+}
+
+// Tall tile: the drawing fills the lower half
+.apps .art {
+  width: 90%;
+  height: 50%;
+}
+
+// Three-column tiles: a wider corner drawing, text left free to use most of the tile
+.ppt,
+.bi,
+.m365,
+.copilot {
+  .art {
+    width: 45%;
+    height: 50%;
+  }
+}
+
+// Wide band across the bottom right
+.legacy {
+  .art {
+    width: 40%;
+    height: 75%;
+  }
+
+  .title,
+  .desc {
+    @include desktopUp {
+      max-width: 62%;
+    }
+  }
+}
+
+// Below desktop the drawings are smaller and sit behind less text
+@include belowDesktop {
+  .tile .art,
+  .tile.apps .art {
+    width: 45%;
+    height: 40%;
+  }
+}
+
+// ── Colour themes ──
+.lightTile {
+  background: $white;
+  border: 1px solid $border;
+
+  .tag {
+    color: $accent;
+  }
+
+  .title {
+    color: $text-primary;
+  }
+
+  .art {
+    color: $accent;
+    opacity: 0.09;
+  }
+
+  .link {
+    @include arrow-link($accent);
+  }
+}
+
+.darkTile {
+  background: $dark-bg;
+
+  .tag {
+    color: $accent-on-dark;
+  }
+
+  .title {
+    color: $white;
+  }
+
+  .desc {
+    color: $white-75;
+  }
+
+  .art {
+    color: $white;
+    opacity: 0.07;
+  }
+
+  .link {
+    @include arrow-link($accent-on-dark);
+  }
+}
+
+.accentTile {
+  background: $accent;
+
+  .tag {
+    color: $white-75;
+  }
+
+  .title {
+    color: $white;
+  }
+
+  .desc {
+    color: $white-88;
+  }
+
+  .art {
+    color: $white;
+    opacity: 0.1;
+  }
+
+  .link {
+    @include arrow-link($white);
+  }
+}

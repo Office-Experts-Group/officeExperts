@@ -1,0 +1,93 @@
+// styles/northernRiversSupportFaq.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// ── Two columns, one per topic group ────────
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.groupTitle {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid $line-strong;
+  @include label($accent);
+}
+
+// ── Native details ──────────────────────────
+.item {
+  border-bottom: 1px solid $line;
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  list-style: none;
+  @include card-title(sm);
+
+  // Hide the default marker, then draw our own plus and minus
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "+";
+    flex-shrink: 0;
+    color: $accent;
+  }
+
+  .item[open] &::after {
+    content: "\2212";
+  }
+}
+
+.answer {
+  padding-bottom: 1.25rem;
+  @include body-text;
+}

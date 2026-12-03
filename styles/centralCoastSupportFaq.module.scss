@@ -1,0 +1,98 @@
+// styles/centralCoastSupportFaq.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// Two columns of topic groups; a group is never split across columns
+.columns {
+  column-count: 2;
+  column-gap: 3rem;
+
+  @include belowDesktop {
+    column-count: 1;
+  }
+}
+
+.group {
+  break-inside: avoid;
+  margin-bottom: 2.5rem;
+}
+
+.groupTitle {
+  margin-bottom: 1rem;
+  @include label($accent);
+}
+
+.item {
+  margin-bottom: 0.75rem;
+  padding-inline: 1.5rem;
+  background: $white;
+  border-radius: $radius;
+}
+
+.question {
+  padding: 1.25rem 0;
+  list-style: none;
+  cursor: pointer;
+  @include card-title(sm);
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "+";
+    float: right;
+    color: $accent;
+  }
+
+  .item[open] &::after {
+    content: "\2013";
+  }
+}
+
+.answer {
+  padding-bottom: 1.25rem;
+  @include body-text;
+  @include inline-link;
+}
+
+.more {
+  margin-top: 0.75rem;
+}

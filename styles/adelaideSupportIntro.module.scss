@@ -1,0 +1,120 @@
+// styles/adelaideSupportIntro.module.scss
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 8rem;
+
+  @include tablet {
+    padding: 6rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 5rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+// Copy left, signpost card right
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4rem;
+  align-items: start;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+// ── Copy ────────────────────────────────────
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  margin-bottom: 1.75rem;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  margin-bottom: 1.25rem;
+  @include lede($text-primary);
+}
+
+.body {
+  margin-bottom: 1.25rem;
+  @include body-text;
+}
+
+// Delivery note sits on a soft panel so the honesty line is easy to find
+.note {
+  background: $light-bg;
+  border-radius: $radius;
+  padding: 1.25rem 1.5rem;
+  @include body-text;
+}
+
+.cta {
+  margin-top: 2rem;
+}
+
+// ── Signpost card ───────────────────────────
+.card {
+  background: $dark-bg;
+  border-radius: $radius;
+  padding: 2.5rem;
+
+  @include phone {
+    padding: 2rem 1.5rem;
+  }
+}
+
+.cardLabel {
+  @include label($accent-on-dark);
+}
+
+.cardTitle {
+  margin: 0.75rem 0 1.5rem;
+  @include card-title(lg, $white);
+}
+
+// SVG strokes inherit this colour via currentColor
+.fork {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin-bottom: 1.75rem;
+  color: $white-35;
+}
+
+.paths {
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.pathName {
+  margin-bottom: 0.35rem;
+  @include label($white-75);
+}
+
+.pathText {
+  @include small-text($white-65);
+}
+
+.cardLink {
+  @include arrow-link($accent-on-dark);
+}

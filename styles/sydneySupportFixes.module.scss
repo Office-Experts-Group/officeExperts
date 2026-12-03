@@ -1,0 +1,248 @@
+// styles/sydneySupportFixes.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 44rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.subtitle {
+  margin-top: 1rem;
+  @include lede;
+}
+
+// ── Bento grid ──────────────────────────────
+// Desktop: four columns, the Word tile spans 2x2 and the Access tile is tall.
+// Below desktop the named areas are dropped (they are only set inside desktopUp).
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(16rem, auto);
+  gap: 1.25rem;
+
+  @include desktopUp {
+    grid-template-areas:
+      "word word excel excel"
+      "word word access powerpoint"
+      "automate apps access bi"
+      "m365 copilot copilot legacy";
+  }
+  @include belowDesktop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Assign each tile its grid area on desktop only
+@each $name in word, excel, access, powerpoint, automate, apps, bi, m365,
+  copilot, legacy
+{
+  .#{$name} {
+    @include desktopUp {
+      grid-area: #{$name};
+    }
+  }
+}
+
+// The large and wide tiles take a full row on tablets
+.word,
+.excel,
+.copilot {
+  @include belowDesktop {
+    grid-column: span 2;
+  }
+  @include mobile {
+    grid-column: auto;
+  }
+}
+
+// ── Tiles ───────────────────────────────────
+.tile {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 2rem;
+  border-radius: $radius;
+}
+
+// Background illustration: kept to the bottom-right corner, clear of the text
+.art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  height: 50%;
+  pointer-events: none;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Large and tall tiles have more free space, so their art can be bigger
+.word .art {
+  width: 65%;
+  height: 55%;
+}
+
+.access .art {
+  width: 70%;
+  height: 50%;
+}
+
+// Wide tiles: text stays on the left, art takes the free right-hand side
+.excel,
+.copilot {
+  .content {
+    max-width: 60%;
+
+    @include mobile {
+      max-width: none;
+    }
+  }
+
+  .art {
+    width: 40%;
+    height: 100%;
+
+    @include mobile {
+      width: 55%;
+      height: 50%;
+    }
+  }
+}
+
+.content {
+  position: relative;
+}
+
+.tag {
+  margin-bottom: 0.6rem;
+  @include label;
+}
+
+.title {
+  @include card-title;
+}
+
+.text {
+  margin-top: 0.6rem;
+  @include small-text;
+}
+
+.link {
+  margin-top: 1rem;
+  @include arrow-link;
+}
+
+// Featured tile gets larger type
+.word {
+  .title {
+    font-size: 1.8rem;
+  }
+  .text {
+    max-width: 30rem;
+  }
+}
+
+// ── Themes ──────────────────────────────────
+.themeDark {
+  background: $dark-bg;
+
+  .art {
+    color: $white;
+    opacity: 0.3;
+  }
+  .tag {
+    color: $accent-on-dark;
+  }
+  .title {
+    color: $white;
+  }
+  .text {
+    color: $white-75;
+  }
+  .link {
+    color: $accent-on-dark;
+  }
+}
+
+.themeAccent {
+  background: $accent;
+
+  .art {
+    color: $white;
+    opacity: 0.2;
+  }
+  .tag {
+    color: $white-75;
+  }
+  .title {
+    color: $white;
+  }
+  .text {
+    color: $white-88;
+  }
+  .link {
+    color: $white;
+  }
+}
+
+.themeLight {
+  background: $light-bg;
+
+  .art {
+    color: $accent;
+    opacity: 0.09;
+  }
+  .tag {
+    color: $accent;
+  }
+  .title {
+    color: $text-primary;
+  }
+  .text {
+    color: $text-secondary;
+  }
+  .link {
+    color: $accent;
+  }
+}

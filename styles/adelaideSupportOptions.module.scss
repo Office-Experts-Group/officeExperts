@@ -1,0 +1,109 @@
+// styles/adelaideSupportOptions.module.scss
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 8rem;
+
+  @include tablet {
+    padding: 6rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 5rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// ── Header (centred, narrow) ────────────────
+.header {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  margin-bottom: 1.25rem;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  @include lede;
+}
+
+// ── Lifecycle diagram ───────────────────────
+.diagram {
+  max-width: 900px;
+  margin: 0 auto 3.5rem;
+}
+
+// Connector colour for the SVG (currentColor)
+.lifecycle {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: $line-strong;
+}
+
+// ── Table ───────────────────────────────────
+.tableWrap {
+  overflow-x: auto;
+  border-radius: $radius;
+  background: $light-bg;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+
+  th,
+  td {
+    padding: 1.4rem 1.5rem;
+    vertical-align: top;
+    border-bottom: 1px solid $line;
+  }
+
+  thead th {
+    @include label($text-secondary);
+  }
+
+  td {
+    @include small-text;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: none;
+  }
+}
+
+.rowHead {
+  white-space: nowrap;
+  @include card-title(sm);
+}
+
+// ── Hand-off line ───────────────────────────
+.handoff {
+  max-width: 760px;
+  margin: 2.5rem auto 0;
+  text-align: center;
+  @include body-text;
+  @include inline-link;
+}

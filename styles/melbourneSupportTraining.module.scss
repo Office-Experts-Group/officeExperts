@@ -1,0 +1,111 @@
+// styles/melbourneSupportTraining.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 8rem;
+
+  @include tablet {
+    padding: 6rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 5rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+// ── Sticky split: heading and formats left, topics right ──
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 6rem;
+  align-items: start;
+  max-width: $container;
+  margin-inline: auto;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.left {
+  position: sticky;
+  top: $header-offset;
+
+  @include belowDesktop {
+    position: static;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.intro {
+  margin-top: 1.25rem;
+  @include lede;
+}
+
+// ── Formats ──
+.formats {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  list-style: none;
+}
+
+.formatName {
+  @include card-title(sm);
+}
+
+.formatText {
+  margin-top: 0.25rem;
+  @include small-text;
+}
+
+// ── Topics by platform ──
+.topics {
+  list-style: none;
+}
+
+.topic {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid $border;
+
+  &:first-child {
+    border-top: 1px solid $border;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+.topicPlatform {
+  @include label($accent);
+}
+
+.topicText {
+  @include body-text;
+}
+
+.topicLink {
+  margin-top: 0.75rem;
+  @include arrow-link;
+}

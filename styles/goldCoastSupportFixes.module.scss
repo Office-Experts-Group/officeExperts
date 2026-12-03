@@ -1,0 +1,198 @@
+// styles/goldCoastSupportFixes.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 44rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  margin-top: 1rem;
+  @include lede;
+}
+
+// ── Bento grid ──────────────────────────────
+// Three columns on desktop: the tall tile spans two rows, the wide tile two
+// columns, which adds up to exactly twelve cells (four full rows, no gaps).
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+
+  // Two columns: dense packing lets a later tile fill the gap before the wide tile
+  @include belowDesktop {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-flow: dense;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  background: $white;
+  border-radius: $radius;
+  color: $accent;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+.tall {
+  grid-row: span 2;
+  background: $dark-bg;
+  color: $accent-on-dark;
+
+  @include mobile {
+    grid-row: auto;
+  }
+}
+
+.wide {
+  grid-column: span 2;
+  background: $accent;
+  color: $white;
+
+  @include mobile {
+    grid-column: auto;
+  }
+}
+
+.art {
+  width: 100%;
+  max-width: 9rem;
+  margin-bottom: 0.5rem;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .tall & {
+    max-width: 13rem;
+  }
+}
+
+.platform {
+  @include label($accent);
+
+  .tall & {
+    color: $accent-on-dark;
+  }
+  .wide & {
+    color: $white-75;
+  }
+}
+
+.title {
+  @include card-title;
+
+  .tall &,
+  .wide & {
+    color: $white;
+  }
+}
+
+.body {
+  @include small-text;
+
+  .tall & {
+    color: $white-75;
+  }
+  .wide & {
+    color: $white-88;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.link {
+  @include arrow-link;
+
+  .tall & {
+    color: $accent-on-dark;
+  }
+  .wide & {
+    color: $white;
+  }
+}
+
+// ── Illustration parts (used by (svgs)/GoldCoastFixArt.jsx) ──
+// Colour follows the tile via currentColor; red dashes mark what is wrong.
+.artLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.artFill {
+  fill: currentColor;
+}
+
+.artSoft {
+  fill: currentColor;
+  opacity: 0.2;
+}
+
+.artWarn {
+  fill: none;
+  stroke: $replace-x;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  // Red on the accent tile would vanish, so the marks go white there
+  .wide & {
+    stroke: $white;
+  }
+}

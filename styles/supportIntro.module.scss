@@ -1,0 +1,117 @@
+// styles/supportIntro.module.scss
+// Shared by every {City}SupportIntro.jsx on /microsoft-support-and-training-{city}.
+// Layout only: all copy is written in each city's component.
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 5rem;
+  align-items: start;
+
+  @include desktop {
+    grid-template-columns: 1fr 340px;
+    gap: 3.5rem;
+  }
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+// ── Left: copy ──────────────────────────────
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  margin-bottom: 1.5rem;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.body {
+  @include inline-link;
+
+  p {
+    margin-bottom: 1rem;
+    @include lede;
+  }
+}
+
+// Wrapper for the global .btn
+.cta {
+  margin-top: 2rem;
+}
+
+// ── Right: "is this the right page?" panel ──
+.panel {
+  background: $dark-bg;
+  border-radius: $radius;
+  padding: 2.25rem 2rem;
+}
+
+.panelLabel {
+  margin-bottom: 1.5rem;
+  @include label($accent-on-dark);
+}
+
+.group + .group {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid $white-12;
+}
+
+.groupTitle {
+  margin-bottom: 0.85rem;
+  @include card-title(sm, $white);
+}
+
+.list {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+// Small dot instead of a bullet so the list stays tidy on the dark panel
+.item {
+  position: relative;
+  padding-left: 1.25rem;
+  @include small-text($white-75);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: $accent-on-dark;
+  }
+}
+
+.panelLink {
+  margin-top: 1.25rem;
+  @include arrow-link($accent-on-dark);
+}

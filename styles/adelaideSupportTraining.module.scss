@@ -1,0 +1,217 @@
+// styles/adelaideSupportTraining.module.scss
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 8rem;
+
+  @include tablet {
+    padding: 6rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 5rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// ── Header ──────────────────────────────────
+.header {
+  max-width: 720px;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  margin-bottom: 1.25rem;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  @include lede;
+}
+
+// ── Formats: three plain cards (not numbered) ──
+.formats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.format {
+  background: $light-bg;
+  border-radius: $radius;
+  padding: 2rem;
+}
+
+.formatName {
+  margin-bottom: 0.6rem;
+  @include card-title;
+}
+
+.formatText {
+  @include small-text;
+}
+
+// ── Tabs ────────────────────────────────────
+.tabs {
+  margin-bottom: 4rem;
+}
+
+// Scrolls sideways on narrow screens rather than wrapping awkwardly
+.tabList {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.tab {
+  flex-shrink: 0;
+  padding: 0.7rem 1.25rem;
+  border: none;
+  border-radius: $radius-pill;
+  background: $light-bg;
+  color: $text-secondary;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+.tabActive,
+.tabActive:hover {
+  background: $accent;
+  color: $white;
+}
+
+// Panel: intro and link left, topic list right
+.panel {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3rem;
+  background: $dark-bg;
+  border-radius: $radius;
+  padding: 3rem;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2.25rem 1.75rem;
+  }
+}
+
+.panelTitle {
+  margin-bottom: 0.75rem;
+  @include card-title(lg, $white);
+}
+
+.panelIntro {
+  margin-bottom: 1.5rem;
+  @include small-text($white-65);
+}
+
+.panelLink {
+  @include arrow-link($accent-on-dark);
+}
+
+.items {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+// Small dot marker instead of a bullet
+.item {
+  position: relative;
+  padding-left: 1.5rem;
+  @include small-text($white-88);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: $accent-on-dark;
+  }
+}
+
+// ── Case study proof ────────────────────────
+.proof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+// next/image `fill` needs a positioned, sized parent
+.proofImage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: $radius;
+  overflow: hidden;
+  background: $light-bg;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.proofLabel {
+  @include label($accent);
+}
+
+.proofTitle {
+  margin: 0.6rem 0 1rem;
+  @include card-title(lg);
+}
+
+.proofText {
+  margin-bottom: 1.5rem;
+  @include body-text;
+}
+
+.proofLink {
+  @include arrow-link;
+}

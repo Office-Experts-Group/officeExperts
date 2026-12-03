@@ -1,72 +1,143 @@
+// app/microsoft-support-and-training-gold-coast/page.js
+// Gold Coast support and training page (help intent: fix what already exists and
+// train the people who use it). Its sibling, /microsoft-consultants-gold-coast,
+// covers building new things; the two pages link to each other from the intro copy.
 import React from "react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
+import Link from "next/link";
 
 import ServiceHero from "@/components/ServiceHero";
-import Promo from "@/components/Promo";
-import Contact from "@/components/Contact";
-import ExpertsAwait from "@/components/ExpertsAwait";
-import CTASupport from "../(components)/CTASupport";
-import AnimateOnScroll from "@/components/AnimateOnScroll";
+import GoldCoastSupportIntro from "./(components)/GoldCoastSupportIntro";
 
-import styles from "@/styles/supportPage.module.scss";
 import goldCoast from "@/public/pageHeros/goldCoast.webp";
 import goldCoastMob from "@/public/pageHeros/mob/goldCoastMob.webp";
-import askExpert from "@/public/askExpert540x480.webp";
-import support from "@/public/support.webp";
 
+// No LocalBusiness on the support pages, so they don't compete with the consultants page
 import {
-  generateLocalBusinessSchema,
-  generateWebSiteSchema,
   generateProfessionalServiceSchema,
+  generateWebSiteSchema,
 } from "@/utils/schemaGenerators";
 
+// Everything below the first segment is split into its own chunk
+const GoldCoastSupportFixes = dynamic(
+  () => import("./(components)/GoldCoastSupportFixes"),
+);
+const GoldCoastSupportRhythm = dynamic(
+  () => import("./(components)/GoldCoastSupportRhythm"),
+);
+const GoldCoastSupportTraining = dynamic(
+  () => import("./(components)/GoldCoastSupportTraining"),
+);
+const GoldCoastSupportFaq = dynamic(
+  () => import("./(components)/GoldCoastSupportFaq"),
+);
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const Contact = dynamic(() => import("@/components/Contact"));
+
+// Keep these constants in sync with layout.js
 const PAGE_URL =
   "https://www.officeexperts.com.au/microsoft-support-and-training-gold-coast";
+const PAGE_TITLE = "Microsoft Support and Training Gold Coast | Office Experts";
+const PAGE_DESCRIPTION =
+  "Excel, Word, Access, Power Platform and Copilot help for Gold Coast teams: fixes before the holiday rush and training on your own files.";
 
-// Schema data for the page
+// The FAQPage schema is rendered inside GoldCoastSupportFaq from the same
+// array as the visible questions, so it is not repeated here.
 const schemaData = {
   "@context": "https://schema.org",
   "@graph": [
-    generateLocalBusinessSchema({
-      pageUrl: PAGE_URL,
-      city: "Gold Coast",
-      regionCode: "QLD",
-      nearbyAreas: [], // optional
-    }),
     generateProfessionalServiceSchema(),
     generateWebSiteSchema(),
 
     {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Microsoft Support and Training Gold Coast",
+      serviceType: "Microsoft software support and training",
+      description: PAGE_DESCRIPTION,
+      url: PAGE_URL,
+      provider: {
+        "@type": "Organization",
+        name: "Office Experts Group",
+        url: "https://www.officeexperts.com.au",
+        telephone: "1300102810",
+        email: "consult@officeexperts.com.au",
+      },
+      areaServed: [
+        { "@type": "City", name: "Gold Coast" },
+        { "@type": "AdministrativeArea", name: "Queensland" },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Microsoft support and training for Gold Coast businesses",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Repair and support for Excel, Word, Access, PowerPoint and Outlook",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Fixes for Power Apps, Power Automate and Power BI",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "SharePoint, Teams and Microsoft 365 support",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Copilot and AI agent support",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Health checks before busy periods",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Staff training on your own files and templates",
+            },
+          },
+        ],
+      },
+    },
+
+    {
       "@type": "WebPage",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-gold-coast",
-      url: "https://www.officeexperts.com.au/microsoft-support-and-training-gold-coast",
-      name: "Microsoft Support and Training Gold Coast | Office Experts Group",
-      description:
-        "Professional Microsoft support and training services in Gold Coast. Our local experts provide customised training, technical support and troubleshooting.",
+      "@id": PAGE_URL,
+      url: PAGE_URL,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      about: { "@id": `${PAGE_URL}#service` },
       isPartOf: {
         "@id": "https://www.officeexperts.com.au#website",
       },
       datePublished: "2025-03-13T00:00:00+00:00",
-      dateModified: "2025-07-29T00:00:00+00:00",
-      breadcrumb: {
-        "@id":
-          "https://www.officeexperts.com.au/microsoft-support-and-training-gold-coast#breadcrumb",
-      },
+      // Gold Coast is UTC+10:00 all year (no daylight saving)
+      dateModified: "2026-11-30T00:00:00+10:00",
+      breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
       inLanguage: "en-AU",
-      potentialAction: [
-        {
-          "@type": "ReadAction",
-          target: [
-            "https://www.officeexperts.com.au/microsoft-support-and-training-gold-coast",
-          ],
-        },
-      ],
+      potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],
     },
+
     {
       "@type": "BreadcrumbList",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-gold-coast#breadcrumb",
+      "@id": `${PAGE_URL}#breadcrumb`,
       itemListElement: [
         {
           "@type": "ListItem",
@@ -84,195 +155,48 @@ const schemaData = {
   ],
 };
 
-const GoldCoastSupportTraining = () => {
-  const supportServices = [
-    "Immediate Remote Troubleshooting – Resolving critical Excel crashes, recovering corrupted Word documents or rectifying Access database errors.",
-    "Routine Maintenance & System Health Checks – Ensuring your applications and tools run efficiently with proactive monitoring and reviews.",
-    "Custom Solution Debugging – Fixing errors and improving functionality in custom-built Excel models, Access databases, Word documents or Power App solutions.",
-    "Office 365 Setup & Administration – Undergoing user management, updating security configurations and migrating data from legacy systems.",
-    "Microsoft Application Integration – Automating workflows between Excel, Outlook, SharePoint, Power Automate and other Microsoft products.",
-    "Security & Compliance Implementation – Protecting sensitive data with appropriate permission controls, encryption and audit tracking functionality.",
-    "Data Recovery & System Restoration – Recovering lost Excel spreadsheets, restoring Access database backups and repairing Power Automate flows.",
-  ];
+const GoldCoastSupportTrainingPage = () => (
+  <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    />
 
-  const trainingServices = [
-    "Excel – Running through advanced formulas, Power Query automation, VBA macros, interactive dashboards and financial modelling.",
-    "Word – Efficient document formatting, automated templates, custom formatting ribbons and mail merge functionality for bulk communications.",
-    "Access – Database structuring, query optimisation and migrating legacy Access applications to the cloud.",
-    "Power Platform – Creating Power Apps for internal business workflows, automating tasks with Power Automate and visualising data in Power BI.",
-  ];
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    <main>
+      <ServiceHero
+        title="Microsoft Support and Training Gold Coast"
+        desktopImage={goldCoast}
+        mobileImage={goldCoastMob}
+        altDesk="Gold Coast coastline and city skyline"
+        altMob="Gold Coast coastline and city skyline"
       />
 
-      <main>
-        <ServiceHero
-          title="Microsoft Office Support & Personalised Training – Gold Coast"
-          desktopImage={goldCoast}
-          mobileImage={goldCoastMob}
-          altDesk="Gold Coast"
-          altMob="Gold Coast"
-        />
-        <section className={styles.supportPage}>
-          <section className={styles.pageHeader}>
-            <h2 className={styles.leadText}>
-              At Office Experts Group, we specialise in expert support and
-              tailored training for all Microsoft products including Excel,
-              Word, Access and Microsoft's Power Platform. With over 25 years of
-              industry experience, we help businesses of all sizes resolve
-              issues, optimise workflows and gain deeper expertise in their
-              Microsoft tools.
-            </h2>
-          </section>
+      <GoldCoastSupportIntro />
+      <GoldCoastSupportFixes />
+      <GoldCoastSupportRhythm />
+      <GoldCoastSupportTraining />
 
-          <section className={styles.pageSegment}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={askExpert}
-                  alt="Man pulling out a card saying Ask an Expert"
-                  width={540}
-                  height={480}
-                />
-              </div>
-            </AnimateOnScroll>
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Expert Microsoft Support Services</h2>
-                <p>
-                  We provide fast, reliable assistance to keep your Microsoft
-                  Office environment and tools running smoothly. We offer both
-                  on-demand troubleshooting and ongoing support, ensuring your
-                  systems remain efficient, secure and optimised for business
-                  operations. Examples of the types of services we offer
-                  include:
-                </p>
+      {/* Renders only when meetTheTeam.js has Gold Coast people */}
+      <YourArea
+        place="Gold Coast"
+        locations={["goldCoast"]}
+        theme="dark"
+        heading="Meet your"
+        headingAccent="Gold Coast consultants."
+      >
+        <p>
+          Our Gold Coast consultants cover Excel and databases, web-to-Office
+          integration, Power Platform and Dynamics 365, and Word and PowerPoint
+          design. Most sessions run over Teams, with a visit in person when it
+          will genuinely help, such as a workshop for a whole shift roster.{" "}
+          <Link href="/meet-the-team">Meet the wider team</Link>.
+        </p>
+      </YourArea>
 
-                <div className={styles.points}>
-                  {supportServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
+      <GoldCoastSupportFaq />
+      <Contact />
+    </main>
+  </>
+);
 
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <Promo
-            h2={"Gold Coast's Trusted Microsoft Solutions Team"}
-            p={
-              "With 25+ years of experience, our local specialists deliver the support and training your business needs to thrive with Microsoft technologies."
-            }
-          />
-
-          <section className={`${styles.pageSegment} ${styles.lastSegment}`}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Personalised Training for Your Business Needs</h2>
-                <p>
-                  Our customised Microsoft is targeted and hands-on, designed to
-                  help you or your team master specific tools and solutions. We
-                  provide practical, real-world sessions tailored to your
-                  business needs. Our sessions can be delivered one-on-one or in
-                  small teams, focusing on solving real challenges and enhancing
-                  efficiency with the right Microsoft tools.
-                </p>
-
-                <div className={styles.points}>
-                  {trainingServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={support}
-                  alt="Man in office supporting customer"
-                  width={600}
-                  height={400}
-                />
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <div className={styles.experts}>
-            <ExpertsAwait />
-          </div>
-
-          <CTASupport />
-
-          <section className={styles.conclusion}>
-            <h2>Why Choose Local Microsoft Gold Coast Support and Training?</h2>
-            <p>
-              Working with our Gold Coast-based Microsoft specialists ensures
-              you receive responsive, personalised service that understands
-              local business needs. Our consultants are familiar with the unique
-              requirements of Queensland businesses and can provide both
-              scheduled on-site visits and rapid remote assistance when urgent
-              issues arise. Our combined support and training approach has
-              helped hundreds of businesses over the last 25 years.
-            </p>
-          </section>
-
-          <Contact />
-        </section>
-      </main>
-    </>
-  );
-};
-
-export default GoldCoastSupportTraining;
+export default GoldCoastSupportTrainingPage;

@@ -1,0 +1,140 @@
+// styles/darwinSupportTrainingTabs.module.scss
+@use "./globals.scss" as *;
+
+// ── Tab bar: scrolls sideways on phones, wraps onto a second row elsewhere
+// so no platform is ever cut off ──
+.bar {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.4rem;
+  background: $light-bg;
+  border-radius: $radius-pill;
+
+  @include tabletUp {
+    flex-wrap: wrap;
+    border-radius: $radius;
+  }
+}
+
+.tab {
+  flex-shrink: 0;
+  padding: 0.75rem 1.2rem;
+  border: none;
+  border-radius: $radius-pill;
+  background: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: $text-secondary;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    color: $accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+// The chosen platform: accent background, light text
+.active {
+  background: $accent;
+  color: $white;
+
+  &:hover {
+    color: $white;
+  }
+}
+
+// ── Content for the chosen platform ──
+.panel {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  background: $light-bg;
+  border-radius: $radius;
+  padding: 2.5rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  @include phone {
+    padding: 1.25rem;
+  }
+}
+
+// The display above would otherwise override the hidden attribute
+.panel[hidden] {
+  display: none;
+}
+
+.copy {
+  @include inline-link;
+}
+
+.gist {
+  @include label($accent);
+}
+
+.title {
+  margin-top: 0.5rem;
+  @include card-title(lg);
+}
+
+.text {
+  margin-top: 0.75rem;
+  @include body-text;
+}
+
+.link {
+  margin-top: 1.25rem;
+  @include arrow-link;
+}
+
+.covers {
+  background: $white;
+  border-radius: $radius;
+  padding: 1.75rem 2rem;
+
+  @include phone {
+    padding: 1.25rem 1rem;
+  }
+}
+
+.coversLabel {
+  @include label;
+}
+
+.list {
+  list-style: none;
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.item {
+  position: relative;
+  padding-left: 1.5rem;
+  @include small-text;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: $accent;
+  }
+}

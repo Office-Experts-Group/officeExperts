@@ -1,34 +1,14 @@
 // app/microsoft-consultants-adelaide/(components)/AdelaideIntro.jsx
 import React from "react";
+import Link from "next/link";
 
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import AdelaideMap from "../(svgs)/AdelaideMap";
 
 import styles from "@/styles/adelaideIntro.module.scss";
 
-// What we cover, in the same plain terms a client would use
-const facts = [
-  {
-    label: "Hours",
-    value:
-      "We schedule around Adelaide business hours, including the half-hour difference with the eastern states.",
-  },
-  {
-    label: "Delivery",
-    value:
-      "Remote-first with screen-share workshops. In person only when it genuinely helps, by arrangement.",
-  },
-  {
-    label: "Reach",
-    value:
-      "Adelaide CBD, North Adelaide, Port Adelaide, Glenelg, Mawson Lakes, Tonsley, the Hills and regional South Australia.",
-  },
-  {
-    label: "Platforms",
-    value:
-      "Excel, Word, Access, PowerPoint, Power Platform, Microsoft 365, plus AI and custom agent building.",
-  },
-];
+// The old `facts` array was never rendered and has been removed. Its time-zone
+// point now lives on /microsoft-support-and-training-adelaide (AdelaideTraining).
 
 const steps = [
   {
@@ -78,11 +58,21 @@ const AdelaideIntro = () => (
               practical problems and get more out of the software they already
               use.
             </p>
+            {/* No Adelaide staff (see meetTheTeam.js), so no "local support" claim */}
             <p className={styles.body}>
               Our team works across Australia, with specialist consultants
               matched to the requirements of each project. Most work is
-              delivered remotely through Teams meetings and shared files, with
-              local support available when needed.
+              delivered remotely through Teams meetings and shared files, and
+              in-person workshops can be arranged when they are worth the trip.
+              If you need an existing system fixed or a team trained rather than
+              something new built, see{" "}
+              <Link
+                href="/microsoft-support-and-training-adelaide"
+                className={styles.inlineLink}
+              >
+                Microsoft support and training in Adelaide
+              </Link>
+              .
             </p>
             <div className={styles.ctaRow}>
               <a href="#contact" className={styles.btn}>

@@ -1,0 +1,98 @@
+// styles/brisbaneSupportIntro.module.scss
+// Short copy left, on-site vs remote coverage panel right (white section).
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.grid {
+  max-width: $container;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+// ── Copy ────────────────────────────────────
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.body {
+  max-width: 480px;
+  margin: 1.5rem 0 2.25rem;
+  @include lede;
+  @include inline-link;
+}
+
+// ── Coverage panel: two side-by-side groups ──
+.panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: $light-bg;
+  border-radius: $radius;
+
+  @include phone {
+    grid-template-columns: 1fr;
+  }
+}
+
+.group {
+  padding: 2rem 1.75rem;
+
+  & + & {
+    border-left: 1px solid $line;
+
+    @include phone {
+      border-left: 0;
+      border-top: 1px solid $line;
+    }
+  }
+}
+
+.groupLabel {
+  @include label($accent);
+}
+
+.groupNote {
+  margin: 0.5rem 0 1.25rem;
+  @include small-text($text-muted);
+}
+
+.items {
+  list-style: none;
+
+  li {
+    padding: 0.7rem 0;
+    border-top: 1px solid $line;
+    @include card-title(sm);
+  }
+}

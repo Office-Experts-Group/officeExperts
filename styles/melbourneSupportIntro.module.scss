@@ -1,0 +1,93 @@
+// styles/melbourneSupportIntro.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 4rem 1.25rem;
+  }
+}
+
+// Single column on smaller screens; copy beside the quick links panel on desktop
+.inner {
+  display: grid;
+  gap: 3rem;
+  max-width: $container;
+  margin-inline: auto;
+
+  @include desktopUp {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    gap: 6rem;
+    align-items: center;
+  }
+}
+
+// Heading, copy and button stacked in one column
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.headline {
+  max-width: 24ch;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.copy {
+  max-width: 70ch;
+  margin-block: 1.75rem 2.25rem;
+  @include inline-link;
+
+  p {
+    @include lede;
+  }
+
+  p + p {
+    margin-top: 1rem;
+  }
+}
+
+.quickLinks {
+  padding: 2rem;
+
+  ul {
+    list-style: none;
+  }
+
+  li + li {
+    border-top: 1px solid $border;
+  }
+
+  a {
+    display: block;
+    padding-block: 0.75rem;
+    @include arrow-link;
+  }
+}
+
+.quickTitle {
+  @include card-title;
+}
+
+.groupLabel {
+  margin-block: 1.5rem 0.25rem;
+  @include label;
+}

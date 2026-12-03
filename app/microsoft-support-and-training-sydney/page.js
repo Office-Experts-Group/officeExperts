@@ -1,72 +1,134 @@
+// app/microsoft-support-and-training-sydney/page.js
 import React from "react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
 
 import ServiceHero from "@/components/ServiceHero";
-import Promo from "@/components/Promo";
-import Contact from "@/components/Contact";
-import ExpertsAwait from "@/components/ExpertsAwait";
-import CTASupport from "../(components)/CTASupport";
-import AnimateOnScroll from "@/components/AnimateOnScroll";
+import SydneySupportIntro from "./(components)/SydneySupportIntro";
 
-import styles from "@/styles/supportPage.module.scss";
 import sydney from "@/public/pageHeros/sydney.webp";
 import sydneyMob from "@/public/pageHeros/mob/sydneyMob.webp";
-import askExpert from "@/public/askExpert540x480.webp";
-import support from "@/public/support.webp";
 
 import {
-  generateLocalBusinessSchema,
-  generateWebSiteSchema,
   generateProfessionalServiceSchema,
+  generateWebSiteSchema,
 } from "@/utils/schemaGenerators";
 
+// Everything below the first section loads on demand
+const SydneySupportFixes = dynamic(
+  () => import("./(components)/SydneySupportFixes"),
+);
+const SydneySupportTraining = dynamic(
+  () => import("./(components)/SydneySupportTraining"),
+);
+const SydneySupportFaq = dynamic(
+  () => import("./(components)/SydneySupportFaq"),
+);
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const Contact = dynamic(() => import("@/components/Contact"));
+
+// Keep PAGE_URL, PAGE_TITLE and PAGE_DESCRIPTION in sync with layout.js
 const PAGE_URL =
   "https://www.officeexperts.com.au/microsoft-support-and-training-sydney";
+const PAGE_TITLE = "Microsoft Support and Training Sydney | Office Experts";
+const PAGE_DESCRIPTION =
+  "Microsoft support and training for Sydney teams: template rescue, inherited Excel and Access files, Word, Power Platform fixes and Copilot integration.";
+
+const relatedLinks = [
+  {
+    href: "/case-studies/research-organisation-access-kanban-planner",
+    linkText: "Read the case study",
+    title: "An Access planner a research team could run itself",
+    description:
+      "A planning board built in Access so a research organisation could see and move its work in one place.",
+    image: "/case-studies/research-kanban-planner-boardLg.webp",
+    imageAlt:
+      "Screenshot of the Access kanban planner built for a research organisation",
+  },
+  {
+    href: "/case-studies/manufacturing-project-setup-automation",
+    linkText: "Read the case study",
+    title: "Project set-up automated with Power Automate",
+    description:
+      "A manufacturer replaced a manual project set-up routine with a flow that does the repetitive steps for them.",
+    image: "/case-studies/manufacturing-project-setupLg.webp",
+    imageAlt:
+      "Screenshot of the project set-up automation built for a manufacturer",
+  },
+  {
+    href: "/case-studies/retail-power-bi-partner-reporting-security",
+    linkText: "Read the case study",
+    title: "Power BI reporting with the right people seeing the right data",
+    description:
+      "Partner reporting in Power BI, set up so each audience sees only the figures meant for them.",
+    image: "/case-studies/retail-power-bi-partner-securityLg.webp",
+    imageAlt:
+      "Screenshot of the secured Power BI partner reports built for a retailer",
+  },
+];
 
 // Schema data for the page
 const schemaData = {
   "@context": "https://schema.org",
   "@graph": [
-    generateLocalBusinessSchema({
-      pageUrl: PAGE_URL,
-      city: "Sydney",
-      regionCode: "NSW",
-      nearbyAreas: [], // optional
-    }),
     generateProfessionalServiceSchema(),
     generateWebSiteSchema(),
 
     {
-      "@type": "WebPage",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-sydney",
-      url: "https://www.officeexperts.com.au/microsoft-support-and-training-sydney",
-      name: "Microsoft Support and Training Sydney | Office Experts Group",
-      description:
-        "Professional Microsoft support and training services in Sydney. Our experts provide customised training, technical support and troubleshooting.",
-      isPartOf: {
-        "@id": "https://www.officeexperts.com.au#website",
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Microsoft Support and Training in Sydney",
+      serviceType: "Microsoft software support and training",
+      description: PAGE_DESCRIPTION,
+      url: PAGE_URL,
+      provider: {
+        "@type": "Organization",
+        name: "Office Experts Group",
+        url: "https://www.officeexperts.com.au",
+        telephone: "1300102810",
+        email: "consult@officeexperts.com.au",
       },
-      datePublished: "2025-03-13T00:00:00+00:00",
-      dateModified: "2025-07-29T00:00:00+00:00",
-      breadcrumb: {
-        "@id":
-          "https://www.officeexperts.com.au/microsoft-support-and-training-sydney#breadcrumb",
-      },
-      inLanguage: "en-AU",
-      potentialAction: [
-        {
-          "@type": "ReadAction",
-          target: [
-            "https://www.officeexperts.com.au/microsoft-support-and-training-sydney",
-          ],
-        },
+      areaServed: [
+        { "@type": "City", name: "Sydney" },
+        { "@type": "AdministrativeArea", name: "New South Wales" },
       ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Microsoft support and training in Sydney",
+        itemListElement: [
+          "Word template and document support",
+          "Excel model review and repair",
+          "Access database rescue and documentation",
+          "PowerPoint and Outlook support",
+          "Power Platform support",
+          "Microsoft 365 tidy-up",
+          "Copilot and AI agent rollout support",
+          "Microsoft Office training for teams",
+        ].map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
+      },
     },
+
+    {
+      "@type": "WebPage",
+      "@id": PAGE_URL,
+      url: PAGE_URL,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      about: { "@id": `${PAGE_URL}#service` },
+      isPartOf: { "@id": "https://www.officeexperts.com.au#website" },
+      datePublished: "2025-03-13T00:00:00+00:00",
+      dateModified: "2026-12-02T00:00:00+11:00",
+      breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
+      inLanguage: "en-AU",
+      potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],
+    },
+
     {
       "@type": "BreadcrumbList",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-sydney#breadcrumb",
+      "@id": `${PAGE_URL}#breadcrumb`,
       itemListElement: [
         {
           "@type": "ListItem",
@@ -84,195 +146,53 @@ const schemaData = {
   ],
 };
 
-const SydneySupportTraining = () => {
-  const supportServices = [
-    "Immediate Remote Troubleshooting – Resolving critical Excel crashes, recovering corrupted Word documents or rectifying Access database errors.",
-    "Routine Maintenance & System Health Checks – Ensuring your applications and tools run efficiently with proactive monitoring and reviews.",
-    "Custom Solution Debugging – Fixing errors and improving functionality in custom-built Excel models, Access databases, Word documents or Power App solutions.",
-    "Office 365 Setup & Administration – Undergoing user management, updating security configurations and migrating data from legacy systems.",
-    "Microsoft Application Integration – Automating workflows between Excel, Outlook, SharePoint, Power Automate and other Microsoft products.",
-    "Security & Compliance Implementation – Protecting sensitive data with appropriate permission controls, encryption and audit tracking functionality.",
-    "Data Recovery & System Restoration – Recovering lost Excel spreadsheets, restoring Access database backups and repairing Power Automate flows.",
-  ];
+const SydneySupportTrainingPage = () => (
+  <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    />
 
-  const trainingServices = [
-    "Excel – Running through advanced formulas, Power Query automation, VBA macros, interactive dashboards and financial modelling.",
-    "Word – Efficient document formatting, automated templates, custom formatting ribbons and mail merge functionality for bulk communications.",
-    "Access – Database structuring, query optimisation and migrating legacy Access applications to the cloud.",
-    "Power Platform – Creating Power Apps for internal business workflows, automating tasks with Power Automate and visualising data in Power BI.",
-  ];
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    <main>
+      <ServiceHero
+        title="Microsoft Support and Training Sydney"
+        desktopImage={sydney}
+        mobileImage={sydneyMob}
+        altDesk="Sydney city view"
+        altMob="Sydney city view"
       />
 
-      <main>
-        <ServiceHero
-          title="Microsoft Office Support & Personalised Training – Sydney"
-          desktopImage={sydney}
-          mobileImage={sydneyMob}
-          altDesk="Sydney"
-          altMob="Sydney"
-        />
-        <section className={styles.supportPage}>
-          <section className={styles.pageHeader}>
-            <h2 className={styles.leadText}>
-              At Office Experts Group, we specialise in expert support and
-              tailored training for all Microsoft products including Excel,
-              Word, Access and Microsoft's Power Platform. With over 25 years of
-              industry experience, we help businesses of all sizes resolve
-              issues, optimise workflows and gain deeper expertise in their
-              Microsoft tools.
-            </h2>
-          </section>
+      <SydneySupportIntro />
+      <SydneySupportFixes />
+      <RelatedLinks
+        theme="dark"
+        eyebrow="Examples"
+        heading="The kind of work"
+        headingAccent="behind the fixes."
+        links={relatedLinks}
+      />
+      <SydneySupportTraining />
 
-          <section className={styles.pageSegment}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={askExpert}
-                  alt="Man pulling out a card saying Ask an Expert"
-                  width={540}
-                  height={480}
-                />
-              </div>
-            </AnimateOnScroll>
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Expert Microsoft Support Services</h2>
-                <p>
-                  We provide fast, reliable assistance to keep your Microsoft
-                  Office environment and tools running smoothly. We offer both
-                  on-demand troubleshooting and ongoing support, ensuring your
-                  systems remain efficient, secure and optimised for business
-                  operations. Examples of the types of services we offer
-                  include:
-                </p>
+      {/* Renders only because meetTheTeam.js has Sydney-based people */}
+      <YourArea
+        place="Sydney"
+        locations={["sydney"]}
+        theme="dark"
+        heading="Three specialists"
+        headingAccent="based in Sydney."
+      >
+        <p>
+          Three of our senior analyst programmers live in Sydney, so a workshop
+          in your meeting room or a look at a problem at the desk is a realistic
+          option. Everything else runs over Teams, with the wider national team
+          joining when a job needs more depth.
+        </p>
+      </YourArea>
 
-                <div className={styles.points}>
-                  {supportServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
+      <SydneySupportFaq />
+      <Contact />
+    </main>
+  </>
+);
 
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <Promo
-            h2={"Sydney's Trusted Microsoft Solutions Team"}
-            p={
-              "With 25+ years of experience, our local specialists deliver the support and training your business needs to thrive with Microsoft technologies."
-            }
-          />
-
-          <section className={`${styles.pageSegment} ${styles.lastSegment}`}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Personalised Training for Your Business Needs</h2>
-                <p>
-                  Our customised Microsoft is targeted and hands-on, designed to
-                  help you or your team master specific tools and solutions. We
-                  provide practical, real-world sessions tailored to your
-                  business needs. Our sessions can be delivered one-on-one or in
-                  small teams, focusing on solving real challenges and enhancing
-                  efficiency with the right Microsoft tools.
-                </p>
-
-                <div className={styles.points}>
-                  {trainingServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={support}
-                  alt="Man in office supporting customer"
-                  width={600}
-                  height={400}
-                />
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <div className={styles.experts}>
-            <ExpertsAwait />
-          </div>
-
-          <CTASupport />
-
-          <section className={styles.conclusion}>
-            <h2>Why Choose Local Microsoft Sydney Support and Training?</h2>
-            <p>
-              Working with our Sydney-based Microsoft specialists ensures you
-              receive responsive, personalised service that understands local
-              business needs. Our consultants are familiar with the unique
-              requirements of NSW businesses and can provide both scheduled
-              on-site visits and rapid remote assistance when urgent issues
-              arise. Our combined support and training approach has helped
-              hundreds of businesses over the last 25 years.
-            </p>
-          </section>
-
-          <Contact />
-        </section>
-      </main>
-    </>
-  );
-};
-
-export default SydneySupportTraining;
+export default SydneySupportTrainingPage;

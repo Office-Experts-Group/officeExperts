@@ -1,0 +1,101 @@
+// styles/darwinSupportLowBandwidth.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $dark-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// Heading and lead left, diagram right
+.top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 4rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow-on-dark;
+}
+
+.heading {
+  @include heading-section-on-dark;
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.lead {
+  margin-top: 1.25rem;
+  @include lede($white-75);
+}
+
+.diagram {
+  background: $dark-surface;
+  border-radius: $radius;
+  padding: 2rem;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @include phone {
+    padding: 1.25rem;
+  }
+}
+
+.points {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.point {
+  background: $dark-surface;
+  border-radius: $radius;
+  padding: 2rem;
+
+  @include phone {
+    padding: 1.5rem;
+  }
+}
+
+.pointTitle {
+  @include card-title(md, $white);
+}
+
+.pointText {
+  margin-top: 0.75rem;
+  @include small-text($white-75);
+}

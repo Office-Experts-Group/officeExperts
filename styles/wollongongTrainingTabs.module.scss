@@ -1,0 +1,175 @@
+// styles/wollongongTrainingTabs.module.scss
+@use "./globals.scss" as *;
+
+// Size of the inverted corner on each side of a tab. Neighbouring tabs are two curves
+// apart, so every tab keeps its own flared feet whether or not it is selected.
+$curve: 0.75rem;
+
+// ── Light tray so the white tabs stand out from the white section ──
+.tabs {
+  margin-top: 3.5rem;
+  padding: 1.5rem 1.5rem 1.5rem;
+
+  @include belowDesktop {
+    padding: 0.75rem;
+  }
+}
+
+// One shadow around the joined silhouette of tabs, curves and panel, so there is no
+// shadow line where the selected tab meets the panel
+.frame {
+  filter: drop-shadow(0 0.4rem 0.9rem rgb(0 0 0 / 12%))
+    drop-shadow(0 0.1rem 0.2rem rgb(0 0 0 / 8%));
+}
+
+// ── Tab strip: browser-style tabs ──
+.list {
+  display: flex;
+  gap: $curve * 2;
+  // The first tab's left curve must clear the panel's rounded corner
+  padding-inline: $radius + $curve;
+
+  // Tabs would be squeezed too far here, so they become a tidy grid of rounded buttons
+  @include belowDesktop {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding-inline: 0;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.tab {
+  position: relative;
+  // Tabs shrink and wrap their labels rather than leaving the box
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.4rem;
+  padding: 0.85rem 1.1rem;
+  border: 0;
+  border-radius: $curve $curve 0 0;
+  background: $white;
+  color: $text-secondary;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+
+  // The two curves are empty boxes whose box-shadow paints the tab colour into the corner
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: $curve;
+    height: $curve;
+  }
+
+  &::before {
+    left: -$curve;
+    border-bottom-right-radius: $curve;
+    box-shadow: ($curve * 0.5) ($curve * 0.5) 0 ($curve * 0.5) $white;
+  }
+
+  &::after {
+    right: -$curve;
+    border-bottom-left-radius: $curve;
+    box-shadow: ($curve * -0.5) ($curve * 0.5) 0 ($curve * 0.5) $white;
+  }
+
+  &:not(.active):hover {
+    opacity: 0.85;
+  }
+
+  @include belowDesktop {
+    margin-top: 0;
+    border-radius: $curve;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    // An odd tab out takes the full row
+    &:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+  }
+}
+
+// The selected tab stands taller and overlaps the panel by a pixel so there is no seam
+.active {
+  z-index: 2;
+  margin-top: 0;
+  margin-bottom: -1px;
+  color: $accent;
+  box-shadow: inset 0 3px 0 $accent;
+
+  @include belowDesktop {
+    margin-bottom: 0;
+  }
+}
+
+// ── Panel ──
+.panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 4rem;
+  padding: 2.5rem;
+  border-radius: $radius;
+  background: $white;
+
+  // display: grid would otherwise override the hidden attribute
+  &[hidden] {
+    display: none;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.5rem;
+  }
+}
+
+.panelTitle {
+  margin-bottom: 0.75rem;
+  @include card-title(lg);
+}
+
+.panelText {
+  @include body-text;
+}
+
+.link {
+  margin-top: 1.25rem;
+  @include arrow-link;
+}
+
+.topics {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+.topic {
+  position: relative;
+  padding-left: 1.5rem;
+  @include body-text($text-primary);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: $accent;
+  }
+}

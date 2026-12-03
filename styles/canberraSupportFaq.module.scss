@@ -1,0 +1,96 @@
+// styles/canberraSupportFaq.module.scss
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// ── Two columns, grouped by topic ───────────
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.groupHeading {
+  margin-bottom: 0.5rem;
+  @include label($accent);
+}
+
+// ── Native details accordion ────────────────
+.item {
+  border-bottom: 1px solid $line-strong;
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  list-style: none;
+  cursor: pointer;
+  @include card-title(sm);
+
+  // Hide the default marker in WebKit
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // Plus that turns into a minus when open
+  &::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: $accent;
+
+    .item[open] & {
+      content: "\2212";
+    }
+  }
+}
+
+.answer {
+  padding-bottom: 1.5rem;
+  @include small-text;
+}

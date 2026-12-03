@@ -1,0 +1,111 @@
+// styles/sydneyTrainingTabs.module.scss
+@use "./globals.scss" as *;
+
+// ── Tab bar: folder-style tabs that sit on the panel ──
+// Inactive tabs are dark and the selected tab is white, joining the white panel.
+.list {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.tab {
+  flex: 0 0 auto;
+  padding: 1rem 1.5rem;
+  border-radius: 0.9rem 0.9rem 0 0;
+  background: $dark-bg;
+  color: $white-75;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: $dark-mid;
+  }
+}
+
+.active,
+.active:hover {
+  background: $white;
+  color: $text-primary;
+}
+
+// ── Panel ───────────────────────────────────
+.panel {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  padding: 2.5rem;
+  border-radius: 0 $radius $radius $radius;
+  background: $white;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  @include phone {
+    padding: 1.5rem;
+  }
+}
+
+// The display above would override the `hidden` attribute, so restore it
+.panel[hidden] {
+  display: none;
+}
+
+.title {
+  @include card-title(lg);
+}
+
+.description {
+  margin-top: 0.75rem;
+  @include body-text;
+}
+
+.audienceLabel {
+  margin-top: 1.5rem;
+  @include label;
+}
+
+.audience {
+  margin-top: 0.35rem;
+  @include small-text;
+}
+
+.link {
+  margin-top: 1.5rem;
+  @include arrow-link;
+}
+
+// ── What we cover ───────────────────────────
+.cover {
+  padding: 1.75rem;
+  border-radius: $radius;
+  background: $light-bg;
+}
+
+.coverLabel {
+  @include label($accent);
+}
+
+.points {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+
+  li {
+    position: relative;
+    padding-left: 1.75rem;
+    @include body-text($text-primary);
+
+    &::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      color: $accent;
+      font-weight: 700;
+    }
+  }
+}

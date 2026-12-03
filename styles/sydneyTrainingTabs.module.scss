@@ -1,0 +1,153 @@
+// styles/sydneyTrainingTabs.module.scss
+@use "./globals.scss" as *;
+
+// Size of the inverted curve where the selected tab meets the panel
+$curve: 0.75rem;
+
+// ── Tab strip: browser-style tabs sitting on the panel ──
+// The selected tab is white like the panel. Its ::before and ::after draw the
+// inverted curves at its lower corners so the tab flows into the panel.
+.list {
+  display: flex;
+  align-items: flex-end;
+  gap: $curve;
+  // Room for the first tab's left curve, clear of the panel's rounded corner
+  padding-inline: calc(#{$radius} + #{$curve});
+
+  @include mobile {
+    overflow-x: auto;
+  }
+}
+
+.tab {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 0.85rem 1.5rem;
+  border-radius: $curve;
+  background: transparent;
+  color: $text-secondary;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: $border;
+  }
+}
+
+.active,
+.active:hover {
+  z-index: 1;
+  border-radius: $curve $curve 0 0;
+  background: $white;
+  color: $text-primary;
+}
+
+// Inverted curves: a transparent corner with a white shadow filling the rest
+.active::before,
+.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: $curve;
+  height: $curve;
+  pointer-events: none;
+}
+
+.active::before {
+  left: -$curve;
+  border-bottom-right-radius: $curve;
+  box-shadow: calc(#{$curve} / 2) calc(#{$curve} / 2) 0 calc(#{$curve} / 2)
+    $white;
+}
+
+.active::after {
+  right: -$curve;
+  border-bottom-left-radius: $curve;
+  box-shadow: calc(#{$curve} / -2) calc(#{$curve} / 2) 0 calc(#{$curve} / 2)
+    $white;
+}
+
+// ── Panel: full width, two columns ──────────
+.panel {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  padding: 2.5rem;
+  border-radius: $radius;
+  background: $white;
+  box-shadow: 10px 10px 10px #00000036;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  @include phone {
+    padding: 1.5rem;
+  }
+}
+
+// The display above would override the `hidden` attribute, so restore it
+.panel[hidden] {
+  display: none;
+}
+
+// Left column: every text element sets its own size and colour so nothing
+// depends on inherited defaults
+.title {
+  @include card-title(lg);
+}
+
+.description {
+  margin-top: 0.75rem;
+  @include body-text;
+}
+
+.audienceLabel {
+  margin-top: 1.75rem;
+  @include label($accent);
+}
+
+.audience {
+  margin-top: 0.4rem;
+  @include body-text($text-primary);
+}
+
+.link {
+  margin-top: 1.75rem;
+  @include arrow-link;
+}
+
+// Right column: what the session covers
+.cover {
+  padding: 1.75rem;
+  border-radius: $radius;
+  background: $light-bg;
+}
+
+.coverLabel {
+  @include label($accent);
+}
+
+.points {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+
+  li {
+    position: relative;
+    padding-left: 1.75rem;
+    @include body-text($text-primary);
+
+    &::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      color: $accent;
+      font-weight: 700;
+    }
+  }
+}

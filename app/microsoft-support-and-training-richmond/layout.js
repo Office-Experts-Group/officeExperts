@@ -1,21 +1,26 @@
+// app/microsoft-support-and-training-richmond/layout.js
 import React from "react";
 
-export const metadata = {
-  // Basic metadata
-  title: "Microsoft Support and Training Richmond | Office Experts",
-  description:
-    "Professional Microsoft support and training services in Richmond. Our experts provide customised training, technical support and troubleshooting.",
+// Constants are kept in sync with page.js (PAGE_URL, title and description)
+const PAGE_URL =
+  "https://www.officeexperts.com.au/microsoft-support-and-training-richmond";
+const PAGE_TITLE = "Microsoft Support and Training Richmond | Office Experts";
+const PAGE_DESCRIPTION =
+  "Get expert Microsoft support in Richmond for Excel, Word, Access, Power Platform and Microsoft 365. We troubleshoot issues, improve business solutions and provide practical team training.";
+const OG_IMAGE = "/logo.png";
 
-  // OpenGraph
+export const metadata = {
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+
   openGraph: {
-    title: "Microsoft Support and Training Richmond | Office Experts",
-    description:
-      "Professional Microsoft support and training services in Richmond. Our experts provide customised training, technical support and troubleshooting.",
-    url: "https://www.officeexperts.com.au/microsoft-support-and-training-richmond",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Office Experts Group",
     images: [
       {
-        url: "/logo.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Office Experts Group Logo",
@@ -25,21 +30,14 @@ export const metadata = {
     type: "website",
   },
 
-  // Additional metadata
-  keywords: [
-    // Location-based
-    "Microsoft support Richmond",
-    "Microsoft training Richmond",
-  ],
+  keywords: ["Microsoft training Richmond"],
 
-  // Twitter Card
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title: "Microsoft Support and Training Richmond | Office Experts",
-    description:
-      "Professional Microsoft support and training services in Richmond. Our experts provide customised training, technical support and troubleshooting.",
-    images: ["/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 
   alternates: {

@@ -1,0 +1,221 @@
+// styles/darwinSupportFixes.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  margin-top: 1.25rem;
+  @include lede;
+}
+
+// ── Bento grid ──────────────────────────────
+// Desktop is three columns. With the tall tiles (2 rows) and the wide tile
+// (2 columns) the nine cards fill a 3 x 4 block with no gaps. Two columns on
+// tablet also pack cleanly; phones get a single column with no spans.
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: dense;
+  gap: 1.25rem;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: $white;
+  border-radius: $radius;
+  padding: 2rem;
+
+  @include phone {
+    padding: 1.5rem;
+  }
+}
+
+// ── Tile illustrations ──
+// Small tiles: a faint picture tucked into the bottom-right, behind the text.
+.art {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -0.5rem;
+  width: 52%;
+  color: $accent;
+  opacity: 0.16;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// The wide tile's text stops short of the picture so they never overlap
+.wide {
+  @include tabletUp {
+    .art {
+      right: 1.5rem;
+      bottom: 0.5rem;
+      width: 34%;
+    }
+
+    .problem,
+    .fix {
+      max-width: 62%;
+    }
+  }
+}
+
+// Tall tiles: the picture becomes part of the layout and fills the free space
+// between the text and the links.
+.tall .art {
+  position: relative;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  flex: 1;
+  min-height: 14rem;
+  margin-top: 1.5rem;
+  opacity: 0.8;
+
+  // The svg is taken out of flow so it fits whatever height the tile has
+  svg {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+}
+
+.tall {
+  @include tabletUp {
+    grid-row: span 2;
+  }
+}
+
+.wide {
+  @include tabletUp {
+    grid-column: span 2;
+  }
+}
+
+// Keep the text above the background art
+.platform,
+.problem,
+.fix,
+.links {
+  position: relative;
+  z-index: 1;
+}
+
+.platform {
+  @include label($accent);
+}
+
+.problem {
+  margin-top: 0.75rem;
+  @include card-title(lg);
+}
+
+.fix {
+  margin-top: 0.85rem;
+  @include small-text;
+}
+
+// Pushes the links to the bottom of tall tiles
+.links {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.link {
+  @include arrow-link;
+}
+
+// ── Colour variants (after .card so they win) ──
+.accentCard {
+  background: $accent;
+
+  .platform {
+    color: $white-75;
+  }
+  .problem {
+    color: $white;
+  }
+  .fix {
+    color: $white-88;
+  }
+  .link {
+    color: $white;
+  }
+  .art {
+    color: $white;
+  }
+}
+
+.darkCard {
+  background: $dark-bg;
+
+  .platform {
+    color: $accent-on-dark;
+  }
+  .problem {
+    color: $white;
+  }
+  .fix {
+    color: $white-75;
+  }
+  .link {
+    color: $accent-on-dark;
+  }
+  .art {
+    color: $accent-on-dark;
+  }
+}

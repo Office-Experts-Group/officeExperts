@@ -1,0 +1,71 @@
+// styles/northernRiversSupportIntro.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.grid {
+  max-width: $container;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+// ── Left: copy ──────────────────────────────
+.copy {
+  p {
+    @include lede;
+    margin-bottom: 1rem;
+    // Link styling is scoped to paragraphs so the .btn keeps its own colours
+    @include inline-link;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.headline {
+  @include heading-section;
+  margin-bottom: 1.5rem;
+}
+
+.accent {
+  color: $accent;
+}
+
+// ── Right: illustration panel ───────────────
+.panel {
+  padding: 2rem;
+  color: $accent;
+
+  @include phone {
+    padding: 1.25rem;
+  }
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+}

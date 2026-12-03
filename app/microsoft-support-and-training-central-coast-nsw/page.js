@@ -1,72 +1,139 @@
+// app/microsoft-support-and-training-central-coast-nsw/page.js
 import React from "react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
 
+// Loaded with the page: the hero and the first section
 import ServiceHero from "@/components/ServiceHero";
-import Promo from "@/components/Promo";
-import Contact from "@/components/Contact";
-import ExpertsAwait from "@/components/ExpertsAwait";
-import CTASupport from "../(components)/CTASupport";
-import AnimateOnScroll from "@/components/AnimateOnScroll";
+import CentralCoastSupportIntro from "./(components)/CentralCoastSupportIntro";
 
-import styles from "@/styles/supportPage.module.scss";
+// Below the fold: split into separate chunks, still server rendered
+const CentralCoastSupportFixes = dynamic(
+  () => import("./(components)/CentralCoastSupportFixes"),
+);
+const CentralCoastSupportProcess = dynamic(
+  () => import("./(components)/CentralCoastSupportProcess"),
+);
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const CentralCoastSupportFaq = dynamic(
+  () => import("./(components)/CentralCoastSupportFaq"),
+);
+const Contact = dynamic(() => import("@/components/Contact"));
+
 import centralCoast from "@/public/pageHeros/centralCoast.webp";
 import centralCoastMob from "@/public/pageHeros/mob/centralCoastMob.webp";
-import askExpert from "@/public/askExpert540x480.webp";
-import support from "@/public/support.webp";
 
 import {
-  generateLocalBusinessSchema,
-  generateWebSiteSchema,
   generateProfessionalServiceSchema,
+  generateWebSiteSchema,
 } from "@/utils/schemaGenerators";
 
+// Keep these constants in sync with layout.js
 const PAGE_URL =
   "https://www.officeexperts.com.au/microsoft-support-and-training-central-coast-nsw";
+const PAGE_NAME = "Microsoft Support and Training Central Coast, NSW";
+const PAGE_DESCRIPTION =
+  "Rescue broken templates, refresh your brand without starting over and train your admin team. Central Coast support for the whole Microsoft stack.";
 
-// Schema data for the page
+// Case studies shown as examples of the work (not tied to the Central Coast).
+// Image paths come from each case study's own `image` key.
+const relatedLinks = [
+  {
+    href: "/case-studies/advisory-branding-template-rollout",
+    linkText: "Read the case study",
+    title: "Brand templates rolled out across an advisory firm",
+    description:
+      "Word templates that keep proposals and reports on brand, whoever writes them.",
+    image: "/case-studies/red-fox-advisory-brand-templatesLg.png",
+    imageAlt: "Branded Word templates created for an advisory firm",
+  },
+  {
+    href: "/case-studies/retail-analytics-automated-review-deck-generator",
+    linkText: "Read the case study",
+    title: "Review decks that build themselves from Power BI",
+    description:
+      "A PowerPoint deck that assembles from the latest figures, ready for each review.",
+    image: "/case-studies/retail-analytics-deck-generatorLg.png",
+    imageAlt: "Automatically generated PowerPoint review deck",
+  },
+  {
+    href: "/case-studies/community-services-excel-consolidation-rebuild",
+    linkText: "Read the case study",
+    title: "A 400MB workbook consolidated and rebuilt",
+    description:
+      "An oversized, fragile Excel file turned into something the team can rely on.",
+    image: "/case-studies/community-services-excelLg.png",
+    imageAlt: "Rebuilt Excel workbook for a community services organisation",
+  },
+];
+
+// Schema: a Service (not a LocalBusiness) so this page and the consultants
+// page do not compete as the same entity. The FAQPage schema is rendered
+// inside CentralCoastSupportFaq from the same array as the visible questions.
 const schemaData = {
   "@context": "https://schema.org",
   "@graph": [
-    generateLocalBusinessSchema({
-      pageUrl: PAGE_URL,
-      city: "Central Coast",
-      regionCode: "NSW",
-      nearbyAreas: [], // optional
-    }),
     generateProfessionalServiceSchema(),
     generateWebSiteSchema(),
 
     {
-      "@type": "WebPage",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-central-coast-nsw",
-      url: "https://www.officeexperts.com.au/microsoft-support-and-training-central-coast-nsw",
-      name: "Microsoft Support and Training Central Coast, NSW | Office Experts Group",
-      description:
-        "Professional Microsoft support and training services on the Central Coast. We provide customised training, technical support and troubleshooting.",
-      isPartOf: {
-        "@id": "https://www.officeexperts.com.au#website",
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: PAGE_NAME,
+      serviceType: "Microsoft software support and training",
+      description: PAGE_DESCRIPTION,
+      url: PAGE_URL,
+      provider: {
+        "@type": "Organization",
+        name: "Office Experts Group",
+        url: "https://www.officeexperts.com.au",
+        telephone: "1300102810",
+        email: "consult@officeexperts.com.au",
       },
-      datePublished: "2025-03-13T00:00:00+00:00",
-      dateModified: "2025-07-29T00:00:00+00:00",
-      breadcrumb: {
-        "@id":
-          "https://www.officeexperts.com.au/microsoft-support-and-training-central-coast-nsw#breadcrumb",
-      },
-      inLanguage: "en-AU",
-      potentialAction: [
-        {
-          "@type": "ReadAction",
-          target: [
-            "https://www.officeexperts.com.au/microsoft-support-and-training-central-coast-nsw",
-          ],
-        },
+      areaServed: [
+        { "@type": "City", name: "Central Coast" },
+        { "@type": "AdministrativeArea", name: "New South Wales" },
       ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Microsoft support and training",
+        itemListElement: [
+          "Word template repair and brand templates",
+          "Brand refresh across Word, PowerPoint and Outlook",
+          "PowerPoint master and pitch deck support",
+          "Excel workbook repair",
+          "Access database repair",
+          "Power Apps and Power Automate repair",
+          "Power BI performance fixes",
+          "Microsoft 365 and SharePoint tidy-ups",
+          "Copilot and AI automation support",
+          "Microsoft Office training",
+        ].map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
+      },
     },
+
+    {
+      "@type": "WebPage",
+      "@id": PAGE_URL,
+      url: PAGE_URL,
+      name: `${PAGE_NAME} | Office Experts Group`,
+      description: PAGE_DESCRIPTION,
+      about: { "@id": `${PAGE_URL}#service` },
+      isPartOf: { "@id": "https://www.officeexperts.com.au#website" },
+      datePublished: "2025-03-13T00:00:00+00:00",
+      // NSW is on daylight saving on this date (+11:00)
+      dateModified: "2026-11-30T00:00:00+11:00",
+      breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
+      inLanguage: "en-AU",
+      potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],
+    },
+
     {
       "@type": "BreadcrumbList",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-central-coast-nsw#breadcrumb",
+      "@id": `${PAGE_URL}#breadcrumb`,
       itemListElement: [
         {
           "@type": "ListItem",
@@ -77,204 +144,63 @@ const schemaData = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Microsoft Support and Training Central Coast, NSW",
+          name: PAGE_NAME,
         },
       ],
     },
   ],
 };
 
-const CentralCoastSupportTraining = () => {
-  const supportServices = [
-    "Immediate Remote Troubleshooting – Resolving critical Excel crashes, recovering corrupted Word documents or rectifying Access database errors.",
-    "Routine Maintenance & System Health Checks – Ensuring your applications and tools run efficiently with proactive monitoring and reviews.",
-    "Custom Solution Debugging – Fixing errors and improving functionality in custom-built Excel models, Access databases, Word documents or Power App solutions.",
-    "Office 365 Setup & Administration – Undergoing user management, updating security configurations and migrating data from legacy systems.",
-    "Microsoft Application Integration – Automating workflows between Excel, Outlook, SharePoint, Power Automate and other Microsoft products.",
-    "Security & Compliance Implementation – Protecting sensitive data with appropriate permission controls, encryption and audit tracking functionality.",
-    "Data Recovery & System Restoration – Recovering lost Excel spreadsheets, restoring Access database backups and repairing Power Automate flows.",
-  ];
+const CentralCoastSupportTrainingPage = () => (
+  <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    />
 
-  const trainingServices = [
-    "Excel – Running through advanced formulas, Power Query automation, VBA macros, interactive dashboards and financial modelling.",
-    "Word – Efficient document formatting, automated templates, custom formatting ribbons and mail merge functionality for bulk communications.",
-    "Access – Database structuring, query optimisation and migrating legacy Access applications to the cloud.",
-    "Power Platform – Creating Power Apps for internal business workflows, automating tasks with Power Automate and visualising data in Power BI.",
-  ];
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    <main>
+      <ServiceHero
+        title={PAGE_NAME}
+        desktopImage={centralCoast}
+        mobileImage={centralCoastMob}
+        altDesk="Yachts moored in a large bay on the Central Coast, NSW"
+        altMob="Yachts moored in a large bay on the Central Coast, NSW"
       />
 
-      <main>
-        <ServiceHero
-          title="Microsoft Office Support & Personalised Training – Central Coast, NSW"
-          desktopImage={centralCoast}
-          mobileImage={centralCoastMob}
-          altDesk="Central Coast, NSW"
-          altMob="Central Coast, NSW"
-        />
-        <section className={styles.supportPage}>
-          <section className={styles.pageHeader}>
-            <h2 className={styles.leadText}>
-              At Office Experts Group, we specialise in expert support and
-              tailored training for all Microsoft products including Excel,
-              Word, Access and Microsoft's Power Platform. With over 25 years of
-              industry experience, we help businesses of all sizes resolve
-              issues, optimise workflows and gain deeper expertise in their
-              Microsoft tools.
-            </h2>
-          </section>
+      <CentralCoastSupportIntro />
+      <CentralCoastSupportFixes />
+      <CentralCoastSupportProcess />
 
-          <section className={styles.pageSegment}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={askExpert}
-                  alt="Man pulling out a card saying Ask an Expert"
-                  width={540}
-                  height={480}
-                />
-              </div>
-            </AnimateOnScroll>
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Expert Microsoft Support Services</h2>
-                <p>
-                  We provide fast, reliable assistance to keep your Microsoft
-                  Office environment and tools running smoothly. We offer both
-                  on-demand troubleshooting and ongoing support, ensuring your
-                  systems remain efficient, secure and optimised for business
-                  operations. Examples of the types of services we offer
-                  include:
-                </p>
+      <RelatedLinks
+        theme="light"
+        eyebrow="Examples of the work"
+        heading="Support and training"
+        headingAccent="in practice."
+        links={relatedLinks}
+      />
 
-                <div className={styles.points}>
-                  {supportServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
+      {/* Renders only because meetTheTeam.js has Central Coast people */}
+      <YourArea
+        place="Central Coast NSW"
+        locations={["centralCoast"]}
+        theme="dark"
+        heading="Sessions in person,"
+        headingAccent="support from anywhere."
+      >
+        {" "}
+        <p>
+          Two of our designers live and work on the Central Coast, so training
+          sessions and template workshops can happen face to face. Repairs to
+          files, flows and databases are shared with our wider national team
+          over Teams and screen-share.
+        </p>
+      </YourArea>
 
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-          </section>
+      <CentralCoastSupportFaq />
 
-          <Promo
-            h2={"Central Coast, NSW's Trusted Microsoft Solutions Team"}
-            p={
-              "With 25+ years of experience, our local specialists deliver the support and training your business needs to thrive with Microsoft technologies."
-            }
-          />
+      <Contact />
+    </main>
+  </>
+);
 
-          <section className={`${styles.pageSegment} ${styles.lastSegment}`}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Personalised Training for Your Business Needs</h2>
-                <p>
-                  Our customised Microsoft is targeted and hands-on, designed to
-                  help you or your team master specific tools and solutions. We
-                  provide practical, real-world sessions tailored to your
-                  business needs. Our sessions can be delivered one-on-one or in
-                  small teams, focusing on solving real challenges and enhancing
-                  efficiency with the right Microsoft tools.
-                </p>
-
-                <div className={styles.points}>
-                  {trainingServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={support}
-                  alt="Man in office supporting customer"
-                  width={600}
-                  height={400}
-                />
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <div className={styles.experts}>
-            <ExpertsAwait />
-          </div>
-
-          <CTASupport />
-
-          <section className={styles.conclusion}>
-            <h2>
-              Why Choose Local Microsoft Central Coast Support and Training?
-            </h2>
-            <p>
-              Working with our Central Coast-based Microsoft specialists ensures
-              you receive responsive, personalised service that understands
-              local business needs. Our consultants are familiar with the unique
-              requirements of NSW businesses and can provide both scheduled
-              on-site visits and rapid remote assistance when urgent issues
-              arise. Our combined support and training approach has helped
-              hundreds of businesses over the last 25 years.
-            </p>
-          </section>
-
-          <Contact />
-        </section>
-      </main>
-    </>
-  );
-};
-
-export default CentralCoastSupportTraining;
+export default CentralCoastSupportTrainingPage;

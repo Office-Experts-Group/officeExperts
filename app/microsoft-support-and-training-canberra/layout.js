@@ -1,21 +1,33 @@
+// app/microsoft-support-and-training-canberra/layout.js
 import React from "react";
 
-export const metadata = {
-  // Basic metadata
-  title: "Microsoft Support and Training Canberra | Office Experts",
-  description:
-    "Professional Microsoft support and training services in Canberra. Our local experts provide customised training, technical support and troubleshooting.",
+// Keep PAGE_URL, PAGE_TITLE and PAGE_DESCRIPTION in sync with page.js
+const PAGE_URL =
+  "https://www.officeexperts.com.au/microsoft-support-and-training-canberra";
+const PAGE_TITLE = "Microsoft Support and Training Canberra | Office Experts";
+const PAGE_DESCRIPTION =
+  "Blocked macros, merged templates, broken reports and inherited files: Microsoft support and training for Canberra teams.";
+const OG_IMAGE = "/logo.png";
 
-  // OpenGraph
+export const metadata = {
+  // absolute stops the root layout title template being appended
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+
+  keywords: ["Microsoft training Canberra"],
+
+  alternates: {
+    canonical: "/microsoft-support-and-training-canberra",
+  },
+
   openGraph: {
-    title: "Microsoft Support and Training Canberra | Office Experts",
-    description:
-      "Professional Microsoft support and training services in Canberra. Our local experts provide customised training, technical support and troubleshooting.",
-    url: "https://www.officeexperts.com.au/microsoft-support-and-training-canberra",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Office Experts Group",
     images: [
       {
-        url: "/logo.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Office Experts Group Logo",
@@ -25,28 +37,15 @@ export const metadata = {
     type: "website",
   },
 
-  // Additional metadata
-  keywords: [
-    // Location-based
-    "Microsoft support Canberra",
-    "Microsoft training Canberra",
-  ],
-
-  // Twitter Card
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title: "Microsoft Support and Training Canberra | Office Experts",
-    description:
-      "Professional Microsoft support and training services in Canberra. Our local experts provide customised training, technical support and troubleshooting.",
-    images: ["/logo.png"],
-  },
-
-  alternates: {
-    canonical: "/microsoft-support-and-training-canberra",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
-export default function RootLayout({ children }) {
+export default function Layout({ children }) {
   return <>{children}</>;
 }

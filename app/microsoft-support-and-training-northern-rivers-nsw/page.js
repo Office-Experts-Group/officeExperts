@@ -1,280 +1,217 @@
+// app/microsoft-support-and-training-northern-rivers-nsw/page.js
 import React from "react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
 
+// Static imports: above the fold
 import ServiceHero from "@/components/ServiceHero";
-import Promo from "@/components/Promo";
-import Contact from "@/components/Contact";
-import ExpertsAwait from "@/components/ExpertsAwait";
-import CTASupport from "../(components)/CTASupport";
-import AnimateOnScroll from "@/components/AnimateOnScroll";
+import NorthernRiversSupportIntro from "./(components)/NorthernRiversSupportIntro";
 
-import styles from "@/styles/supportPage.module.scss";
-import northernRivers from "@/public/pageHeros/northernRivers.webp";
-import northernRiversMob from "@/public/pageHeros/mob/northernRiversMob.webp";
-import askExpert from "@/public/askExpert540x480.webp";
-import support from "@/public/support.webp";
+// Dynamically imported: below the fold
+const NorthernRiversSupportFixes = dynamic(
+  () => import("./(components)/NorthernRiversSupportFixes"),
+);
+const NorthernRiversSupportTraining = dynamic(
+  () => import("./(components)/NorthernRiversSupportTraining"),
+);
+const NorthernRiversSupportFaq = dynamic(
+  () => import("./(components)/NorthernRiversSupportFaq"),
+);
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const Contact = dynamic(() => import("@/components/Contact"));
 
+// Schema generators shared across all pages (no LocalBusiness here: the
+// consultants page is the Northern Rivers entity, this page is the service)
 import {
-  generateLocalBusinessSchema,
   generateWebSiteSchema,
   generateProfessionalServiceSchema,
 } from "@/utils/schemaGenerators";
 
-const PAGE_URL =
-  "https://www.officeexperts.com.au/microsoft-support-and-training-northern-rivers-nsw";
+// Hero images
+import northernRivers from "@/public/pageHeros/northernRivers.webp";
+import northernRiversMob from "@/public/pageHeros/mob/northernRiversMob.webp";
 
-// Schema data for the page
+// Keep these constants in sync with layout.js
+const SITE_URL = "https://www.officeexperts.com.au";
+const PAGE_URL = `${SITE_URL}/microsoft-support-and-training-northern-rivers-nsw`;
+const PAGE_TITLE = "Microsoft Support and Training Northern Rivers NSW";
+const PAGE_DESCRIPTION =
+  "Get expert Microsoft support across the Northern Rivers NSW. We troubleshoot Excel, Word, Access and Power Platform issues, repair existing solutions and provide practical team training.";
+
+// Places we can visit in person, used for areaServed
+const placesServed = ["Tweed Heads", "Byron Bay", "Lismore", "Ballina"];
+
 const schemaData = {
   "@context": "https://schema.org",
   "@graph": [
-    generateLocalBusinessSchema({
-      pageUrl: PAGE_URL,
-      city: "Northern Rivers",
-      regionCode: "NSW",
-      nearbyAreas: [], // optional
-    }),
     generateProfessionalServiceSchema(),
     generateWebSiteSchema(),
 
+    // ── Service ──────────────────────────────
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Microsoft support and training in the Northern Rivers",
+      serviceType: "Microsoft software support and training",
+      description: PAGE_DESCRIPTION,
+      url: PAGE_URL,
+      provider: {
+        "@type": "Organization",
+        name: "Office Experts Group",
+        url: SITE_URL,
+        telephone: "1300102810",
+        email: "consult@officeexperts.com.au",
+      },
+      areaServed: [
+        { "@type": "AdministrativeArea", name: "Northern Rivers" },
+        { "@type": "State", name: "New South Wales" },
+        ...placesServed.map((name) => ({ "@type": "City", name })),
+      ],
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceType:
+          "Remote by screen-share, or on site in the Northern Rivers",
+        availableLanguage: "English",
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Support and training",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Repair of Excel, Word, Access, Outlook and Power Platform files",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Microsoft 365 and SharePoint support",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Staff training in Microsoft Office, Power Platform and Copilot",
+            },
+          },
+        ],
+      },
+    },
+
+    // ── WebPage ──────────────────────────────
     {
       "@type": "WebPage",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-northern-rivers-nsw",
-      url: "https://www.officeexperts.com.au/microsoft-support-and-training-northern-rivers-nsw",
-      name: "Microsoft Support and Training Northern Rivers, NSW",
-      description:
-        "Professional Microsoft support and training services in Northern NSW. Our experts provide customised training, technical support and troubleshooting.",
-      isPartOf: {
-        "@id": "https://www.officeexperts.com.au#website",
-      },
-      datePublished: "2025-03-13T00:00:00+00:00",
-      dateModified: "2025-07-29T00:00:00+00:00",
-      breadcrumb: {
-        "@id":
-          "https://www.officeexperts.com.au/microsoft-support-and-training-northern-rivers-nsw#breadcrumb",
-      },
+      "@id": PAGE_URL,
+      url: PAGE_URL,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      about: { "@id": `${PAGE_URL}#service` },
+      isPartOf: { "@id": `${SITE_URL}#website` },
+      datePublished: "2025-03-13T00:00:00+11:00",
+      dateModified: "2026-12-01T00:00:00+11:00",
+      breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
       inLanguage: "en-AU",
-      potentialAction: [
-        {
-          "@type": "ReadAction",
-          target: [
-            "https://www.officeexperts.com.au/microsoft-support-and-training-northern-rivers-nsw",
-          ],
-        },
-      ],
+      potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],
     },
+
+    // ── BreadcrumbList: Home > page, no Locations level ──
     {
       "@type": "BreadcrumbList",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-northern-rivers-nsw#breadcrumb",
+      "@id": `${PAGE_URL}#breadcrumb`,
       itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://www.officeexperts.com.au",
-        },
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
         {
           "@type": "ListItem",
           position: 2,
-          name: "Microsoft Support and Training Northern Rivers, NSW",
+          name: "Microsoft Support and Training Northern Rivers NSW",
         },
       ],
     },
   ],
 };
 
-const NorthernRiversSupportTraining = () => {
-  const supportServices = [
-    "Immediate Remote Troubleshooting – Resolving critical Excel crashes, recovering corrupted Word documents or rectifying Access database errors.",
-    "Routine Maintenance & System Health Checks – Ensuring your applications and tools run efficiently with proactive monitoring and reviews.",
-    "Custom Solution Debugging – Fixing errors and improving functionality in custom-built Excel models, Access databases, Word documents or Power App solutions.",
-    "Office 365 Setup & Administration – Undergoing user management, updating security configurations and migrating data from legacy systems.",
-    "Microsoft Application Integration – Automating workflows between Excel, Outlook, SharePoint, Power Automate and other Microsoft products.",
-    "Security & Compliance Implementation – Protecting sensitive data with appropriate permission controls, encryption and audit tracking functionality.",
-    "Data Recovery & System Restoration – Recovering lost Excel spreadsheets, restoring Access database backups and repairing Power Automate flows.",
-  ];
+const NorthernRiversSupport = () => (
+  <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    />
 
-  const trainingServices = [
-    "Excel – Running through advanced formulas, Power Query automation, VBA macros, interactive dashboards and financial modelling.",
-    "Word – Efficient document formatting, automated templates, custom formatting ribbons and mail merge functionality for bulk communications.",
-    "Access – Database structuring, query optimisation and migrating legacy Access applications to the cloud.",
-    "Power Platform – Creating Power Apps for internal business workflows, automating tasks with Power Automate and visualising data in Power BI.",
-  ];
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    <main>
+      <ServiceHero
+        title="Microsoft Support and Training Northern Rivers, NSW"
+        desktopImage={northernRivers}
+        mobileImage={northernRiversMob}
+        altDesk="Coffs Harbour Jetty"
+        altMob="Northern Rivers region of New South Wales"
       />
+      <NorthernRiversSupportIntro />
+      <NorthernRiversSupportFixes />
+      {/* Case studies are from clients across Australia, none is presented as local */}
+      <RelatedLinks
+        theme="dark"
+        eyebrow="Case studies"
+        heading="Real fixes and builds"
+        headingAccent="from clients across Australia"
+        links={[
+          {
+            href: "/case-studies/building-consultants-inspection-crm",
+            linkText: "See the inspection pipeline",
+            title: "Building inspection enquiries to ready-to-send quotes",
+            description:
+              "Manual enquiry handling gave way to a connected SharePoint, Power Apps and Power Automate pipeline that produces quotes ready to email.",
+            image: "/case-studies/gm-building-consultants-inspection-crmLg.png",
+            imageAlt:
+              "Building inspection enquiry and quote pipeline built with the Power Platform",
+          },
+          {
+            href: "/case-studies/food-manufacturer-excel-costing-workbook",
+            linkText: "See the costing workbook",
+            title: "One costing system for a food manufacturer",
+            description:
+              "A set of disconnected Excel workbooks became one costing system, with entry forms, state-based margins and Admin-only data protection.",
+            image:
+              "/case-studies/food-manufacturer-excel-costing-workbookLg.png",
+            imageAlt:
+              "Automated Excel costing workbook for a food manufacturer",
+          },
+          {
+            href: "/case-studies/healthcare-patient-form-followup-automation",
+            linkText: "Read the automation case study",
+            title: "Patient form follow-up for around 1,000 patients",
+            description:
+              "Scheduled Power Automate flows remind, escalate and close off patient forms automatically.",
+            image: "/case-studies/healthcare-form-followupLg.webp",
+            imageAlt: "Power Automate patient form follow-up flows",
+          },
+        ]}
+      />
+      <NorthernRiversSupportTraining />
 
-      <main>
-        <ServiceHero
-          title="Microsoft Office Support & Personalised Training – Northern Rivers, NSW"
-          desktopImage={northernRivers}
-          mobileImage={northernRiversMob}
-          altDesk="Northern Rivers, NSW"
-          altMob="Northern Rivers, NSW"
-        />
-        <section className={styles.supportPage}>
-          <section className={styles.pageHeader}>
-            <h2 className={styles.leadText}>
-              At Office Experts Group, we specialise in expert support and
-              tailored training for all Microsoft products including Excel,
-              Word, Access and Microsoft's Power Platform. With over 25 years of
-              industry experience, we help businesses of all sizes resolve
-              issues, optimise workflows and gain deeper expertise in their
-              Microsoft tools.
-            </h2>
-          </section>
+      {/* Renders only because meetTheTeam.js has five Northern Rivers people */}
+      <YourArea
+        place="Northern Rivers NSW"
+        locations={["northernRivers"]}
+        theme="dark"
+        eyebrow="Local support"
+        heading="Support from people"
+        headingAccent="who live here."
+      >
+        <p>
+          Five of our team are based in the Northern Rivers, from our managing
+          director to the designers behind our Word and PowerPoint work and our
+          Access and Excel specialist.
+        </p>
+      </YourArea>
 
-          <section className={styles.pageSegment}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={askExpert}
-                  alt="Man pulling out a card saying Ask an Expert"
-                  width={540}
-                  height={480}
-                />
-              </div>
-            </AnimateOnScroll>
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Expert Microsoft Support Services</h2>
-                <p>
-                  We provide fast, reliable assistance to keep your Microsoft
-                  Office environment and tools running smoothly. We offer both
-                  on-demand troubleshooting and ongoing support, ensuring your
-                  systems remain efficient, secure and optimised for business
-                  operations. Examples of the types of services we offer
-                  include:
-                </p>
+      <NorthernRiversSupportFaq />
+      <Contact />
+    </main>
+  </>
+);
 
-                <div className={styles.points}>
-                  {supportServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <Promo
-            h2={"Northern Rivers's Trusted Microsoft Solutions Team"}
-            p={
-              "With 25+ years of experience, our local specialists deliver the support and training your business needs to thrive with Microsoft technologies."
-            }
-          />
-
-          <section className={`${styles.pageSegment} ${styles.lastSegment}`}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Personalised Training for Your Business Needs</h2>
-                <p>
-                  Our customised Microsoft is targeted and hands-on, designed to
-                  help you or your team master specific tools and solutions. We
-                  provide practical, real-world sessions tailored to your
-                  business needs. Our sessions can be delivered one-on-one or in
-                  small teams, focusing on solving real challenges and enhancing
-                  efficiency with the right Microsoft tools.
-                </p>
-
-                <div className={styles.points}>
-                  {trainingServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={support}
-                  alt="Man in office supporting customer"
-                  width={600}
-                  height={400}
-                />
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <div className={styles.experts}>
-            <ExpertsAwait />
-          </div>
-
-          <CTASupport />
-
-          <section className={styles.conclusion}>
-            <h2>
-              Why Choose Local Microsoft Northern Rivers Support and Training?
-            </h2>
-            <p>
-              Working with our Northern Rivers-based Microsoft specialists
-              ensures you receive responsive, personalised service that
-              understands local business needs. Our consultants are familiar
-              with the unique requirements of NSW businesses and can provide
-              both scheduled on-site visits and rapid remote assistance when
-              urgent issues arise. Our combined support and training approach
-              has helped hundreds of businesses over the last 25 years.
-            </p>
-          </section>
-
-          <Contact />
-        </section>
-      </main>
-    </>
-  );
-};
-
-export default NorthernRiversSupportTraining;
+export default NorthernRiversSupport;

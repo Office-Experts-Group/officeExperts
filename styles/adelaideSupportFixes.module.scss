@@ -1,0 +1,280 @@
+// styles/adelaideSupportFixes.module.scss
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $light-bg;
+  padding: 8rem;
+
+  @include tablet {
+    padding: 6rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 5rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// ── Header: heading left, lead right ────────
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 3rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  text-wrap: balance;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  @include lede;
+}
+
+// ── Bento grid: four columns by four rows, dense so spans leave no gaps ──
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: dense;
+  gap: 1rem;
+
+  @include belowDesktop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  background: $white;
+  color: $text-secondary;
+  border-radius: $radius;
+  padding: 1.75rem;
+
+  @include phone {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+// Wide tiles span two columns, with the copy kept left of the illustration
+.wide {
+  grid-column: span 2;
+
+  @include mobile {
+    grid-column: auto;
+  }
+
+  .body {
+    @include desktopUp {
+      max-width: 70%;
+    }
+  }
+
+  .icon {
+    width: 13rem;
+  }
+}
+
+// Tall tiles span two rows: bigger illustration to fill the height
+.tall {
+  grid-row: span 2;
+
+  @include mobile {
+    grid-row: auto;
+  }
+
+  .icon {
+    width: 12rem;
+  }
+}
+
+.wide .problem,
+.tall .problem {
+  font-size: 1.4rem;
+}
+
+// ── Tones ───────────────────────────────────
+.accentTile {
+  background: $accent;
+  color: $white-88;
+
+  .icon {
+    color: $white;
+    opacity: 0.2;
+  }
+
+  .platform {
+    color: $white-75;
+  }
+
+  .problem {
+    color: $white;
+  }
+
+  .text {
+    color: $white-88;
+  }
+
+  .link {
+    color: $white;
+  }
+}
+
+.darkTile {
+  background: $dark-bg;
+  color: $white-75;
+
+  .icon {
+    color: $accent-on-dark;
+    opacity: 0.22;
+  }
+
+  .platform {
+    color: $accent-on-dark;
+  }
+
+  .problem {
+    color: $white;
+  }
+
+  .text {
+    color: $white-75;
+  }
+
+  .link {
+    color: $accent-on-dark;
+  }
+}
+
+// ── Illustration: large and faint, bleeding off a corner ──
+.icon {
+  position: absolute;
+  width: 9rem;
+  color: $accent;
+  opacity: 0.14;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.tr {
+  top: -1.5rem;
+  right: -1.5rem;
+}
+
+.bl {
+  bottom: -1.5rem;
+  left: -1.5rem;
+}
+
+.br {
+  bottom: -1.5rem;
+  right: -1.5rem;
+}
+
+// ── Copy: sits above the illustration, link pinned to the bottom ──
+.body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.platform {
+  @include label($accent);
+}
+
+.problem {
+  margin: 0.5rem 0 0.75rem;
+  @include card-title;
+}
+
+.text {
+  margin-bottom: 1.25rem;
+  @include small-text;
+}
+
+// Early-warning list in the tall tile; picks up the tile's text colour
+.signsLabel {
+  margin-bottom: 0.75rem;
+  opacity: 0.7;
+  @include label(inherit);
+}
+
+.signs {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.sign {
+  position: relative;
+  padding-left: 1.1rem;
+  @include small-text(inherit);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+  }
+}
+
+.link {
+  margin-top: auto;
+  align-self: flex-start;
+  @include arrow-link;
+}
+
+// Secondary case-study link under the main link; inherits the tile's colour
+.example {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+// CTA button pinned to the bottom of its tile, like the links
+.ctaBtn {
+  margin-top: auto;
+  align-self: flex-start;
+}

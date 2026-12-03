@@ -1,0 +1,113 @@
+// styles/wollongongSupportIntro.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// ── Heading left, copy and button right ──
+.top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 5rem;
+  align-items: start;
+  margin-bottom: 3.5rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.copy {
+  @include inline-link;
+
+  p {
+    @include lede;
+  }
+
+  p + p {
+    margin-top: 1rem;
+  }
+}
+
+.cta {
+  margin-top: 1.5rem;
+}
+
+// ── Roster picture ──
+.ribbon {
+  background: $light-bg;
+  border-radius: $radius;
+  padding: 2.5rem 3rem 1.75rem;
+
+  @include mobile {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+}
+
+.art {
+  color: $accent;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 1.5rem;
+  @include small-text;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.swatchShift {
+  width: 1.5rem;
+  height: 0.7rem;
+  border-radius: 0.35rem;
+  background: $accent-dim;
+}
+
+.swatchSession {
+  width: 1.5rem;
+  height: 0.7rem;
+  border-radius: 0.35rem;
+  background: $accent;
+}

@@ -1,21 +1,28 @@
+// app/microsoft-support-and-training-perth/layout.js
 import React from "react";
+
+// Kept in sync with the constants in page.js
+const PAGE_URL =
+  "https://www.officeexperts.com.au/microsoft-support-and-training-perth";
+const PAGE_TITLE = "Microsoft Support and Training Perth | Office Experts";
+const PAGE_DESCRIPTION =
+  "Perth-based Microsoft specialists part of a national team. We fix Excel, Access, Power BI and Power Platform problems, then train your team to use them.";
+const OG_IMAGE = "/logo.png";
 
 export const metadata = {
   // Basic metadata
-  title: "Microsoft Support and Training Perth | Office Experts Group",
-  description:
-    "Professional Microsoft support and training services in Perth. Our experts provide customised training, technical support and troubleshooting.",
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
 
   // OpenGraph
   openGraph: {
-    title: "Microsoft Support and Training Perth | Office Experts Group",
-    description:
-      "Professional Microsoft support and training services in Perth. Our experts provide customised training, technical support and troubleshooting.",
-    url: "https://www.officeexperts.com.au/microsoft-support-and-training-perth",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Office Experts Group",
     images: [
       {
-        url: "/logo.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Office Experts Group Logo",
@@ -25,21 +32,16 @@ export const metadata = {
     type: "website",
   },
 
-  // Additional metadata
-  keywords: [
-    // Location-based
-    "Microsoft support Perth",
-    "Microsoft training Perth",
-  ],
+  // Keywords: city + intent + the platforms that matter on this page
+  keywords: ["Microsoft training Perth"],
 
   // Twitter Card
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title: "Microsoft Support and Training Perth | Office Experts Group",
-    description:
-      "Professional Microsoft support and training services in Perth. Our experts provide customised training, technical support and troubleshooting.",
-    images: ["/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 
   alternates: {
@@ -47,6 +49,6 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default function PerthSupportLayout({ children }) {
   return <>{children}</>;
 }

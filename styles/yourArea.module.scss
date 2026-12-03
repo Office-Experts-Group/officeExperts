@@ -1,0 +1,202 @@
+// styles/yourArea.module.scss
+// Light by default; the .dark modifier flips the palette for pages where the
+// section sits between two light sections. The .compact modifier (2 photos or
+// fewer) puts the content on the left and the photos on the right.
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.dark {
+  background: $dark-bg;
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+
+  // Compact: content left, photos right (stacks again below desktop)
+  .compact & {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+
+    @include belowDesktop {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+}
+
+// ── Header: heading left, page-specific intro right ──
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  margin-bottom: 3rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  // Compact: the heading and intro stack inside the left column
+  .compact & {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+
+  .dark & {
+    @include eyebrow-on-dark;
+  }
+}
+
+.heading {
+  @include heading-section;
+
+  .dark & {
+    color: $white;
+  }
+}
+
+.accent {
+  color: $accent;
+
+  .dark & {
+    color: $accent-on-dark;
+  }
+}
+
+.intro {
+  @include inline-link;
+
+  p {
+    @include lede;
+
+    .dark & {
+      color: $white-75;
+    }
+  }
+
+  p + p {
+    margin-top: 1rem;
+  }
+}
+
+// Honest "Based in ..." line, only shown in nearby mode
+.note {
+  margin-bottom: 1.25rem;
+  @include label;
+
+  .dark & {
+    color: $white-55;
+  }
+
+  .compact & {
+    margin-bottom: 0;
+  }
+}
+
+// ── Team cards ──────────────────────────────
+// --columns is set inline by YourArea.jsx (photo count, capped at 4)
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 4), 1fr);
+  gap: 1.5rem;
+  margin: auto;
+
+  @include phone {
+    grid-template-columns: repeat(min(var(--columns, 4), 2), 1fr);
+    gap: 1rem;
+  }
+
+  // Compact: stop one or two photos stretching across the whole half
+  .compact & {
+    width: 100%;
+    max-width: calc(var(--columns) * 18rem);
+    margin: 0 auto;
+  }
+}
+
+.card {
+  background: $light-bg;
+  border-radius: $radius;
+  overflow: hidden;
+  width: 220px;
+  place-self: center;
+  height: 100%;
+
+  .dark & {
+    background: $dark-surface;
+  }
+}
+
+// Photos vary in size, so crop to a square
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: $white;
+}
+
+.details {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.name {
+  @include card-title;
+
+  .dark & {
+    color: $white;
+  }
+}
+
+.role {
+  margin-top: 0.35rem;
+  @include label($accent);
+
+  .dark & {
+    color: $accent-on-dark;
+  }
+}
+
+.place {
+  margin-top: 0.75rem;
+  @include small-text;
+
+  .dark & {
+    color: $white-65;
+  }
+}
+
+.skills {
+  @include small-text($text-muted);
+
+  .dark & {
+    color: $white-55;
+  }
+}

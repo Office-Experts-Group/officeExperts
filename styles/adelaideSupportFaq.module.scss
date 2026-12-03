@@ -1,0 +1,100 @@
+// styles/adelaideSupportFaq.module.scss
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $light-bg;
+  padding: 8rem;
+
+  @include tablet {
+    padding: 6rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 5rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// ── Header ──────────────────────────────────
+.header {
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// ── Columns ─────────────────────────────────
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 3rem;
+  align-items: start;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.groupTitle {
+  margin-bottom: 1rem;
+  @include label($accent);
+}
+
+// ── Items ───────────────────────────────────
+.item {
+  background: $white;
+  border-radius: $radius;
+  margin-bottom: 1rem;
+
+  &[open] .question::after {
+    transform: rotate(45deg);
+  }
+}
+
+// Custom plus marker; the default triangle is removed
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.75rem;
+  cursor: pointer;
+  list-style: none;
+  @include card-title(sm);
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1;
+    color: $accent;
+    transition: transform 0.2s ease;
+  }
+}
+
+.answer {
+  padding: 0 1.75rem 1.5rem;
+  @include small-text;
+}

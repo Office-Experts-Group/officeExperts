@@ -1,21 +1,26 @@
+// app/microsoft-support-and-training-wollongong/layout.js
 import React from "react";
 
-export const metadata = {
-  // Basic metadata
-  title: "Microsoft Support and Training Wollongong | Office Experts",
-  description:
-    "Professional Microsoft support and training services in Wollongong. Our experts provide customised training, technical support and troubleshooting.",
+// Kept in step with the same constants in page.js
+const PAGE_URL =
+  "https://www.officeexperts.com.au/microsoft-support-and-training-wollongong";
+const PAGE_TITLE = "Microsoft Support and Training Wollongong | Office Experts";
+const PAGE_DESCRIPTION =
+  "Support and coaching for Excel, Word, Access, Power Platform and Copilot, delivered to Illawarra teams onsite or remotely by senior developers";
+const OG_IMAGE = "/logo.png";
 
-  // OpenGraph
+export const metadata = {
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+
   openGraph: {
-    title: "Microsoft Support and Training Wollongong | Office Experts",
-    description:
-      "Professional Microsoft support and training services in Wollongong. Our experts provide customised training, technical support and troubleshooting.",
-    url: "https://www.officeexperts.com.au/microsoft-support-and-training-wollongong",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Office Experts Group",
     images: [
       {
-        url: "/logo.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Office Experts Group Logo",
@@ -25,21 +30,21 @@ export const metadata = {
     type: "website",
   },
 
-  // Additional metadata
   keywords: [
-    // Location-based
     "Microsoft support Wollongong",
     "Microsoft training Wollongong",
+    "Excel training Wollongong",
+    "Access database support Illawarra",
+    "Power BI support Wollongong",
+    "Copilot training Wollongong",
   ],
 
-  // Twitter Card
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title: "Microsoft Support and Training Wollongong | Office Experts",
-    description:
-      "Professional Microsoft support and training services in Wollongong. Our experts provide customised training, technical support and troubleshooting.",
-    images: ["/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 
   alternates: {
@@ -47,6 +52,6 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default function WollongongSupportLayout({ children }) {
   return <>{children}</>;
 }

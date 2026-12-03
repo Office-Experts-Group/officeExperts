@@ -1,45 +1,41 @@
+// app/microsoft-support-and-training-sydney/layout.js
 import React from "react";
 
-export const metadata = {
-  // Basic metadata
-  title: "Microsoft Support and Training Sydney | Office Experts",
-  description:
-    "Professional Microsoft support and training services in Sydney. Our experts provide customised training, technical support and troubleshooting.",
+// Keep PAGE_URL, PAGE_TITLE and PAGE_DESCRIPTION in sync with page.js
+const PAGE_URL =
+  "https://www.officeexperts.com.au/microsoft-support-and-training-sydney";
+const PAGE_TITLE = "Microsoft Support and Training Sydney | Office Experts";
+const PAGE_DESCRIPTION =
+  "Microsoft support and training for Sydney teams: template rescue, inherited Excel and Access files, Word, Power Platform fixes and Copilot integration.";
 
-  // OpenGraph
+const OG_IMAGE = {
+  url: "/logo.png",
+  width: 1200,
+  height: 630,
+  alt: "Office Experts Group Logo",
+};
+
+export const metadata = {
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  keywords: ["Microsoft training Sydney"],
+
   openGraph: {
-    title: "Microsoft Support and Training Sydney | Office Experts",
-    description:
-      "Professional Microsoft support and training services in Sydney. Our experts provide customised training, technical support and troubleshooting.",
-    url: "https://www.officeexperts.com.au/microsoft-support-and-training-sydney",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Office Experts Group",
-    images: [
-      {
-        url: "/logo.png",
-        width: 1200,
-        height: 630,
-        alt: "Office Experts Group Logo",
-      },
-    ],
+    images: [OG_IMAGE],
     locale: "en-AU",
     type: "website",
   },
 
-  // Additional metadata
-  keywords: [
-    // Location-based
-    "Microsoft support Sydney",
-    "Microsoft training Sydney",
-  ],
-
-  // Twitter Card
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title: "Microsoft Support and Training Sydney | Office Experts Group",
-    description:
-      "Professional Microsoft support and training services in Sydney. Our experts provide customised training, technical support and troubleshooting.",
-    images: ["/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 
   alternates: {

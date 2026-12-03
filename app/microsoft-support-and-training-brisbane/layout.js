@@ -1,47 +1,45 @@
+// app/microsoft-support-and-training-brisbane/layout.js
+// Route metadata. PAGE_URL, PAGE_TITLE and PAGE_DESCRIPTION must stay in sync
+// with the same constants in page.js (used there for the WebPage schema).
 import React from "react";
 
+const PAGE_URL =
+  "https://www.officeexperts.com.au/microsoft-support-and-training-brisbane";
+const PAGE_TITLE = "Microsoft Support and Training Brisbane | Office Experts";
+const PAGE_DESCRIPTION =
+  "Brisbane Microsoft support and training: we fix broken Excel, Power Apps, SharePoint and Word files, then train your growing team so they stay fixed.";
+const OG_IMAGE = "/logo.png";
+
 export const metadata = {
-  // Basic metadata
-  title: "Microsoft Support and Training Brisbane | Office Experts",
-  description:
-    "Professional Microsoft support and training services in Brisbane. Our local experts provide customised training, technical support and troubleshooting.",
+  // `absolute` skips the root layout's title template
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
 
-  // OpenGraph
+  keywords: ["Microsoft support Brisbane"],
+
   openGraph: {
-    title: "Microsoft Support and Training Brisbane | Office Experts",
-
-    description:
-      "Professional Microsoft support and training services in Brisbane. Our local experts provide customised training, technical support and troubleshooting.",
-    url: "https://www.officeexperts.com.au/microsoft-support-and-training-brisbane",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Office Experts Group",
     images: [
       {
-        url: "/logo.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Office Experts Group Logo",
+        alt: "Office Experts Group logo",
       },
     ],
     locale: "en-AU",
     type: "website",
   },
 
-  // Additional metadata
-  keywords: [
-    // Location-based
-    "Microsoft support Brisbane",
-    "Microsoft training Brisbane",
-  ],
-
-  // Twitter Card
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title:
-      "Microsoft Support and Training Brisbane | Office Experts | Office Experts Group",
-    description:
-      "Professional Microsoft support and training services in Brisbane. Our local experts provide customised training, technical support and troubleshooting.",
-    images: ["/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 
   alternates: {
@@ -49,6 +47,6 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default function BrisbaneSupportLayout({ children }) {
   return <>{children}</>;
 }

@@ -1,0 +1,174 @@
+// styles/richmondSupportFixes.module.scss
+@use "sass:list";
+@use "./globals.scss" as *;
+
+// Grid areas, in the same order as the `fixes` array in the component.
+// A six-column grid (double the three-column base) lets tiles span 2, 3 or 4
+// columns, and one tile spans two rows. The column edges differ from row to row,
+// so no gutter runs straight down the grid (apart from the tall tile's own edges):
+//   a a b b c c
+//   d d d e e e
+//   f f g g g g
+//   f f h h i i
+$areas: a b c d e f g h i;
+
+// Inverse tiles: swaps the tile colours for light text on a solid background.
+// $backdrop is the colour of the faint illustration (it already has its own opacity).
+@mixin tile-inverse($bg, $label, $text, $link, $backdrop) {
+  background: $bg;
+
+  .platform {
+    color: $label;
+  }
+  .title {
+    color: $white;
+  }
+  .body {
+    color: $text;
+  }
+  .link {
+    color: $link;
+  }
+  .backdrop {
+    color: $backdrop;
+    opacity: 0.1;
+  }
+}
+
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 4rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// ── Grid: one column on phones, two on tablets, six-column bento on desktop ──
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktopUp {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(4, minmax(10rem, auto));
+    grid-template-areas:
+      "a a b b c c"
+      "d d d e e e"
+      "f f g g g g"
+      "f f h h i i";
+  }
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem;
+  border-radius: $radius;
+  background: $white;
+
+  // Colour accents, picked by position so the three are spread across the grid:
+  // tiles 3 and 8 are $accent, tile 6 (the tall one) is $dark-bg
+  &:nth-child(3),
+  &:nth-child(8) {
+    @include tile-inverse($accent, $white-75, $white-88, $white, $white);
+  }
+
+  &:nth-child(1),
+  &:nth-child(6) {
+    @include tile-inverse(
+      $dark-bg,
+      $accent-on-dark,
+      $white-75,
+      $accent-on-dark,
+      $accent-on-dark
+    );
+  }
+
+  // Nine tiles leave one alone on two columns, so the last one runs full width
+  &:last-child {
+    @include tablet {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @include desktopUp {
+    @for $i from 1 through 9 {
+      &:nth-child(#{$i}) {
+        grid-area: list.nth($areas, $i);
+      }
+    }
+  }
+}
+
+// Background illustration, kept faint so the text stays readable
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: $accent;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+}
+
+.platform {
+  @include label($accent);
+}
+
+.title {
+  @include card-title;
+}
+
+.body {
+  max-width: 46ch;
+  @include small-text;
+}
+
+// Pushes the link to the bottom edge of the tile
+.link {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  @include arrow-link;
+}

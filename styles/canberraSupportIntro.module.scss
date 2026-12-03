@@ -1,0 +1,84 @@
+// styles/canberraSupportIntro.module.scss
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+// ── Copy left, diagram right ────────────────
+.grid {
+  max-width: $container;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1.25rem;
+  @include eyebrow;
+}
+
+.headline {
+  margin-bottom: 1.5rem;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.body {
+  @include inline-link;
+
+  p {
+    margin-bottom: 1rem;
+    @include lede;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.cta {
+  margin-top: 2.25rem;
+}
+
+// ── Large platform diagram ──────────────────
+.figure {
+  padding: 2rem;
+  background: $dark-bg;
+  border-radius: $radius;
+  color: $white-75;
+}
+
+.web {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: 1rem;
+  text-align: center;
+  @include small-text($white-65);
+}

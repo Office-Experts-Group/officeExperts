@@ -1,0 +1,91 @@
+// styles/melbourneSupportFaq.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $light-bg;
+  padding: 8rem;
+
+  @include tablet {
+    padding: 6rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 5rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// ── Single-column accordion (native <details>) ──
+.list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.item {
+  padding-inline: 1.75rem;
+  background: $white;
+  border-radius: $radius;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.4rem;
+  cursor: pointer;
+  list-style: none;
+  @include card-title(sm);
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // Plus when closed, minus when open
+  &::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    color: $accent;
+  }
+}
+
+.item[open] .question::after {
+  content: "\2013";
+}
+
+.answer {
+  padding-bottom: 1.5rem;
+
+  p {
+    @include body-text;
+  }
+}
+
+.answerLink {
+  margin-top: 0.75rem;
+  @include arrow-link;
+}

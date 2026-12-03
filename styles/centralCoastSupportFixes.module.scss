@@ -1,0 +1,236 @@
+// styles/centralCoastSupportFixes.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  margin-top: 1rem;
+  @include lede;
+  @include inline-link;
+}
+
+// ── Bento grid ──────────────────────────────
+// Desktop: 4 columns, the Word tile is the featured 2 x 2.
+// Tablet: 2 columns. Phone: 1 column. Tiles keep reading order throughout.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(15rem, auto);
+  grid-template-areas:
+    "word word brand ppt"
+    "word word excel excel"
+    "access power bi m365"
+    "copilot copilot cta cta";
+  gap: 1.5rem;
+
+  @include belowDesktop {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas: none;
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.word {
+  grid-area: word;
+}
+.brand {
+  grid-area: brand;
+}
+.ppt {
+  grid-area: ppt;
+}
+.excel {
+  grid-area: excel;
+}
+.access {
+  grid-area: access;
+}
+.power {
+  grid-area: power;
+}
+.bi {
+  grid-area: bi;
+}
+.m365 {
+  grid-area: m365;
+}
+.copilot {
+  grid-area: copilot;
+}
+.cta {
+  grid-area: cta;
+}
+
+// Below desktop the named areas no longer apply: wide tiles span both columns
+@include belowDesktop {
+  .grid .tile {
+    grid-area: auto;
+  }
+  .grid .word,
+  .grid .excel,
+  .grid .copilot,
+  .grid .cta {
+    grid-column: span 2;
+  }
+}
+@include mobile {
+  .grid .tile {
+    grid-column: auto;
+  }
+}
+
+// ── Tiles ───────────────────────────────────
+// `isolation` keeps the background art above the tile colour but below the text
+.tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  background: $white;
+  border-radius: $radius;
+}
+
+.accentTile {
+  background: $accent;
+}
+
+.darkTile {
+  background: $dark-bg;
+}
+
+.platform {
+  @include label($accent);
+
+  .accentTile & {
+    color: $white-75;
+  }
+  .darkTile & {
+    color: $accent-on-dark;
+  }
+}
+
+.title {
+  margin-top: 0.6rem;
+  @include card-title;
+
+  .word & {
+    @include card-title(lg, $white);
+  }
+  .accentTile &,
+  .darkTile & {
+    color: $white;
+  }
+}
+
+.text {
+  margin-top: 1rem;
+  @include small-text;
+
+  strong {
+    color: $text-primary;
+  }
+
+  .accentTile & {
+    color: $white-90;
+  }
+  .darkTile & {
+    color: $white-75;
+  }
+  .accentTile &,
+  .darkTile & {
+    strong {
+      color: $white;
+    }
+  }
+}
+
+// Pushes the link to the foot of each tile
+.link {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  @include arrow-link;
+
+  .accentTile & {
+    color: $white;
+  }
+  .darkTile & {
+    color: $accent-on-dark;
+  }
+}
+
+.ctaBtn {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+// ── Background illustrations ────────────────
+.art {
+  position: absolute;
+  z-index: -1;
+  right: -1.25rem;
+  bottom: -1.25rem;
+  width: 55%;
+  max-width: 14rem;
+  color: $accent;
+  opacity: 0.1;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .word & {
+    width: 65%;
+    max-width: 24rem;
+  }
+  .accentTile & {
+    color: $white;
+    opacity: 0.14;
+  }
+  .darkTile & {
+    color: $accent-on-dark;
+    opacity: 0.2;
+  }
+}

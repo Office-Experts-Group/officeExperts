@@ -1,0 +1,141 @@
+// styles/supportTraining.module.scss
+// Shared by every {City}Training.jsx: formats (left), topics by platform (right),
+// then a city-specific scheduling note on an accent panel.
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.header {
+  max-width: 760px;
+  margin-bottom: 3.5rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  margin-bottom: 1.25rem;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.intro {
+  @include lede;
+  @include inline-link;
+}
+
+// ── Two columns ─────────────────────────────
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 4rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.colLabel {
+  margin-bottom: 1.25rem;
+  @include label;
+}
+
+// Formats: unordered cards (not sequential, so no numbers)
+.formats {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.format {
+  background: $light-bg;
+  border-radius: $radius;
+  padding: 1.5rem 1.75rem;
+}
+
+.formatTitle {
+  margin-bottom: 0.4rem;
+  @include card-title(sm);
+}
+
+.formatBody {
+  @include small-text;
+}
+
+// Topics: ruled rows, platform name on the left
+.topics {
+  list-style: none;
+  border-top: 1px solid $line;
+}
+
+.topic {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid $line;
+
+  @include phone {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
+
+.topicName {
+  font-weight: 700;
+  color: $text-primary;
+  @include inline-link;
+}
+
+.topicList {
+  @include small-text;
+}
+
+// ── Scheduling note: accent background, light text ──
+.note {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 2rem;
+  margin-top: 3.5rem;
+  padding: 2rem 2.25rem;
+  background: $accent;
+  border-radius: $radius;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.noteLabel {
+  @include label($white);
+}
+
+.noteText {
+  @include body-text($white-88);
+
+  a {
+    color: $white;
+    font-weight: 700;
+  }
+}

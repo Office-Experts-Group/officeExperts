@@ -1,0 +1,129 @@
+// styles/brisbaneSupportFaq.module.scss
+// Two-column grouped FAQ (light section) using native <details>.
+@use "./globals.scss" as *;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// ── Columns ─────────────────────────────────
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.groupTitle {
+  margin-bottom: 0.5rem;
+  @include label($accent);
+}
+
+// ── Items ───────────────────────────────────
+.item {
+  background: $white;
+  border-radius: $radius;
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.4rem 1.6rem;
+  cursor: pointer;
+  list-style: none;
+  @include card-title(sm);
+
+  // Hide the default marker in WebKit
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+// Plus sign drawn with two pseudo bars; the vertical bar turns flat when open
+.icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.2rem;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 14px;
+    height: 2px;
+    background: $accent;
+    transition: transform 0.2s ease;
+  }
+
+  &::after {
+    transform: rotate(90deg);
+  }
+
+  .item[open] &::after {
+    transform: rotate(0deg);
+  }
+}
+
+.answer {
+  padding: 0 1.6rem 1.5rem;
+  @include inline-link;
+
+  p {
+    @include small-text;
+  }
+
+  p + p {
+    margin-top: 0.75rem;
+  }
+}

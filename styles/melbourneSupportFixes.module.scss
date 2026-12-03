@@ -1,0 +1,285 @@
+// styles/melbourneSupportFixes.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 4rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// ── Header ──
+.header {
+  max-width: 60ch;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// ── Bento grid ──
+// Desktop: 4 columns with named areas. Below that the tiles flow into two
+// columns (one on mobile) and the wide tiles take the full row.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  @include desktopUp {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(13rem, auto);
+    grid-template-areas:
+      "excel excel word access"
+      "excel excel powerpoint access"
+      "powerbi flow flow sharepoint"
+      "powerbi copilot cta cta"
+      "vba vba vba vba";
+  }
+}
+
+// Wide tiles span the full row on tablet
+.excel,
+.flow,
+.cta,
+.vba {
+  grid-column: 1 / -1;
+
+  @include desktopUp {
+    grid-column: auto;
+  }
+}
+
+// Grid areas (desktop only)
+@include desktopUp {
+  .excel {
+    grid-area: excel;
+  }
+  .word {
+    grid-area: word;
+  }
+  .access {
+    grid-area: access;
+  }
+  .powerpoint {
+    grid-area: powerpoint;
+  }
+  .powerbi {
+    grid-area: powerbi;
+  }
+  .flow {
+    grid-area: flow;
+  }
+  .sharepoint {
+    grid-area: sharepoint;
+  }
+  .copilot {
+    grid-area: copilot;
+  }
+  .cta {
+    grid-area: cta;
+  }
+  .vba {
+    grid-area: vba;
+  }
+}
+
+// ── Tiles ──
+// Small tiles: the glyph sits faintly in the bottom-right corner behind the text
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.75rem;
+  background: $white;
+  border-radius: $radius;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+.art {
+  position: absolute;
+  right: -1rem;
+  bottom: -1rem;
+  width: 8rem;
+  color: $accent;
+  opacity: 0.1;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.platform {
+  @include label($accent);
+}
+
+.tileTitle {
+  @include card-title;
+}
+
+.tileText {
+  @include small-text;
+}
+
+.tileFix {
+  @include small-text($text-primary);
+}
+
+.tileLink {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  @include arrow-link;
+}
+
+// ── Large tiles: the scene fills the empty space under (or beside) the text ──
+.large {
+  .body {
+    flex: none;
+  }
+
+  .art {
+    position: relative;
+    inset: auto;
+    order: 2;
+    flex: 1;
+    min-height: 12rem;
+    width: auto;
+    margin-top: 1.5rem;
+    opacity: 1;
+
+    svg {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+    }
+  }
+}
+
+// Row tiles: text left, scene right on desktop
+.row {
+  @include desktopUp {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 3rem;
+
+    .body {
+      flex: 1;
+    }
+
+    .art {
+      flex: 0 0 42%;
+      margin-top: 0;
+    }
+  }
+}
+
+// ── Colour themes (white is the default) ──
+.themeAccent {
+  --flag: #{$white};
+  background: $accent;
+
+  .art {
+    color: $white;
+  }
+  .platform {
+    color: $white-75;
+  }
+  .tileTitle {
+    color: $white;
+  }
+  .tileText {
+    color: $white-75;
+  }
+  .tileFix {
+    color: $white-90;
+  }
+  .tileLink {
+    color: $white;
+  }
+}
+
+.themeDark {
+  background: $dark-bg;
+}
+
+.themeBlack {
+  background: $black;
+}
+
+.themeDark,
+.themeBlack {
+  .art {
+    color: $accent-on-dark;
+  }
+  .platform {
+    color: $accent-on-dark;
+  }
+  .tileTitle {
+    color: $white;
+  }
+  .tileText {
+    color: $white-75;
+  }
+  .tileFix {
+    color: $white-90;
+  }
+  .tileLink {
+    color: $accent-on-dark;
+  }
+}
+
+// ── Call-to-action tile ──
+.cta {
+  .body {
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.ctaButton {
+  margin-top: 0.5rem;
+  background: $white;
+  color: $accent;
+}

@@ -1,0 +1,91 @@
+// styles/sydneySupportFaq.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 4rem;
+  align-items: start;
+  max-width: $container;
+  margin-inline: auto;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.item {
+  border-radius: $radius;
+  background: $white;
+
+  & + & {
+    margin-top: 1rem;
+  }
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.75rem;
+  list-style: none;
+  cursor: pointer;
+  @include card-title;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "+";
+    flex-shrink: 0;
+    color: $accent;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+}
+
+.item[open] .question::after {
+  content: "\2212";
+}
+
+.answer {
+  padding: 0 1.75rem 1.5rem;
+  @include body-text;
+  @include inline-link;
+
+  a {
+    display: inline-block;
+    margin-top: 0.75rem;
+  }
+}

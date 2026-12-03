@@ -1,0 +1,216 @@
+// styles/perthSupportFixes.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $light-bg;
+  padding: 7rem 8rem;
+  // The intro's "See common fixes" link lands here, clear of the fixed header
+  scroll-margin-top: $scroll-offset;
+
+  @include tablet {
+    padding: 6rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 5rem 2rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  @include container;
+}
+
+// ── Header ──────────────────────────────────
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lede {
+  @include lede;
+}
+
+// ── Bento grid ──────────────────────────────
+// Desktop: 3 columns. The feature tile takes 2x2 and the wide tiles take 2x1.
+// Tablet: 2 columns, wide tiles drop to one cell so every row fills.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+
+  @include belowDesktop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  background: $white;
+  border-radius: $radius;
+  padding: 2rem;
+
+  @include phone {
+    padding: 1.5rem;
+  }
+}
+
+.feature {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: $dark-bg;
+  padding: 2.5rem;
+
+  @include belowDesktop {
+    grid-row: auto;
+  }
+  @include mobile {
+    grid-column: auto;
+  }
+}
+
+.wide {
+  grid-column: span 2;
+
+  @include belowDesktop {
+    grid-column: auto;
+  }
+}
+
+.accentTile {
+  background: $accent;
+}
+
+// ── Tile content (sits above the artwork) ───
+.body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+.platform {
+  @include label($accent);
+
+  .feature &,
+  .accentTile & {
+    color: $white-65;
+  }
+  .feature & {
+    color: $accent-on-dark;
+  }
+}
+
+.title {
+  @include card-title;
+
+  .feature & {
+    @include card-title(lg, $white);
+  }
+  .accentTile & {
+    color: $white;
+  }
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kicker {
+  @include label($text-muted);
+
+  .feature &,
+  .accentTile & {
+    color: $white-55;
+  }
+}
+
+.text {
+  @include small-text;
+
+  .feature &,
+  .accentTile & {
+    color: $white-88;
+  }
+  .feature & {
+    @include body-text($white-88);
+  }
+}
+
+.link {
+  @include arrow-link;
+  margin-top: auto;
+
+  .feature & {
+    color: $accent-on-dark;
+  }
+  .accentTile & {
+    color: $white;
+  }
+}
+
+// ── Background artwork ──────────────────────
+// Pinned bottom-right; the SVG scales to the box with preserveAspectRatio.
+// Single tiles get the smallest box, wide tiles a tall half-width box, and
+// the feature tile the largest.
+.art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  height: 62%;
+  color: $accent;
+  opacity: 0.09;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .wide & {
+    width: 48%;
+    height: 100%;
+  }
+  .feature & {
+    width: 72%;
+    height: 72%;
+    color: $accent-on-dark;
+    opacity: 0.16;
+  }
+  .accentTile & {
+    color: $white;
+    opacity: 0.14;
+  }
+
+  @include mobile {
+    .wide & {
+      width: 62%;
+      height: 62%;
+    }
+  }
+}

@@ -1,0 +1,239 @@
+// styles/northernRiversSupportFixes.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $light-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// ── Header ──────────────────────────────────
+.header {
+  max-width: 44rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+  margin-bottom: 1rem;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  @include lede;
+}
+
+// ── Bento grid ──────────────────────────────
+// Desktop: four columns. A is the featured 2x2, E is tall, F and the CTA are
+// wide, the rest are single tiles.
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas:
+    "a a b c"
+    "a a d e"
+    "f f g e"
+    "h i cta cta";
+  gap: 1.25rem;
+
+  // Tablet: two columns, nothing spans rows
+  @include belowDesktop {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      "a a"
+      "b c"
+      "d e"
+      "f f"
+      "g h"
+      "i cta";
+  }
+
+  // Phone: one column, tiles stack in order
+  @include mobile {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+  }
+}
+
+// Grid areas, one class per tile
+.areaA {
+  grid-area: a;
+}
+.areaB {
+  grid-area: b;
+}
+.areaC {
+  grid-area: c;
+}
+.areaD {
+  grid-area: d;
+}
+.areaE {
+  grid-area: e;
+}
+.areaF {
+  grid-area: f;
+}
+.areaG {
+  grid-area: g;
+}
+.areaH {
+  grid-area: h;
+}
+.areaI {
+  grid-area: i;
+}
+.areaCta {
+  grid-area: cta;
+}
+
+// ── Tiles ───────────────────────────────────
+.tile {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem;
+  background: $white;
+  border-radius: $radius;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: $shadow-card-hover;
+  }
+
+  // Phone: areas are off, so let each tile place itself
+  @include mobile {
+    grid-area: auto;
+  }
+}
+
+.large {
+  padding: 2.25rem;
+}
+
+// Coloured tiles flip the text to light
+.dark {
+  background: $dark-bg;
+}
+
+.accentTile {
+  background: $accent;
+}
+
+// ── Background drawing ──────────────────────
+.art {
+  position: absolute;
+  right: -1rem;
+  bottom: -1rem;
+  width: 70%;
+  color: $accent;
+  opacity: 0.05;
+  pointer-events: none;
+
+  .large & {
+    width: 80%;
+  }
+
+  .dark & {
+    color: $accent-on-dark;
+    opacity: 0.2;
+  }
+
+  .tile.accentTile & {
+    color: $white;
+    opacity: 0.16;
+  }
+}
+
+// ── Tile text sits above the drawing ────────
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.platform {
+  @include label($accent);
+
+  .dark & {
+    color: $accent-on-dark;
+  }
+
+  .tile.accentTile & {
+    color: $white-75;
+  }
+}
+
+.problem {
+  @include card-title(sm);
+
+  .large & {
+    @include card-title(lg);
+    max-width: 30rem;
+  }
+
+  .dark &,
+  .tile.accentTile & {
+    color: $white;
+  }
+}
+
+.fix {
+  @include body-text;
+
+  .large & {
+    max-width: 30rem;
+  }
+
+  .dark & {
+    color: $white-75;
+  }
+
+  .tile.accentTile & {
+    color: $white-88;
+  }
+}
+
+.link {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  @include arrow-link;
+
+  .dark & {
+    color: $accent-on-dark;
+  }
+
+  .tile.accentTile & {
+    color: $white;
+  }
+}
+
+// ── CTA tile button ─────────────────────────
+.cta {
+  align-self: flex-start;
+  margin-top: auto;
+}

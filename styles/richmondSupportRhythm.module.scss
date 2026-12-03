@@ -1,0 +1,78 @@
+// styles/richmondSupportRhythm.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $dark-bg;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 4rem 1.25rem;
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: $container;
+  margin-inline: auto;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow-on-dark;
+}
+
+.heading {
+  @include heading-section-on-dark;
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.points {
+  margin-top: 2.5rem;
+  list-style: none;
+}
+
+.point {
+  padding-block: 1.5rem;
+  border-top: 1px solid $white-12;
+  @include inline-link($accent-on-dark);
+
+  p {
+    margin-top: 0.4rem;
+    @include small-text($white-75);
+  }
+}
+
+.title {
+  @include card-title(md, $white);
+}
+
+// ── Diagram card ──
+.diagramCard {
+  padding: 2rem;
+  border-radius: $radius;
+  background: $dark-surface;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: $accent-on-dark;
+}

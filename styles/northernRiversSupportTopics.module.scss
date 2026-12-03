@@ -1,0 +1,89 @@
+// styles/northernRiversSupportTopics.module.scss
+@use "./globals.scss" as *;
+
+// ── Tabs ────────────────────────────────────
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  margin-top: 6vw;
+  @include belowDesktop {
+    margin-top: 0;
+  }
+}
+
+.tab {
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: $radius-pill;
+  background: $light-bg;
+  color: $text-secondary;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    color: $accent;
+  }
+
+  &[aria-selected="true"] {
+    background: $accent;
+    color: $white;
+  }
+}
+
+// ── Panel ───────────────────────────────────
+// Fixed minimum height so the section doesn't jump between tabs
+.panel {
+  min-height: 16rem;
+  padding: 2rem;
+  background: $light-bg;
+  border-radius: $radius;
+}
+
+.platform {
+  @include card-title(lg);
+}
+
+.text {
+  margin-top: 0.5rem;
+  @include lede;
+}
+
+.points {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.point {
+  position: relative;
+  padding-left: 1.5rem;
+  @include body-text($text-primary);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: $accent;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  @include inline-link;
+}

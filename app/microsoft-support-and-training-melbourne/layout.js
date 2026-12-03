@@ -1,21 +1,28 @@
+// microsoft-support-and-training-melbourne/layout.js
 import React from "react";
 
+// Constants kept in sync with page.js
+const PAGE_URL =
+  "https://www.officeexperts.com.au/microsoft-support-and-training-melbourne";
+const PAGE_TITLE = "Microsoft Support and Training Melbourne | Office Experts";
+const PAGE_DESCRIPTION =
+  "Get expert Microsoft support in Melbourne for Excel, Word, Access, Power BI and Microsoft 365. We troubleshoot issues, repair existing solutions and provide practical training.";
+const OG_IMAGE = "/logo.png";
+
 export const metadata = {
-  // Basic metadata
-  title: "Microsoft Support and Training Melbourne | Office Experts",
-  description:
-    "Professional Microsoft support and training services in Melbourne. Our experts provide customised training, technical support and troubleshooting.",
+  // Basic metadata ({ absolute } stops the root layout template adding a second suffix)
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
 
   // OpenGraph
   openGraph: {
-    title: "Microsoft Support and Training Melbourne | Office Experts",
-    description:
-      "Professional Microsoft support and training services in Melbourne. Our experts provide customised training, technical support and troubleshooting.",
-    url: "https://www.officeexperts.com.au/microsoft-support-and-training-melbourne",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Office Experts Group",
     images: [
       {
-        url: "/logo.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Office Experts Group Logo",
@@ -25,21 +32,16 @@ export const metadata = {
     type: "website",
   },
 
-  // Additional metadata
-  keywords: [
-    // Location-based
-    "Microsoft support Melbourne",
-    "Microsoft training Melbourne",
-  ],
+  // City + intent + the platforms that matter here
+  keywords: ["Microsoft support Melbourne"],
 
   // Twitter Card
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title: "Microsoft Support and Training Melbourne | Office Experts",
-    description:
-      "Professional Microsoft support and training services in Melbourne. Our experts provide customised training, technical support and troubleshooting.",
-    images: ["/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 
   alternates: {
@@ -47,6 +49,6 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default function MelbourneSupportLayout({ children }) {
   return <>{children}</>;
 }

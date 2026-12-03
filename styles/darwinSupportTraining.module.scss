@@ -1,0 +1,82 @@
+// styles/darwinSupportTraining.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lead {
+  margin-top: 1.25rem;
+  @include lede;
+}
+
+// ── Four delivery formats ───────────────────
+.formats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 4rem;
+
+  @include belowDesktop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.format {
+  background: $light-bg;
+  border-radius: $radius;
+  padding: 1.75rem;
+}
+
+.formatTitle {
+  @include card-title;
+}
+
+.formatText {
+  margin-top: 0.6rem;
+  @include small-text;
+}
+
+// ── Topics heading (the tabs have their own stylesheet) ─────────────────────────
+.topicsHeading {
+  margin-bottom: 1.25rem;
+  @include card-title(lg);
+}

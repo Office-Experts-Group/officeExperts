@@ -1,72 +1,135 @@
+// app/microsoft-support-and-training-darwin/page.js
 import React from "react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
 
+// Above the fold: imported statically so they render with the first paint
 import ServiceHero from "@/components/ServiceHero";
-import Promo from "@/components/Promo";
-import Contact from "@/components/Contact";
-import ExpertsAwait from "@/components/ExpertsAwait";
-import CTASupport from "../(components)/CTASupport";
-import AnimateOnScroll from "@/components/AnimateOnScroll";
+import DarwinSupportIntro from "./(components)/DarwinSupportIntro";
 
-import styles from "@/styles/supportPage.module.scss";
 import darwin from "@/public/pageHeros/darwin.webp";
 import darwinMob from "@/public/pageHeros/mob/darwinMob.webp";
-import askExpert from "@/public/askExpert540x480.webp";
-import support from "@/public/support.webp";
 
 import {
-  generateLocalBusinessSchema,
-  generateWebSiteSchema,
   generateProfessionalServiceSchema,
+  generateWebSiteSchema,
 } from "@/utils/schemaGenerators";
 
+// Below the fold: still server-rendered, but split into their own chunks
+const DarwinSupportFixes = dynamic(
+  () => import("./(components)/DarwinSupportFixes"),
+);
+const DarwinSupportLowBandwidth = dynamic(
+  () => import("./(components)/DarwinSupportLowBandwidth"),
+);
+const DarwinSupportTraining = dynamic(
+  () => import("./(components)/DarwinSupportTraining"),
+);
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
+const DarwinSupportFaq = dynamic(
+  () => import("./(components)/DarwinSupportFaq"),
+);
+const Contact = dynamic(() => import("@/components/Contact"));
+
+// Keep these constants in sync with layout.js
 const PAGE_URL =
   "https://www.officeexperts.com.au/microsoft-support-and-training-darwin";
+const PAGE_TITLE = "Microsoft Support and Training Darwin | Office Experts";
+const PAGE_DESCRIPTION =
+  "Fixing Microsoft files that struggle on slow links, plus training for Top End teams across Excel, Word, Access, Power Platform and Copilot.";
 
-// Schema data for the page
+// Case studies shown as examples of the work (not clients located in Darwin)
+const relatedLinks = [
+  {
+    href: "/case-studies/community-services-excel-consolidation-rebuild",
+    title: "Rescuing a 400MB Excel workbook",
+    description:
+      "A community services team had a reporting workbook too heavy to open reliably. See how it was repaired and consolidated, the same approach we take when a file is slowing everyone down.",
+    linkText: "Read the case study",
+    image: "/case-studies/community-services-excelLg.png",
+    imageAlt: "Excel reporting workbook from the community services case study",
+  },
+  {
+    href: "/case-studies/healthcare-patient-form-followup-automation",
+    title: "Taking the chasing out of patient forms",
+    description:
+      "A healthcare team was following up patient forms by hand. This case study shows how a Power Automate flow took over, the kind of repeat task we also repair when a flow stops running.",
+    linkText: "Read the case study",
+    image: "/case-studies/healthcare-form-followupLg.webp",
+    imageAlt:
+      "Patient form follow-up automation from the healthcare case study",
+  },
+  {
+    href: "/case-studies/retail-power-bi-partner-reporting-security",
+    title: "Getting a Power BI report to show the right numbers",
+    description:
+      "A retailer needed partners to see only their own figures. See how the reporting was secured and checked, the same care we bring when a report disagrees with the source.",
+    linkText: "Read the case study",
+    image: "/case-studies/retail-power-bi-partner-securityLg.webp",
+    imageAlt: "Power BI partner reporting from the retail case study",
+  },
+];
+
+// Schema: Service (not LocalBusiness) so this page and the consultants page
+// do not compete as the same entity
 const schemaData = {
   "@context": "https://schema.org",
   "@graph": [
-    generateLocalBusinessSchema({
-      pageUrl: PAGE_URL,
-      city: "Darwin",
-      regionCode: "NT",
-      nearbyAreas: [], // optional
-    }),
     generateProfessionalServiceSchema(),
     generateWebSiteSchema(),
-
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Microsoft Support and Training Darwin",
+      serviceType: "Microsoft software support and training",
+      url: PAGE_URL,
+      description: PAGE_DESCRIPTION,
+      provider: {
+        "@type": "ProfessionalService",
+        name: "Office Experts Group",
+        url: "https://www.officeexperts.com.au",
+        telephone: "1300102810",
+        email: "consult@officeexperts.com.au",
+      },
+      areaServed: [
+        { "@type": "City", name: "Darwin" },
+        { "@type": "AdministrativeArea", name: "Northern Territory" },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Microsoft support and training",
+        itemListElement: [
+          "Excel support and training",
+          "Word support and training",
+          "Access database support and training",
+          "PowerPoint and Outlook support",
+          "Power Apps and Power Automate support",
+          "Power BI support",
+          "Microsoft 365, SharePoint and OneDrive support",
+          "Copilot and AI agent training",
+          "VBA and legacy macro repair",
+        ].map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
+      },
+    },
     {
       "@type": "WebPage",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-darwin",
-      url: "https://www.officeexperts.com.au/microsoft-support-and-training-darwin",
-      name: "Microsoft Support and Training Darwin | Office Experts Group",
-      description:
-        "Professional Microsoft support and training services in Darwin. Our experts provide customised training, technical support and troubleshooting.",
-      isPartOf: {
-        "@id": "https://www.officeexperts.com.au#website",
-      },
+      "@id": PAGE_URL,
+      url: PAGE_URL,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      about: { "@id": `${PAGE_URL}#service` },
+      isPartOf: { "@id": "https://www.officeexperts.com.au#website" },
       datePublished: "2025-03-13T00:00:00+00:00",
-      dateModified: "2025-07-29T00:00:00+00:00",
-      breadcrumb: {
-        "@id":
-          "https://www.officeexperts.com.au/microsoft-support-and-training-darwin#breadcrumb",
-      },
+      dateModified: "2026-11-30T00:00:00+09:30", // Darwin is ACST (+09:30) all year
+      breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
       inLanguage: "en-AU",
-      potentialAction: [
-        {
-          "@type": "ReadAction",
-          target: [
-            "https://www.officeexperts.com.au/microsoft-support-and-training-darwin",
-          ],
-        },
-      ],
+      potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],
     },
     {
       "@type": "BreadcrumbList",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-darwin#breadcrumb",
+      "@id": `${PAGE_URL}#breadcrumb`,
       itemListElement: [
         {
           "@type": "ListItem",
@@ -84,195 +147,36 @@ const schemaData = {
   ],
 };
 
-const DarwinSupportTraining = () => {
-  const supportServices = [
-    "Immediate Remote Troubleshooting – Resolving critical Excel crashes, recovering corrupted Word documents or rectifying Access database errors.",
-    "Routine Maintenance & System Health Checks – Ensuring your applications and tools run efficiently with proactive monitoring and reviews.",
-    "Custom Solution Debugging – Fixing errors and improving functionality in custom-built Excel models, Access databases, Word documents or Power App solutions.",
-    "Office 365 Setup & Administration – Undergoing user management, updating security configurations and migrating data from legacy systems.",
-    "Microsoft Application Integration – Automating workflows between Excel, Outlook, SharePoint, Power Automate and other Microsoft products.",
-    "Security & Compliance Implementation – Protecting sensitive data with appropriate permission controls, encryption and audit tracking functionality.",
-    "Data Recovery & System Restoration – Recovering lost Excel spreadsheets, restoring Access database backups and repairing Power Automate flows.",
-  ];
+const DarwinSupportTrainingPage = () => (
+  <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    />
 
-  const trainingServices = [
-    "Excel – Running through advanced formulas, Power Query automation, VBA macros, interactive dashboards and financial modelling.",
-    "Word – Efficient document formatting, automated templates, custom formatting ribbons and mail merge functionality for bulk communications.",
-    "Access – Database structuring, query optimisation and migrating legacy Access applications to the cloud.",
-    "Power Platform – Creating Power Apps for internal business workflows, automating tasks with Power Automate and visualising data in Power BI.",
-  ];
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    <main>
+      <ServiceHero
+        title="Microsoft Support and Training Darwin"
+        desktopImage={darwin}
+        mobileImage={darwinMob}
+        altDesk="Waves crashing onto a beach in Darwin"
+        altMob="Waves rolling onto a beach in Darwin"
       />
+      <DarwinSupportIntro />
+      <DarwinSupportFixes />
+      <DarwinSupportLowBandwidth />
+      <DarwinSupportTraining />
+      <RelatedLinks
+        theme="dark"
+        eyebrow="Examples of our work"
+        heading="Support and fixes"
+        headingAccent="in practice."
+        links={relatedLinks}
+      />
+      <DarwinSupportFaq />
+      <Contact />
+    </main>
+  </>
+);
 
-      <main>
-        <ServiceHero
-          title="Microsoft Office Support & Personalised Training – Darwin"
-          desktopImage={darwin}
-          mobileImage={darwinMob}
-          altDesk="Darwin"
-          altMob="Darwin"
-        />
-        <section className={styles.supportPage}>
-          <section className={styles.pageHeader}>
-            <h2 className={styles.leadText}>
-              At Office Experts Group, we specialise in expert support and
-              tailored training for all Microsoft products including Excel,
-              Word, Access and Microsoft's Power Platform. With over 25 years of
-              industry experience, we help businesses of all sizes resolve
-              issues, optimise workflows and gain deeper expertise in their
-              Microsoft tools.
-            </h2>
-          </section>
-
-          <section className={styles.pageSegment}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={askExpert}
-                  alt="Man pulling out a card saying Ask an Expert"
-                  width={540}
-                  height={480}
-                />
-              </div>
-            </AnimateOnScroll>
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Expert Microsoft Support Services</h2>
-                <p>
-                  We provide fast, reliable assistance to keep your Microsoft
-                  Office environment and tools running smoothly. We offer both
-                  on-demand troubleshooting and ongoing support, ensuring your
-                  systems remain efficient, secure and optimised for business
-                  operations. Examples of the types of services we offer
-                  include:
-                </p>
-
-                <div className={styles.points}>
-                  {supportServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <Promo
-            h2={"Darwin's Trusted Microsoft Solutions Team"}
-            p={
-              "With 25+ years of experience, our local specialists deliver the support and training your business needs to thrive with Microsoft technologies."
-            }
-          />
-
-          <section className={`${styles.pageSegment} ${styles.lastSegment}`}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Personalised Training for Your Business Needs</h2>
-                <p>
-                  Our customised Microsoft is targeted and hands-on, designed to
-                  help you or your team master specific tools and solutions. We
-                  provide practical, real-world sessions tailored to your
-                  business needs. Our sessions can be delivered one-on-one or in
-                  small teams, focusing on solving real challenges and enhancing
-                  efficiency with the right Microsoft tools.
-                </p>
-
-                <div className={styles.points}>
-                  {trainingServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={support}
-                  alt="Man in office supporting customer"
-                  width={600}
-                  height={400}
-                />
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <div className={styles.experts}>
-            <ExpertsAwait />
-          </div>
-
-          <CTASupport />
-
-          <section className={styles.conclusion}>
-            <h2>Why Choose Local Microsoft Darwin Support and Training?</h2>
-            <p>
-              Working with our Darwin-based Microsoft specialists ensures you
-              receive responsive, personalised service that understands local
-              business needs. Our consultants are familiar with the unique
-              requirements of Northern Territory businesses and can provide both
-              scheduled on-site visits and rapid remote assistance when urgent
-              issues arise. Our combined support and training approach has
-              helped hundreds of businesses over the last 25 years.
-            </p>
-          </section>
-
-          <Contact />
-        </section>
-      </main>
-    </>
-  );
-};
-
-export default DarwinSupportTraining;
+export default DarwinSupportTrainingPage;

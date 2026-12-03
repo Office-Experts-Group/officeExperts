@@ -1,0 +1,79 @@
+// styles/goldCoastSupportIntro.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.copy {
+  max-width: 48rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+// Internal links in the copy use the global link style
+.body {
+  margin-top: 1.25rem;
+  @include lede;
+  @include inline-link;
+}
+
+.cta {
+  margin-top: 2rem;
+}
+
+// ── Selling points ──────────────────────────
+.points {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-top: 4rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+}
+
+.point {
+  padding-top: 1.25rem;
+  border-top: 1px solid $line;
+}
+
+.pointTitle {
+  @include card-title(lg);
+}
+
+.pointBody {
+  margin-top: 0.5rem;
+  @include small-text;
+}

@@ -1,21 +1,27 @@
+// app/microsoft-support-and-training-northern-rivers-nsw/layout.js
 import React from "react";
 
-export const metadata = {
-  // Basic metadata
-  title: "Microsoft Support and Training Northern Rivers, NSW",
-  description:
-    "Professional Microsoft support and training services in Northern NSW. Our experts provide customised training, technical support and troubleshooting.",
+// Keep these constants in sync with page.js
+const PAGE_URL =
+  "https://www.officeexperts.com.au/microsoft-support-and-training-northern-rivers-nsw";
+const PAGE_TITLE = "Microsoft Support and Training Northern Rivers NSW";
+const PAGE_DESCRIPTION =
+  "Get expert Microsoft support across the Northern Rivers NSW. We troubleshoot Excel, Word, Access and Power Platform issues, repair existing solutions and provide practical team training.";
+const OG_IMAGE = "/logo.png";
 
-  // OpenGraph
+export const metadata = {
+  // title.absolute stops the root layout appending the site name
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+
   openGraph: {
-    title: "Microsoft Support and Training Northern Rivers, NSW",
-    description:
-      "Professional Microsoft support and training services in Northern NSW. Our experts provide customised training, technical support and troubleshooting.",
-    url: "https://www.officeexperts.com.au/microsoft-support-and-training-northern-rivers-nsw",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Office Experts Group",
     images: [
       {
-        url: "/logo.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Office Experts Group Logo",
@@ -25,21 +31,20 @@ export const metadata = {
     type: "website",
   },
 
-  // Additional metadata
   keywords: [
-    // Location-based
-    "Microsoft support Northern Rivers, NSW",
-    "Microsoft training Northern Rivers, NSW",
+    "Microsoft support Northern Rivers",
+    "Microsoft training Northern Rivers",
+    "Excel training Northern Rivers",
+    "Access database support Northern Rivers",
+    "Microsoft 365 support Lismore",
   ],
 
-  // Twitter Card
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title: "Microsoft Support and Training Northern Rivers, NSW",
-    description:
-      "Professional Microsoft support and training services in Northern NSW. Our experts provide customised training, technical support and troubleshooting.",
-    images: ["/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 
   alternates: {
@@ -47,6 +52,6 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default function NorthernRiversSupportLayout({ children }) {
   return <>{children}</>;
 }

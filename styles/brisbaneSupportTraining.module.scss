@@ -1,0 +1,198 @@
+// styles/brisbaneSupportTraining.module.scss
+// Formats row plus a CSS-only platform switcher (white section).
+@use "./globals.scss" as *;
+
+// Must match the number of topics in BrisbaneSupportTraining.jsx
+$topic-count: 6;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// ── Header ──────────────────────────────────
+.header {
+  max-width: 760px;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lede {
+  margin-top: 1.25rem;
+  @include lede;
+}
+
+// ── Formats: three plain columns divided by rules ──
+.formats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 3.5rem 0 4.5rem;
+  border-block: 1px solid $line;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.format {
+  padding: 2rem 2rem 2rem 0;
+
+  & + & {
+    padding-left: 2rem;
+    border-left: 1px solid $line;
+  }
+
+  @include belowDesktop {
+    padding: 1.75rem 0;
+
+    & + & {
+      padding-left: 0;
+      border-left: 0;
+      border-top: 1px solid $line;
+    }
+  }
+}
+
+.formatName {
+  margin-bottom: 0.6rem;
+  @include card-title;
+}
+
+.formatText {
+  @include small-text;
+}
+
+// ── Switcher ────────────────────────────────
+.tabsLabel {
+  margin-bottom: 1.25rem;
+  @include label;
+}
+
+// Kept focusable for keyboard users; the label shows the focus ring
+.radio {
+  @include visually-hidden;
+}
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: $radius-pill;
+  background: $light-bg;
+  color: $text-secondary;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+.panel {
+  display: none;
+  grid-template-columns: 2fr 3fr;
+  gap: 3rem;
+  background: $dark-bg;
+  border-radius: $radius;
+  padding: 2.75rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 2rem 1.5rem;
+  }
+}
+
+// Pair radio n with tab n and panel n
+@for $i from 1 through $topic-count {
+  .radio:nth-of-type(#{$i}):checked ~ .tabList .tab:nth-child(#{$i}) {
+    background: $accent;
+    color: $white;
+  }
+  .radio:nth-of-type(#{$i}):focus-visible ~ .tabList .tab:nth-child(#{$i}) {
+    outline: 2px solid $accent;
+    outline-offset: 3px;
+  }
+  .radio:nth-of-type(#{$i}):checked ~ .panels .panel:nth-child(#{$i}) {
+    display: grid;
+  }
+}
+
+.panelTitle {
+  @include card-title(lg, $white);
+}
+
+.panelSummary {
+  margin-top: 0.75rem;
+  @include small-text($white-75);
+}
+
+.panelLinks {
+  margin-top: 1.25rem;
+  @include small-text($white-65);
+  @include inline-link($accent-on-dark);
+}
+
+.points {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+
+  li {
+    padding-left: 1.5rem;
+    position: relative;
+    @include body-text($white-88);
+
+    // Small square marker instead of a bullet
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 2px;
+      background: $accent-on-dark;
+    }
+  }
+}

@@ -1,0 +1,72 @@
+// styles/goldCoastSupportRhythm.module.scss
+@use "./globals.scss" as *;
+
+.section {
+  background: $accent;
+  padding: 5rem 8rem;
+
+  @include tablet {
+    padding: 4.5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 4.5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow-on-dark;
+}
+
+.heading {
+  @include heading-section-on-dark;
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.lead {
+  margin-top: 1rem;
+  @include lede($white-88);
+}
+
+.notes {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+// A plain white rule keeps the three beats apart without an accent border
+.note {
+  padding-top: 1.25rem;
+  border-top: 1px solid $white-35;
+}
+
+.label {
+  @include card-title(lg, $white);
+}
+
+.body {
+  margin-top: 0.75rem;
+  @include body-text($white-88);
+}

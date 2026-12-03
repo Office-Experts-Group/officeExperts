@@ -1,0 +1,200 @@
+// styles/canberraSupportTraining.module.scss
+@use "./globals.scss" as *;
+
+// Number of tabs in CanberraSupportTraining.jsx. Change both together.
+$tab-count: 7;
+
+// ── Section ─────────────────────────────────
+.section {
+  background: $white;
+  padding: 6rem 8rem;
+
+  @include tablet {
+    padding: 5rem 4rem;
+  }
+  @include phoneLandscape {
+    padding: 4rem 1.5rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.inner {
+  max-width: $container;
+  margin-inline: auto;
+}
+
+// ── Header ──────────────────────────────────
+.header {
+  max-width: 46rem;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.heading {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lede {
+  margin-top: 1rem;
+  @include lede;
+}
+
+// ── Delivery formats ────────────────────────
+.formats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+
+  @include belowDesktop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.format {
+  padding-top: 1.25rem;
+  border-top: 1px solid $line-strong;
+}
+
+.formatTitle {
+  @include card-title(sm);
+}
+
+.formatText {
+  margin-top: 0.4rem;
+  @include small-text;
+}
+
+// ── Platform switcher (CSS-only tabs) ───────
+// The radios sit first so :checked can reach the labels and panels
+// that follow them as siblings.
+// Positioned so the hidden (absolutely positioned) radios stay inside the
+// switcher and don't make the page jump when a tab is chosen
+.switcher {
+  position: relative;
+}
+
+.radio {
+  @include visually-hidden;
+}
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tab {
+  padding: 0.65rem 1.15rem;
+  border-radius: $radius-pill;
+  background: $light-bg;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $text-secondary;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background: $grayBGC;
+  }
+}
+
+.panel {
+  display: none;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+  padding: 2.25rem;
+  background: $light-bg;
+  border-radius: $radius;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @include mobile {
+    padding: 1.5rem;
+  }
+}
+
+// Show the panel and highlight the tab that matches the checked radio
+@for $i from 1 through $tab-count {
+  .radio:nth-of-type(#{$i}):checked ~ .tabList .tab:nth-child(#{$i}) {
+    background: $accent;
+    color: $white;
+  }
+
+  .radio:nth-of-type(#{$i}):focus-visible ~ .tabList .tab:nth-child(#{$i}) {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+
+  .radio:nth-of-type(#{$i}):checked ~ .panels .panel:nth-child(#{$i}) {
+    display: grid;
+  }
+}
+
+.panelTitle {
+  margin-bottom: 1rem;
+  @include card-title(lg);
+}
+
+.items {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+
+  li {
+    position: relative;
+    padding-left: 1.5rem;
+    @include body-text;
+
+    // Small tick drawn in CSS so there is no extra markup
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0.15rem;
+      top: 0.5em;
+      width: 0.4rem;
+      height: 0.7rem;
+      border: solid $accent;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.panelSide {
+  align-self: center;
+}
+
+.note {
+  @include lede;
+}
+
+.link {
+  display: block;
+  margin-top: 1rem;
+  @include arrow-link;
+
+  & + & {
+    margin-top: 0.5rem;
+  }
+}

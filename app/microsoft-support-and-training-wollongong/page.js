@@ -1,72 +1,105 @@
+// app/microsoft-support-and-training-wollongong/page.js
 import React from "react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
 
+// Static imports: above the fold
 import ServiceHero from "@/components/ServiceHero";
-import Promo from "@/components/Promo";
-import Contact from "@/components/Contact";
-import ExpertsAwait from "@/components/ExpertsAwait";
-import CTASupport from "../(components)/CTASupport";
-import AnimateOnScroll from "@/components/AnimateOnScroll";
+import WollongongSupportIntro from "./(components)/WollongongSupportIntro";
 
-import styles from "@/styles/supportPage.module.scss";
-import wollongong from "@/public/pageHeros/wollongong.webp";
-import wollongongMob from "@/public/pageHeros/mob/wollongongMob.webp";
-import askExpert from "@/public/askExpert540x480.webp";
-import support from "@/public/support.webp";
+// Dynamic imports: below the fold (still rendered on the server)
+const WollongongSupportFixes = dynamic(
+  () => import("./(components)/WollongongSupportFixes"),
+);
+const WollongongSupportTraining = dynamic(
+  () => import("./(components)/WollongongSupportTraining"),
+);
+const WollongongSupportFaq = dynamic(
+  () => import("./(components)/WollongongSupportFaq"),
+);
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const Contact = dynamic(() => import("@/components/Contact"));
 
+// Schema helpers shared across pages. No LocalBusiness here: the consultants page
+// owns that entity, so the two Wollongong pages do not compete as one business.
 import {
-  generateLocalBusinessSchema,
-  generateWebSiteSchema,
   generateProfessionalServiceSchema,
+  generateWebSiteSchema,
 } from "@/utils/schemaGenerators";
 
+// Hero images
+import wollongong from "@/public/pageHeros/wollongong.webp";
+import wollongongMob from "@/public/pageHeros/mob/wollongongMob.webp";
+
+// Kept in step with the same constants in layout.js
 const PAGE_URL =
   "https://www.officeexperts.com.au/microsoft-support-and-training-wollongong";
+const PAGE_TITLE = "Microsoft Support and Training Wollongong | Office Experts";
+const PAGE_DESCRIPTION =
+  "Support and coaching for Excel, Word, Access, Power Platform and Copilot, delivered to Illawarra teams onsite or remotely by senior developers";
 
-// Schema data for the page
 const schemaData = {
   "@context": "https://schema.org",
   "@graph": [
-    generateLocalBusinessSchema({
-      pageUrl: PAGE_URL,
-      city: "Wollongong",
-      regionCode: "NSW",
-      nearbyAreas: [], // optional
-    }),
     generateProfessionalServiceSchema(),
     generateWebSiteSchema(),
 
+    // ── Service ──
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Microsoft Support and Training Wollongong",
+      serviceType: "Microsoft software support and training",
+      description: PAGE_DESCRIPTION,
+      url: PAGE_URL,
+      provider: {
+        "@type": "Organization",
+        name: "Office Experts Group",
+        url: "https://www.officeexperts.com.au",
+        telephone: "1300102810",
+        email: "consult@officeexperts.com.au",
+      },
+      areaServed: [
+        { "@type": "City", name: "Wollongong" },
+        { "@type": "AdministrativeArea", name: "New South Wales" },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Support and training services",
+        itemListElement: [
+          "Excel, Word and PowerPoint troubleshooting and repair",
+          "Access and SQL Server database support",
+          "Power Apps, Power Automate and Power BI support",
+          "Microsoft 365, SharePoint and Copilot support",
+          "Live Microsoft training sessions and workshops",
+        ].map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
+      },
+    },
+
+    // ── WebPage ──
     {
       "@type": "WebPage",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-wollongong",
-      url: "https://www.officeexperts.com.au/microsoft-support-and-training-wollongong",
-      name: "Microsoft Support and Training Wollongong | Office Experts",
-      description:
-        "Professional Microsoft support and training services in Wollongong. Our experts provide customised training, technical support and troubleshooting.",
-      isPartOf: {
-        "@id": "https://www.officeexperts.com.au#website",
-      },
+      "@id": PAGE_URL,
+      url: PAGE_URL,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      about: { "@id": `${PAGE_URL}#service` },
+      isPartOf: { "@id": "https://www.officeexperts.com.au#website" },
       datePublished: "2025-03-13T00:00:00+00:00",
-      dateModified: "2025-07-29T00:00:00+00:00",
-      breadcrumb: {
-        "@id":
-          "https://www.officeexperts.com.au/microsoft-support-and-training-wollongong#breadcrumb",
-      },
+      // NSW is on daylight saving in December, so +11:00
+      dateModified: "2026-12-02T00:00:00+11:00",
+      breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
       inLanguage: "en-AU",
-      potentialAction: [
-        {
-          "@type": "ReadAction",
-          target: [
-            "https://www.officeexperts.com.au/microsoft-support-and-training-wollongong",
-          ],
-        },
-      ],
+      potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],
     },
+
+    // ── BreadcrumbList: Home, then the page (no Locations level) ──
     {
       "@type": "BreadcrumbList",
-      "@id":
-        "https://www.officeexperts.com.au/microsoft-support-and-training-wollongong#breadcrumb",
+      "@id": `${PAGE_URL}#breadcrumb`,
       itemListElement: [
         {
           "@type": "ListItem",
@@ -77,202 +110,96 @@ const schemaData = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Microsoft Support and Training Wollongong | Office Experts",
+          name: "Microsoft Support and Training Wollongong",
         },
       ],
     },
   ],
 };
 
-const WollongongSupportTraining = () => {
-  const supportServices = [
-    "Immediate Remote Troubleshooting – Resolving critical Excel crashes, recovering corrupted Word documents or rectifying Access database errors.",
-    "Routine Maintenance & System Health Checks – Ensuring your applications and tools run efficiently with proactive monitoring and reviews.",
-    "Custom Solution Debugging – Fixing errors and improving functionality in custom-built Excel models, Access databases, Word documents or Power App solutions.",
-    "Office 365 Setup & Administration – Undergoing user management, updating security configurations and migrating data from legacy systems.",
-    "Microsoft Application Integration – Automating workflows between Excel, Outlook, SharePoint, Power Automate and other Microsoft products.",
-    "Security & Compliance Implementation – Protecting sensitive data with appropriate permission controls, encryption and audit tracking functionality.",
-    "Data Recovery & System Restoration – Recovering lost Excel spreadsheets, restoring Access database backups and repairing Power Automate flows.",
-  ];
+const WollongongSupportTrainingPage = () => (
+  <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    />
 
-  const trainingServices = [
-    "Excel – Running through advanced formulas, Power Query automation, VBA macros, interactive dashboards and financial modelling.",
-    "Word – Efficient document formatting, automated templates, custom formatting ribbons and mail merge functionality for bulk communications.",
-    "Access – Database structuring, query optimisation and migrating legacy Access applications to the cloud.",
-    "Power Platform – Creating Power Apps for internal business workflows, automating tasks with Power Automate and visualising data in Power BI.",
-  ];
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+    <main>
+      <ServiceHero
+        title="Microsoft Support and Training Wollongong"
+        desktopImage={wollongong}
+        mobileImage={wollongongMob}
+        altDesk="Wollongong city and coastline"
+        altMob="Wollongong city and coastline"
       />
+      <WollongongSupportIntro />
+      <WollongongSupportFixes />
+      {/* Case studies: examples of the same kind of problem, never implied to be local clients */}
+      <RelatedLinks
+        theme="dark"
+        eyebrow="Examples of our work"
+        heading="Problems from the past we have"
+        headingAccent="already solved."
+        links={[
+          {
+            href: "/case-studies/community-services-excel-consolidation-rebuild",
+            linkText: "See the rebuild",
+            title:
+              "Replacing a 400MB linked spreadsheet with a one-click Power Query refresh",
+            description:
+              "Four location workbooks and a 400MB linked file were rebuilt as a row-based template and consolidated with a single Power Query refresh.",
+            image: "/case-studies/community-services-excelLg.png",
+            imageAlt:
+              "Excel workbooks consolidated with Power Query for a community services organisation",
+          },
+          {
+            href: "/case-studies/sporting-goods-agentic-ai-customer-service",
+            linkText: "Explore the AI agents",
+            title:
+              "Resolving customer service tickets end to end in 3 hours instead of 48",
+            description:
+              "Chained AI agents on Power Automate and Power Apps now resolve two-thirds of customer service tickets with no human intervention.",
+            image:
+              "/case-studies/sporting-goods-agentic-customer-serviceLg.png",
+            imageAlt:
+              "Chained AI agents resolving customer service tickets for a sporting goods business",
+          },
+          {
+            href: "/case-studies/golf-supplier-sales-data-consolidation",
+            linkText: "See how the files were combined",
+            title:
+              "Turning a year of scattered supplier sales files into one automated summary",
+            description:
+              "Dozens of yearly supplier files were combined automatically with Power Query and Power Pivot, with year-on-year comparisons by supplier, member and quarter.",
+            image: "/case-studies/on-course-golf-sales-summaryLg.png",
+            imageAlt:
+              "Supplier sales summary built from many files with Power Query and Power Pivot",
+          },
+        ]}
+      />
+      <WollongongSupportTraining />
 
-      <main>
-        <ServiceHero
-          title="Microsoft Office Support & Personalised Training – Wollongong"
-          desktopImage={wollongong}
-          mobileImage={wollongongMob}
-          altDesk="Wollongong"
-          altMob="Wollongong"
-        />
-        <section className={styles.supportPage}>
-          <section className={styles.pageHeader}>
-            <h2 className={styles.leadText}>
-              At Office Experts Group, we specialise in expert support and
-              tailored training for all Microsoft products including Excel,
-              Word, Access and Microsoft's Power Platform. With over 25 years of
-              industry experience, we help businesses of all sizes resolve
-              issues, optimise workflows and gain deeper expertise in their
-              Microsoft tools.
-            </h2>
-          </section>
+      {/* Renders only because meetTheTeam.js has a Wollongong match */}
+      <YourArea
+        place="Wollongong"
+        locations={["wollongong"]}
+        theme="dark"
+        heading="One person local,"
+        headingAccent="a national team behind."
+      >
+        <p>
+          One of our senior analyst programmers is based in Wollongong, so a
+          handover or workshop in the room is realistic when it is worth the
+          trip. Day to day, support and training usually run over Teams and
+          screen-share, with colleagues from the national team joining when a
+          job needs another specialty.
+        </p>
+      </YourArea>
 
-          <section className={styles.pageSegment}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={askExpert}
-                  alt="Man pulling out a card saying Ask an Expert"
-                  width={540}
-                  height={480}
-                />
-              </div>
-            </AnimateOnScroll>
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Expert Microsoft Support Services</h2>
-                <p>
-                  We provide fast, reliable assistance to keep your Microsoft
-                  Office environment and tools running smoothly. We offer both
-                  on-demand troubleshooting and ongoing support, ensuring your
-                  systems remain efficient, secure and optimised for business
-                  operations. Examples of the types of services we offer
-                  include:
-                </p>
+      <WollongongSupportFaq />
+      <Contact />
+    </main>
+  </>
+);
 
-                <div className={styles.points}>
-                  {supportServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <Promo
-            h2={"Wollongong's Trusted Microsoft Solutions Team"}
-            p={
-              "With 25+ years of experience, our local specialists deliver the support and training your business needs to thrive with Microsoft technologies."
-            }
-          />
-
-          <section className={`${styles.pageSegment} ${styles.lastSegment}`}>
-            <AnimateOnScroll animation="slide-left" duration={1} delay={0}>
-              <div className={styles.contentWrapper}>
-                <h2>Personalised Training for Your Business Needs</h2>
-                <p>
-                  Our customised Microsoft is targeted and hands-on, designed to
-                  help you or your team master specific tools and solutions. We
-                  provide practical, real-world sessions tailored to your
-                  business needs. Our sessions can be delivered one-on-one or in
-                  small teams, focusing on solving real challenges and enhancing
-                  efficiency with the right Microsoft tools.
-                </p>
-
-                <div className={styles.points}>
-                  {trainingServices.map((text, index) => {
-                    const parts = text.split(" – ");
-                    const title = parts[0];
-                    const description =
-                      parts.length > 1 ? parts.slice(1).join(" – ") : "";
-
-                    return (
-                      <div key={index} className={styles.point}>
-                        <div className={styles.checkIcon}>
-                          <svg
-                            stroke="currentColor"
-                            fill="currentColor"
-                            strokeWidth="1"
-                            viewBox="0 0 24 24"
-                            height="1em"
-                            width="1em"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-                          </svg>
-                        </div>
-                        <p>
-                          <strong>{title}</strong> – {description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll animation="slide-right" duration={1} delay={0}>
-              <div className={styles.imgWrapper}>
-                <Image
-                  src={support}
-                  alt="Man in office supporting customer"
-                  width={600}
-                  height={400}
-                />
-              </div>
-            </AnimateOnScroll>
-          </section>
-
-          <div className={styles.experts}>
-            <ExpertsAwait />
-          </div>
-
-          <CTASupport />
-
-          <section className={styles.conclusion}>
-            <h2>Why Choose Local Microsoft Wollongong Support and Training?</h2>
-            <p>
-              Working with our Wollongong-based Microsoft specialists ensures
-              you receive responsive, personalised service that understands
-              local business needs. Our consultants are familiar with the unique
-              requirements of Queensland businesses and can provide both
-              scheduled on-site visits and rapid remote assistance when urgent
-              issues arise. Our combined support and training approach has
-              helped hundreds of businesses over the last 25 years.
-            </p>
-          </section>
-
-          <Contact />
-        </section>
-      </main>
-    </>
-  );
-};
-
-export default WollongongSupportTraining;
+export default WollongongSupportTrainingPage;
