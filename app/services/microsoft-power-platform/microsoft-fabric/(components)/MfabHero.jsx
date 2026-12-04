@@ -24,7 +24,7 @@ const MfabHero = () => {
         <div className={styles.copy}>
           <h1 id="mfab-hero-heading" className={styles.heading}>
             Microsoft Fabric{" "}
-            <span className={styles.accent}>Development &amp; Support</span>
+            <span className={styles.accent}>Consulting and Support</span>
           </h1>
           <p className={styles.text}>
             Microsoft Fabric puts all of your business data in one place, from

@@ -52,8 +52,7 @@ import {
 // Keep these three in sync with layout.js
 const PAGE_URL =
   "https://www.officeexperts.com.au/blog/ultimate-guide-to-word-templates";
-const PAGE_TITLE =
-  "Ultimate Guide to Microsoft Word Templates | Office Experts";
+const PAGE_TITLE = "How to Make Word Templates: The Ultimate Guide";
 const PAGE_DESCRIPTION =
   "What is a Word template? Types, benefits, template hierarchy and management tips from Australia’s Word specialists, plus a guide to choosing the right one.";
 
@@ -454,7 +453,7 @@ export default function UltimateGuideToWordTemplatesPage() {
           <div className={styles.heroInner}>
             <div className={styles.heroText}>
               <h1 className={styles.heroTitle}>
-                What is a <Accent>Word Template?</Accent>
+                How to Make Word Templates:<Accent>The Ultimate Guide</Accent>
               </h1>
               <p className={styles.lede}>
                 Benefits, types and implementation: everything you need to know

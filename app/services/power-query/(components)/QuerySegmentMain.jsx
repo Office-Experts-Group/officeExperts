@@ -15,8 +15,8 @@ const QuerySegmentMain = () => {
           <div className={styles.leftCol}>
             <span className={styles.eyebrow}>Power Query Consulting</span>
             <h1 className={styles.headline}>
-              Stop cleaning data manually.{" "}
-              <span className={styles.accent}>Automate it once.</span>
+              Power Query Consulting{" "}
+              <span className={styles.accent}>and Automation</span>
             </h1>
             <div className={styles.body}>
               <p>

@@ -2,20 +2,10 @@
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/services/microsoft-power-platform/microsoft-fabric";
-const PAGE_TITLE = "Microsoft Fabric Development & Support | Office Experts";
+const PAGE_TITLE = "Microsoft Fabric Consultants Australia | Office Experts";
 const PAGE_DESCRIPTION =
   "Microsoft Fabric consultants in Australia. We plan, build and support OneLake, data pipelines, warehouses and Power BI so all your data lives in one place.";
-const PAGE_KEYWORDS = [
-  "Microsoft Fabric",
-  "Microsoft Fabric consultants",
-  "Microsoft Fabric implementation",
-  "Microsoft Fabric support",
-  "Microsoft Fabric Australia",
-  "OneLake",
-  "Fabric data warehouse",
-  "Synapse to Fabric migration",
-  "Power BI and Microsoft Fabric",
-];
+const PAGE_KEYWORDS = ["Microsoft Fabric consultants"];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";
 const OG_IMAGE = "/logo.png";

@@ -2,16 +2,10 @@
 
 // Keep these constants in sync with page.js (no shared config file).
 const PAGE_URL = "https://www.officeexperts.com.au/blog/microsoft-word-for-mac";
-const PAGE_TITLE = "Word for Mac: Features and Limitations | Office Experts";
+const PAGE_TITLE = "Microsoft Word for Mac: Features & Limitations";
 const PAGE_DESCRIPTION =
   "The real differences between Word for Mac and Windows: missing features, VBA limits, workarounds, and whether Word for Mac is right for you.";
-const PAGE_KEYWORDS = [
-  "Word for Mac",
-  "Microsoft Word for Mac",
-  "Word for Mac vs Windows",
-  "Word for Mac VBA macros",
-  "Word for Mac limitations",
-];
+const PAGE_KEYWORDS = ["Word for Mac", "Microsoft Word for Mac"];
 
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";

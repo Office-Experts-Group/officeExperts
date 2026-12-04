@@ -28,13 +28,13 @@ const Contact = dynamic(() => import("@/components/Contact"));
 
 const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-power-platform/power-pages`;
-const PAGE_TITLE = "Microsoft Power Pages Services | Office Experts";
+const PAGE_TITLE = "Power Pages Development & Client Portals | Office Experts";
 const PAGE_DESCRIPTION =
   "Build secure customer, supplier and partner portals with Microsoft Power Pages. Australian experts in Dataverse, Power BI and custom development. Get a quote.";
 
 // datePublished is carried over from the PPE page. dateModified is set by hand.
 const DATE_PUBLISHED = "2024-10-27T00:00:00+00:00";
-const DATE_MODIFIED = "2026-11-16T00:00:00+11:00";
+const DATE_MODIFIED = "2026-12-04T00:00:00+11:00";
 
 const PPG_CASE_STUDY_SLUGS = [
   "rdao-application-ai-review-workflow",

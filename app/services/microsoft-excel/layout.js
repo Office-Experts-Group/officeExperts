@@ -3,10 +3,10 @@
 // page). Every string comes from the constants below.
 
 const PAGE_URL = "https://www.officeexperts.com.au/services/microsoft-excel";
-const PAGE_TITLE = "Excel Consultants & Programmers Australia | Office Experts"; // 58 characters
+const PAGE_TITLE = "Excel Consultants & Programmers Australia | Office Experts";
 const PAGE_DESCRIPTION =
-  "Australia's leading Excel consultants and programmers. Custom workbooks, VBA macros, formulas, Power Query and dashboards, built by senior Australian experts."; // 158 characters
-const PAGE_KEYWORDS = ["Excel consultants"];
+  "Excel help from Australian Excel consultants and programmers: automation, VBA, dashboards, formulas and fixes for broken workbooks, since 2000.";
+const PAGE_KEYWORDS = ["excel consultant"];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";
 const OG_IMAGE = "/logo.png";

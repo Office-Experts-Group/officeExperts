@@ -24,8 +24,8 @@ const AorHero = () => {
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 id="aor-hero-heading" className={styles.title}>
-            Optimising &amp; Repairing{" "}
-            <span className={styles.accent}>Slow Databases</span>
+            Access Database Repair
+            <span className={styles.accent}>and Optimisation</span>
           </h1>
           <p className={styles.lede}>
             Is your Access database crawling, crashing or showing strange

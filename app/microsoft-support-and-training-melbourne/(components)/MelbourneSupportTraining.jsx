@@ -56,7 +56,7 @@ const topics = [
     id: "powerpoint",
     platform: "PowerPoint and Outlook",
     text: "Master slides, linked charts and reusable packs, plus Outlook templates and Quick Steps for repeat emails.",
-    href: "/services/powerpoint",
+    href: "/services/microsoft-powerpoint",
     linkText: "Powerpoint Solutions",
   },
   {

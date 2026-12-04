@@ -2,15 +2,11 @@
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/services/microsoft-excel/data-manipulation";
-const PAGE_TITLE = "Excel Data Manipulation & Automation | Office Experts";
+const PAGE_TITLE =
+  "Excel Data Manipulation: Merge & Clean Data | Office Experts";
 const PAGE_DESCRIPTION =
-  "Excel data automation specialists helping businesses simplify imports, exports, formatting and complex data manipulation using VBA. Free initial assessment";
-const PAGE_KEYWORDS = [
-  "Excel data manipulation experts",
-  "Excel data automation",
-  "Power Query consultants Australia",
-  "VBA data import and export",
-];
+  "Merge Excel files, consolidate data and clean messy spreadsheets automatically. Excel data manipulation with VBA and Power Query by Australian specialists.";
+const PAGE_KEYWORDS = ["Excel data manipulation"];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";
 const OG_IMAGE = "/logo.png";

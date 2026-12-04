@@ -1,6 +1,6 @@
 // app/services/3rd-party-application-or-office-integration/layout.js
 
-const title = "3rd Party App Integration | Microsoft Solutions";
+const title = "CRM & Software Integration with Microsoft 365";
 const description =
   "Connect 3rd party apps like Xero, MYOB, Salesforce and others to your Microsoft suite. 25+ Software consultants working since 2000.";
 const url =

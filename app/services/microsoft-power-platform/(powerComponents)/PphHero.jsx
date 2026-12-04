@@ -167,7 +167,8 @@ const PphHero = () => (
           className={styles.frame}
         >
           <h1 id="pph-hero-heading" className={styles.heading}>
-            Power Platform <span className={styles.accent}>Experts</span>
+            Microsoft Power Platform{" "}
+            <span className={styles.accent}>Consultants</span>
           </h1>
           <p className={styles.sub}>
             Custom design and development for the Microsoft Power Platform.

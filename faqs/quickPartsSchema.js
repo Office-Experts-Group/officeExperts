@@ -8,7 +8,8 @@ import faqs from "./quick-parts";
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": "https://www.wordexperts.com.au/quick-parts#faq",
+  "@id":
+    "https://www.officeexperts.com.au/services/microsoft-word/quick-parts#faq",
   mainEntity: faqs.map(({ question, answer }) => ({
     "@type": "Question",
     name: question,

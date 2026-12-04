@@ -28,10 +28,8 @@ const IarcHero = () => (
     <div className={styles.inner}>
       <div className={styles.copy}>
         <h1 id="iarc-hero-heading" className={styles.heading}>
-          Is Microsoft Access{" "}
-          <span className={styles.accent}>
-            the Right Technology for your Company?
-          </span>
+          Is Microsoft Access Still Right?
+          <span className={styles.accent}>for Your Business</span>
         </h1>
         <p className={styles.lede}>
           Access is brilliant for some businesses and the wrong tool for others.

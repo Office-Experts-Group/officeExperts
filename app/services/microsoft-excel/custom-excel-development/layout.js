@@ -2,9 +2,10 @@
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/services/microsoft-excel/custom-excel-development";
-const PAGE_TITLE = "Custom Excel Development Australia | Office Experts";
+const PAGE_TITLE =
+  "Custom Excel Development & Excel Automation | Office Experts";
 const PAGE_DESCRIPTION =
-  "Custom Excel development for Australian businesses. Software solutions built by Excel specialists with 25+ years of experience.";
+  "Custom Excel development and automation for Australian businesses: workbooks, add-ins, templates and data tools built by specialists with 25+ years' experience.";
 const PAGE_KEYWORDS = ["custom Excel development", "Excel developer Australia"];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";

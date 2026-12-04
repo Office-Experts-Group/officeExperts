@@ -25,11 +25,11 @@ const Contact = dynamic(() => import("@/components/Contact"));
 
 const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-power-platform/microsoft-fabric`;
-const PAGE_NAME = "Microsoft Fabric Development & Support";
+const PAGE_NAME = "Microsoft Fabric Consultants";
 const PAGE_DESCRIPTION =
   "Microsoft Fabric consultants in Australia. We plan, build and support OneLake, data pipelines, warehouses and Power BI so all your data lives in one place.";
 const DATE_PUBLISHED = "2025-10-09T00:00:00+00:00";
-const DATE_MODIFIED = "2026-11-13T09:00:00+11:00";
+const DATE_MODIFIED = "2026-12-03T09:00:00+11:00";
 
 // One Offer per service tile in MfabServices
 const MFAB_OFFERS = [

@@ -47,7 +47,7 @@ const schema = {
       "@type": "WebPage",
       "@id": PAGE_URL,
       url: PAGE_URL,
-      name: "Database Development and Solutions | Office Experts Australia",
+      name: "Custom Database Development Services | Office Experts Group",
       isPartOf: {
         "@id": `${SITE_URL}#website`,
       },

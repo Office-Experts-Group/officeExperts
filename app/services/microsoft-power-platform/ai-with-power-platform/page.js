@@ -22,7 +22,7 @@ import {
 
 const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-power-platform/ai-with-power-platform`;
-const PAGE_NAME = "AI with Power Platform";
+const PAGE_NAME = "AI Builder & Copilot in Power Platform";
 const PAGE_DESCRIPTION =
   "AI inside Power Apps, Power Automate and Copilot Studio, using your own SharePoint and Dataverse data and permissions. Australian owned. Free consultation.";
 

@@ -1,465 +1,360 @@
 // /app/blog/microsoft-access-alternatives-guide/(svgs)/MistakeSketches.jsx
-// Five small "Avoid" versus "Do this" sketches for the common-mistakes cards.
-// Decorative: the card heading and copy carry the meaning, so every sketch is aria-hidden.
-// Hex values match tokens: #0d1b2a $text-primary, #4a5568 $text-secondary, #046999 $accent,
-// #e8f4fa $accent-light, #f7f8f9 $light-bg, #9a9da1 $text-muted. #9fb7c8 and #cfd8df are slate tints.
+// Five small "Avoid" vs "Do this" sketches for the common mistakes section.
+// Avoid panels: slate, dashed frame, messy. Do panels: accent, clean.
+// Hex values and the tokens they match:
+//   #046999 $accent, #e8f4fa $accent-light, #f7f8f9 $light-bg,
+//   #0d1b2a $text-primary, #94a3b8 / #64748b slate neutrals
 
-function Frame({ children }) {
+const SLATE = "#94a3b8";
+const SLATE_DARK = "#64748b";
+const ACCENT = "#046999";
+const TINT = "#e8f4fa";
+
+function Frame({ id, title, desc, children }) {
   return (
     <svg
-      viewBox="0 0 480 190"
-      aria-hidden="true"
-      focusable="false"
-      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 360 150"
+      role="img"
+      aria-labelledby={`${id}-title ${id}-desc`}
       fontFamily="aptos"
     >
+      <title id={`${id}-title`}>{title}</title>
+      <desc id={`${id}-desc`}>{desc}</desc>
       <rect
-        x="10"
-        y="10"
-        width="220"
-        height="170"
-        rx="10"
+        x="8"
+        y="8"
+        width="164"
+        height="134"
+        rx="12"
         fill="#f7f8f9"
-        stroke="#9a9da1"
-        strokeWidth="1.4"
+        stroke={SLATE}
+        strokeWidth="1.5"
         strokeDasharray="6 5"
       />
-      <text x="26" y="36" fontSize="14" fontWeight="700" fill="#4a5568">
-        Avoid
+      <text
+        x="22"
+        y="32"
+        fontSize="14"
+        fontWeight="700"
+        letterSpacing="1"
+        fill={SLATE_DARK}
+      >
+        AVOID
       </text>
       <rect
-        x="250"
-        y="10"
-        width="220"
-        height="170"
-        rx="10"
-        fill="#e8f4fa"
-        stroke="#046999"
-        strokeWidth="1.4"
+        x="188"
+        y="8"
+        width="164"
+        height="134"
+        rx="12"
+        fill={TINT}
+        stroke="rgba(4,105,153,0.28)"
+        strokeWidth="1.5"
       />
-      <text x="266" y="36" fontSize="14" fontWeight="700" fill="#046999">
-        Do this
+      <text
+        x="202"
+        y="32"
+        fontSize="14"
+        fontWeight="700"
+        letterSpacing="1"
+        fill={ACCENT}
+      >
+        DO THIS
       </text>
       {children}
     </svg>
   );
 }
 
-/* 1. Migrating too quickly */
-function Rush() {
+/* 1. Migrating too quickly -> assess first */
+export function SketchRush() {
   return (
-    <Frame>
-      <rect
-        x="28"
-        y="96"
-        width="46"
-        height="34"
-        rx="6"
-        fill="#ffffff"
-        stroke="#9fb7c8"
-        strokeWidth="1.6"
-      />
-      <path
-        d="M74 112C98 52 118 176 142 106S176 56 190 122"
+    <Frame
+      id="aag-sketch-rush"
+      title="Rushing versus assessing first"
+      desc="Left: a stopwatch and a tangled arrow racing towards an unknown box. Right: a clipboard checklist inspected with a magnifying glass."
+    >
+      <g
         fill="none"
-        stroke="#9a9da1"
+        stroke={SLATE_DARK}
         strokeWidth="2"
         strokeLinecap="round"
-      />
-      <path
-        d="M96 150l30-24M120 156l44-40"
-        fill="none"
-        stroke="#cfd8df"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <circle
-        cx="196"
-        cy="70"
-        r="16"
-        fill="#ffffff"
-        stroke="#9fb7c8"
-        strokeWidth="1.6"
-      />
-      <path
-        d="M196 60v10l7 4"
-        fill="none"
-        stroke="#9a9da1"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+        strokeLinejoin="round"
+      >
+        <circle cx="76" cy="90" r="26" fill="#fff" />
+        <path d="M70 58h12M76 58v6M76 90l10-12" />
+        <path d="M48 124l14-8-8-6 16-6-6-8 20-2" strokeDasharray="4 4" />
+        <rect
+          x="116"
+          y="84"
+          width="40"
+          height="30"
+          rx="5"
+          strokeDasharray="4 3"
+        />
+      </g>
       <text
-        x="204"
-        y="160"
-        fontSize="26"
+        x="136"
+        y="106"
+        fontSize="18"
         fontWeight="700"
-        fill="#9a9da1"
+        fill={SLATE_DARK}
         textAnchor="middle"
       >
         ?
       </text>
-
-      <rect
-        x="266"
-        y="130"
-        width="62"
-        height="38"
-        rx="6"
-        fill="#ffffff"
-        stroke="#046999"
-        strokeWidth="1.6"
-      />
-      <text x="297" y="154" fontSize="14" fill="#0d1b2a" textAnchor="middle">
-        Assess
-      </text>
-      <rect
-        x="334"
-        y="106"
-        width="62"
-        height="62"
-        rx="6"
-        fill="#ffffff"
-        stroke="#046999"
-        strokeWidth="1.6"
-      />
-      <text x="365" y="130" fontSize="14" fill="#0d1b2a" textAnchor="middle">
-        Plan
-      </text>
-      <rect x="402" y="82" width="58" height="86" rx="6" fill="#046999" />
-      <text x="431" y="106" fontSize="14" fill="#ffffff" textAnchor="middle">
-        Move
-      </text>
-      <path
-        d="M278 100l50-26 40-4M360 66l10 4-6 9"
+      <g
         fill="none"
-        stroke="#046999"
+        stroke={ACCENT}
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
+      >
+        <rect x="218" y="48" width="52" height="76" rx="7" fill="#fff" />
+        <path d="M232 48v-5h24v5" />
+        <path d="M228 66l4 4 7-8M228 84l4 4 7-8M228 102l4 4 7-8" />
+        <path d="M246 68h16M246 86h16M246 104h16" stroke="#94a3b8" />
+        <circle cx="304" cy="96" r="15" fill={TINT} />
+        <path d="M315 107l14 14" strokeWidth="4" />
+      </g>
     </Frame>
   );
 }
 
-/* 2. Underestimating user training */
-function Training() {
+/* 2. Underestimating training -> plan it */
+export function SketchTraining() {
   return (
-    <Frame>
-      <rect
-        x="30"
-        y="66"
-        width="124"
-        height="94"
-        rx="6"
-        fill="#ffffff"
-        stroke="#9fb7c8"
-        strokeWidth="1.6"
-      />
-      <rect
-        x="40"
-        y="78"
-        width="40"
-        height="14"
-        rx="3"
-        fill="#cfd8df"
-        transform="rotate(-4 60 85)"
-      />
-      <rect
-        x="92"
-        y="96"
-        width="50"
-        height="14"
-        rx="3"
-        fill="#cfd8df"
-        transform="rotate(5 117 103)"
-      />
-      <rect
-        x="44"
-        y="112"
-        width="34"
-        height="14"
-        rx="3"
-        fill="#cfd8df"
-        transform="rotate(-6 61 119)"
-      />
-      <rect
-        x="96"
-        y="132"
-        width="40"
-        height="14"
-        rx="3"
-        fill="#cfd8df"
-        transform="rotate(4 116 139)"
-      />
-      <circle
-        cx="196"
-        cy="84"
-        r="22"
-        fill="#ffffff"
-        stroke="#9fb7c8"
-        strokeWidth="1.6"
-      />
+    <Frame
+      id="aag-sketch-training"
+      title="No training versus planned training"
+      desc="Left: a person with a question mark in front of an unfamiliar blank screen. Right: a person with a training plan, a progress bar and a completed tick."
+    >
+      <g
+        fill="#fff"
+        stroke={SLATE_DARK}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="52" cy="92" r="10" />
+        <path d="M32 128a20 17 0 0 1 40 0z" />
+        <rect
+          x="96"
+          y="94"
+          width="56"
+          height="36"
+          rx="5"
+          strokeDasharray="4 3"
+          fill="none"
+        />
+        <rect x="88" y="48" width="42" height="28" rx="9" />
+        <path d="M96 76l-3 9 12-9" />
+      </g>
       <text
-        x="196"
-        y="94"
-        fontSize="26"
+        x="109"
+        y="68"
+        fontSize="18"
         fontWeight="700"
-        fill="#9a9da1"
+        fill={SLATE_DARK}
         textAnchor="middle"
       >
         ?
       </text>
-      <circle cx="196" cy="134" r="10" fill="#9fb7c8" />
-      <path d="M176 168c0-14 9-22 20-22s20 8 20 22z" fill="#9fb7c8" />
+      <g
+        fill="#fff"
+        stroke={ACCENT}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="228" cy="92" r="10" />
+        <path d="M208 128a20 17 0 0 1 40 0z" />
+        <rect x="262" y="54" width="72" height="12" rx="6" />
+        <rect x="262" y="82" width="72" height="12" rx="6" />
+        <rect x="262" y="110" width="72" height="12" rx="6" />
+      </g>
+      <g stroke="none" fill={ACCENT}>
+        <rect x="262" y="54" width="72" height="12" rx="6" />
+        <rect x="262" y="82" width="46" height="12" rx="6" />
+        <rect x="262" y="110" width="22" height="12" rx="6" />
+      </g>
+    </Frame>
+  );
+}
 
-      <rect
-        x="270"
-        y="66"
-        width="124"
-        height="94"
-        rx="6"
-        fill="#ffffff"
-        stroke="#046999"
-        strokeWidth="1.6"
-      />
-      <rect x="282" y="80" width="100" height="14" rx="3" fill="#e8f4fa" />
-      <rect x="282" y="102" width="100" height="14" rx="3" fill="#e8f4fa" />
-      <rect x="282" y="124" width="100" height="14" rx="3" fill="#e8f4fa" />
-      <rect x="282" y="80" width="38" height="14" rx="3" fill="#046999" />
-      <circle
-        cx="436"
-        cy="84"
-        r="22"
-        fill="#ffffff"
-        stroke="#046999"
-        strokeWidth="1.6"
-      />
+/* 3. Ignoring data quality -> clean first */
+export function SketchData() {
+  return (
+    <Frame
+      id="aag-sketch-data"
+      title="Moving messy data versus cleaning it first"
+      desc="Left: a table with duplicated and gappy rows being moved as it is. Right: the same table cleaned, with each row ticked."
+    >
+      <g fill="#fff" stroke={SLATE_DARK} strokeWidth="2" strokeLinecap="round">
+        <rect x="26" y="48" width="120" height="78" rx="6" />
+      </g>
+      <g stroke={SLATE} strokeWidth="1.5">
+        <path d="M26 74h120M26 100h120M72 48v78" />
+      </g>
+      <g
+        fill="rgba(100,116,139,0.18)"
+        stroke={SLATE_DARK}
+        strokeWidth="1.5"
+        strokeDasharray="3 3"
+      >
+        <rect x="26" y="74" width="120" height="26" />
+      </g>
       <path
-        d="M425 84l8 8 13-16"
-        fill="none"
-        stroke="#046999"
+        d="M36 61h26M82 61h54M36 87h26M82 87h54M36 113h20"
+        stroke={SLATE_DARK}
         strokeWidth="3"
         strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="436" cy="134" r="10" fill="#046999" />
-      <path d="M416 168c0-14 9-22 20-22s20 8 20 22z" fill="#046999" />
-    </Frame>
-  );
-}
-
-/* 3. Ignoring data quality */
-function DataQuality() {
-  return (
-    <Frame>
-      <rect
-        x="26"
-        y="58"
-        width="120"
-        height="104"
-        rx="6"
-        fill="#ffffff"
-        stroke="#9fb7c8"
-        strokeWidth="1.6"
       />
       <path
-        d="M26 82h120M26 106h120M26 130h120M76 58v104"
-        fill="none"
-        stroke="#cfd8df"
-        strokeWidth="1.4"
-      />
-      <rect x="30" y="86" width="42" height="16" rx="3" fill="#cfd8df" />
-      <rect x="80" y="86" width="60" height="16" rx="3" fill="#cfd8df" />
-      <rect x="30" y="110" width="42" height="16" rx="3" fill="#cfd8df" />
-      <rect x="80" y="110" width="60" height="16" rx="3" fill="#cfd8df" />
-      <rect
-        x="82"
-        y="134"
-        width="56"
-        height="20"
-        rx="3"
-        fill="none"
-        stroke="#9a9da1"
-        strokeDasharray="4 3"
-      />
-      <text x="52" y="75" fontSize="14" fill="#4a5568" textAnchor="middle">
-        Dup
-      </text>
-      <path
-        d="M152 112h26M172 105l8 7-8 7"
-        fill="none"
-        stroke="#9a9da1"
+        d="M126 112l8 8M134 112l-8 8"
+        stroke={SLATE_DARK}
         strokeWidth="2"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
-      <g fill="#cfd8df">
-        <circle cx="196" cy="112" r="10" />
-        <circle cx="208" cy="106" r="12" />
-        <rect x="196" y="108" width="20" height="14" />
+      <g fill="#fff" stroke={ACCENT} strokeWidth="2">
+        <rect x="236" y="48" width="100" height="78" rx="6" />
       </g>
-
-      <rect
-        x="266"
-        y="58"
-        width="120"
-        height="104"
-        rx="6"
-        fill="#ffffff"
-        stroke="#046999"
-        strokeWidth="1.6"
-      />
-      <rect x="266" y="58" width="120" height="24" fill="#046999" />
+      <g stroke="rgba(4,105,153,0.35)" strokeWidth="1.5">
+        <path d="M236 74h100M236 100h100M270 48v78" />
+      </g>
       <path
-        d="M266 106h120M266 130h120M316 82v80"
-        fill="none"
-        stroke="#cfd8df"
-        strokeWidth="1.4"
+        d="M278 61h48M278 87h48M278 113h48"
+        stroke={ACCENT}
+        strokeWidth="3"
+        strokeLinecap="round"
       />
-      <rect x="270" y="88" width="42" height="12" rx="3" fill="#e8f4fa" />
-      <rect x="320" y="88" width="60" height="12" rx="3" fill="#e8f4fa" />
-      <rect x="270" y="112" width="42" height="12" rx="3" fill="#e8f4fa" />
-      <rect x="320" y="112" width="60" height="12" rx="3" fill="#e8f4fa" />
-      <rect x="270" y="136" width="42" height="12" rx="3" fill="#e8f4fa" />
-      <rect x="320" y="136" width="60" height="12" rx="3" fill="#e8f4fa" />
-      <text x="326" y="75" fontSize="14" fill="#ffffff" textAnchor="middle">
-        Clean
-      </text>
-      <path
-        d="M392 112h26M412 105l8 7-8 7"
+      <g
         fill="none"
-        stroke="#046999"
+        stroke={ACCENT}
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
-      <g fill="#046999">
-        <circle cx="434" cy="112" r="10" />
-        <circle cx="446" cy="106" r="12" />
-        <rect x="434" y="108" width="20" height="14" />
+      >
+        <path d="M244 61l4 4 8-9M244 87l4 4 8-9M244 113l4 4 8-9" />
       </g>
     </Frame>
   );
 }
 
-/* 4. Choosing technology over business needs */
-function Needs() {
+/* 4. Technology over business needs -> requirements first */
+export function SketchTech() {
   return (
-    <Frame>
-      <g transform="translate(0 -18)">
-        <path
-          d="M70 120l18-10 18 10v20l-18 10-18-10z"
-          fill="#ffffff"
-          stroke="#9fb7c8"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M100 96l18-10 18 10v20l-18 10-18-10z"
-          fill="#ffffff"
-          stroke="#9fb7c8"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M130 130l18-10 18 10v20l-18 10-18-10z"
-          fill="#ffffff"
-          stroke="#9fb7c8"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M190 64l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"
-          fill="#9a9da1"
-        />
-      </g>
-      <text x="120" y="160" fontSize="14" fill="#4a5568" textAnchor="middle">
-        Trendy
-      </text>
-
-      <text x="266" y="62" fontSize="14" fill="#046999" fontWeight="700">
-        Needs
-      </text>
-      <circle cx="274" cy="82" r="4" fill="#046999" />
-      <rect x="286" y="78" width="70" height="8" rx="4" fill="#9cc6da" />
-      <circle cx="274" cy="104" r="4" fill="#046999" />
-      <rect x="286" y="100" width="56" height="8" rx="4" fill="#9cc6da" />
-      <circle cx="274" cy="126" r="4" fill="#046999" />
-      <rect x="286" y="122" width="64" height="8" rx="4" fill="#9cc6da" />
+    <Frame
+      id="aag-sketch-tech"
+      title="Chasing a trendy platform versus aiming at the requirement"
+      desc="Left: a starburst badge marked NEW, standing for a platform picked because it is fashionable. Right: a target with an arrow in the centre, standing for a platform picked to hit the requirement."
+    >
       <path
-        d="M364 104h30M388 97l8 7-8 7"
+        d="M90 56l7 13 14-6-2 15 15 2-10 11 10 11-15 3 2 15-14-6-7 13-7-13-14 6 2-15-15-3 10-11-10-11 15-2-2-15 14 6z"
+        transform="translate(0 -4) scale(1 .92) translate(0 10)"
+        fill="#fff"
+        stroke={SLATE_DARK}
+        strokeWidth="2"
+        strokeLinejoin="round"
+        strokeDasharray="5 3"
+      />
+      <text
+        x="90"
+        y="96"
+        fontSize="15"
+        fontWeight="700"
+        fill={SLATE_DARK}
+        textAnchor="middle"
+      >
+        NEW
+      </text>
+      <g
         fill="none"
-        stroke="#046999"
+        stroke={ACCENT}
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
-      <path
-        d="M404 80h22a6 6 0 0 1 6 6v6a8 8 0 1 1 0 16v6a6 6 0 0 1-6 6h-22z"
-        fill="#046999"
-      />
-      <text x="418" y="144" fontSize="14" fill="#0d1b2a" textAnchor="middle">
-        Fit
-      </text>
+      >
+        <circle cx="262" cy="90" r="34" fill="#fff" />
+        <circle cx="262" cy="90" r="22" />
+        <circle cx="262" cy="90" r="9" fill={ACCENT} />
+        <path d="M324 50L266 87" />
+        <path d="M324 50l-1 12M324 50l-12 1" />
+      </g>
     </Frame>
   );
 }
 
-/* 5. Underestimating complexity */
-function Iceberg() {
+/* 5. Underestimating complexity -> add a buffer */
+export function SketchBuffer() {
   return (
-    <Frame>
-      <path d="M24 100H216" fill="none" stroke="#9fb7c8" strokeWidth="1.6" />
+    <Frame
+      id="aag-sketch-buffer"
+      title="Only seeing the visible work versus adding a buffer"
+      desc="Left: an iceberg where only the tip above the waterline is counted. Right: a stacked bar of estimated work with an extra buffer segment on top."
+    >
       <path
-        d="M92 100l20-40 22 40z"
-        fill="#ffffff"
-        stroke="#9fb7c8"
-        strokeWidth="1.6"
+        d="M30 88h120"
+        stroke={SLATE_DARK}
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M72 88l16-28 18 28z"
+        fill="#fff"
+        stroke={SLATE_DARK}
+        strokeWidth="2"
         strokeLinejoin="round"
       />
-      <text x="168" y="70" fontSize="14" fill="#4a5568" textAnchor="middle">
-        Looks simple
-      </text>
       <path
-        d="M72 100h82l24 24-30 34-52 4-26-30z"
-        fill="none"
-        stroke="#cfd8df"
-        strokeWidth="1.6"
+        d="M52 88h76l12 14-14 18H62L46 104z"
+        fill="rgba(100,116,139,0.14)"
+        stroke={SLATE_DARK}
+        strokeWidth="2"
+        strokeLinejoin="round"
         strokeDasharray="5 4"
-        strokeLinejoin="round"
-      />
-
-      <path d="M264 100H456" fill="none" stroke="#9cc6da" strokeWidth="1.6" />
-      <path
-        d="M332 100l20-40 22 40z"
-        fill="#ffffff"
-        stroke="#046999"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
       />
       <path
-        d="M296 100h96l28 26-34 38-60 4-30-34z"
-        fill="#ffffff"
-        stroke="#046999"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
+        d="M34 98h8M138 94h8"
+        stroke={SLATE}
+        strokeWidth="2"
+        strokeLinecap="round"
       />
-      <text x="356" y="128" fontSize="14" fill="#0d1b2a" textAnchor="middle">
-        Rules
-      </text>
-      <text x="352" y="150" fontSize="14" fill="#0d1b2a" textAnchor="middle">
-        Special cases
-      </text>
+      <g strokeLinejoin="round">
+        <rect
+          x="236"
+          y="76"
+          width="44"
+          height="52"
+          rx="5"
+          fill={ACCENT}
+          stroke={ACCENT}
+          strokeWidth="2"
+        />
+        <rect
+          x="236"
+          y="44"
+          width="44"
+          height="32"
+          rx="5"
+          fill="#fff"
+          stroke={ACCENT}
+          strokeWidth="2"
+          strokeDasharray="5 4"
+        />
+      </g>
+      <path
+        d="M292 44v84M286 44h12M286 128h12"
+        stroke={ACCENT}
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M304 60l8 0M304 100l8 0"
+        stroke={SLATE}
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
     </Frame>
   );
-}
-
-const sketches = {
-  rush: Rush,
-  training: Training,
-  data: DataQuality,
-  needs: Needs,
-  complexity: Iceberg,
-};
-
-export default function MistakeSketch({ kind }) {
-  const Sketch = sketches[kind];
-  return Sketch ? <Sketch /> : null;
 }

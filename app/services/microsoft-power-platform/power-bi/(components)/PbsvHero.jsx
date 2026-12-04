@@ -20,7 +20,8 @@ const PbsvHero = () => {
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 id="pbsv-hero-heading" className={styles.heading}>
-            Microsoft Power BI <span className={styles.accent}>Services</span>
+            Microsoft Power BI{" "}
+            <span className={styles.accent}>Consulting Services</span>
           </h1>
           <p className={styles.lede}>
             Power BI turns the numbers sitting in your spreadsheets, databases

@@ -3,8 +3,7 @@
 // Keep PAGE_URL, PAGE_TITLE and PAGE_DESCRIPTION in sync with page.js.
 const PAGE_URL =
   "https://www.officeexperts.com.au/blog/ultimate-guide-to-word-templates";
-const PAGE_TITLE =
-  "Ultimate Guide to Microsoft Word Templates | Office Experts";
+const PAGE_TITLE = "How to Make Word Templates: The Ultimate Guide";
 const PAGE_DESCRIPTION =
   "What is a Word template? Types, benefits, template hierarchy and management tips from Australia’s Word specialists, plus a guide to choosing the right one.";
 const PAGE_KEYWORDS = [

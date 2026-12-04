@@ -46,8 +46,8 @@ const DatabaseIntro = () => {
                 Database development since 2000
               </span>
               <h1 className={styles.heading}>
-                Databases built around{" "}
-                <span className={styles.accent}>how your business runs</span>
+                Custom Database{" "}
+                <span className={styles.accent}>Development</span>
               </h1>
               <p>
                 Most of the databases we work on started life as a spreadsheet,

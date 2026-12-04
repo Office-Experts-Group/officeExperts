@@ -32,9 +32,9 @@ import { getCaseStudyBySlug } from "@/app/case-studies/caseStudies";
 
 const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-excel/data-manipulation`;
-const PAGE_NAME = "Excel Data Manipulation & Automation Services";
+const PAGE_NAME = "Excel Data Manipulation: Merge & Clean Data";
 const PAGE_DESCRIPTION =
-  "Excel data automation specialists helping businesses simplify imports, exports, formatting and complex data manipulation using VBA. Free initial assessment";
+  "Merge Excel files, consolidate data and clean messy spreadsheets automatically. Excel data manipulation with VBA and Power Query by Australian specialists.";
 const DATE_PUBLISHED = "2026-05-25T00:00:00+10:00";
 const DATE_MODIFIED = "2026-11-18T00:00:00+11:00";
 

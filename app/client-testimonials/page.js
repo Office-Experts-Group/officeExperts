@@ -25,7 +25,7 @@ const schema = {
       "@type": "WebPage",
       "@id": "https://www.officeexperts.com.au/client-testimonials",
       url: "https://www.officeexperts.com.au/client-testimonials",
-      name: "Client Testimonials & Reviews | Office Experts Group",
+      name: "Office Experts Reviews & Client Testimonials",
       description:
         " Read testimonials from Australian businesses we've helped with Microsoft Word, Excel, Access, Power Platform and AI solutions. Honest client reviews.",
       isPartOf: {

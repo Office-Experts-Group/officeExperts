@@ -76,8 +76,8 @@ const CexdHero = () => {
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 id="cexd-hero-heading" className={styles.heading}>
-            Custom Excel development,{" "}
-            <span className={styles.accent}>built for your business.</span>
+            Custom Excel Development{" "}
+            <span className={styles.accent}>and Automation.</span>
           </h1>
 
           <div className={styles.lede}>

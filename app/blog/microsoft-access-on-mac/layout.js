@@ -3,7 +3,8 @@
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/blog/microsoft-access-on-mac";
-const PAGE_TITLE = "Microsoft Access on Mac: 5 Solutions | Office Experts";
+const PAGE_TITLE =
+  "Microsoft Access for Mac: 5 Ways to Run It | Office Experts";
 const PAGE_DESCRIPTION =
   "Discover practical solutions for running Microsoft Access on Mac. Compare Parallels, cloud hosting, Boot Camp, file viewers, and migration alternatives.";
 const PAGE_KEYWORDS = ["Microsoft Access on Mac"];

@@ -28,7 +28,7 @@ const SqlsHero = () => (
     <div className={styles.inner}>
       <div className={styles.copy}>
         <h1 id="sqls-hero-heading" className={styles.title}>
-          SQL Server Backend <span className={styles.accent}>Solutions</span>
+          Access to SQL Server <span className={styles.accent}>Migration</span>
         </h1>
         <p className={styles.lede}>
           Keep the Access forms and reports your team already knows. We move the

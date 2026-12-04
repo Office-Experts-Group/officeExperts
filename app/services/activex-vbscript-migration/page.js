@@ -16,7 +16,6 @@ const MigrationReplaces = dynamic(
 );
 const MigrationFaq = dynamic(() => import("./(components)/MigrationFaq"));
 const ExpertsAwait = dynamic(() => import("@/components/ExpertsAwait"));
-const Promo = dynamic(() => import("@/components/Promo"));
 const Contact = dynamic(() => import("@/components/Contact"));
 
 const PAGE_URL =
@@ -32,7 +31,7 @@ const schema = {
       "@type": "WebPage",
       "@id": PAGE_URL,
       url: PAGE_URL,
-      name: "Migrate Legacy ActiveX & VBScript Solutions",
+      name: "VBScript Migration & ActiveX Replacement | Office Experts",
       isPartOf: {
         "@id": "https://www.officeexperts.com.au#website",
       },
@@ -40,7 +39,7 @@ const schema = {
         "@id": "https://www.officeexperts.com.au#organization",
       },
       datePublished: "2026-07-29T00:00:00+00:00",
-      dateModified: "2026-07-29T00:00:00+00:00",
+      dateModified: "2026-12-05T00:00:00+00:00",
       description:
         "Microsoft is disabling ActiveX and retiring VBScript across Office. We modernise your legacy macros and controls so nothing breaks.",
       breadcrumb: {

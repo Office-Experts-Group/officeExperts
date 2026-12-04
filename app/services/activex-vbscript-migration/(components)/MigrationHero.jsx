@@ -19,8 +19,8 @@ const MigrationHero = () => {
           <p className={styles.eyebrow}>ActiveX &amp; VBScript Migration</p>
 
           <h1 className={styles.heading}>
-            Your old macros are about to hit a{" "}
-            <span className={styles.accent}>wall.</span>
+            VBScript and ActiveX{" "}
+            <span className={styles.accent}>Migration.</span>
           </h1>
 
           <p className={styles.lead}>

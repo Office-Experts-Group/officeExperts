@@ -3,15 +3,11 @@
 // This layout wraps only its own page.js, so canonical here is safe.
 const PAGE_URL =
   "https://www.officeexperts.com.au/blog/google-docs-vs-microsoft-word";
-const PAGE_TITLE = "Google Docs vs Microsoft Word | Office Experts";
+const PAGE_TITLE =
+  "Google Docs vs Microsoft Word: Which Is Better for Business?";
 const PAGE_DESCRIPTION =
   "Compare Google Docs and Microsoft Word for enterprise use: collaboration, compliance, automation and scale, plus how to migrate from Docs to Word.";
-const PAGE_KEYWORDS = [
-  "google docs vs microsoft word",
-  "google docs to word migration",
-  "enterprise document management",
-  "microsoft word templates",
-];
+const PAGE_KEYWORDS = ["google docs vs microsoft word"];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";
 const OG_IMAGE = {

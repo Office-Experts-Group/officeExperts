@@ -3,7 +3,7 @@ import React from "react";
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/services/microsoft-access/sql-server-solutions";
-const PAGE_TITLE = "SQL Server Solutions for Access Databases | Office Experts";
+const PAGE_TITLE = "Access to SQL Server Migration | Office Experts Group";
 const PAGE_DESCRIPTION =
   "Move your Access database to a SQL Server backend for faster multi-user performance, stronger security and reliable backups. Australia-wide migration experts.";
 const PAGE_KEYWORDS = ["SQL Server solutions"];

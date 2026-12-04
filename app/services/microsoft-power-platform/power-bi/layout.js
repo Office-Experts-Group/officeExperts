@@ -2,7 +2,8 @@
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/services/microsoft-power-platform/power-bi";
-const PAGE_TITLE = "Microsoft Power BI Services | Office Experts";
+const PAGE_TITLE =
+  "Power BI Consultants & Consulting Services | Office Experts";
 const PAGE_DESCRIPTION =
   "Power BI consultants across Australia. Custom dashboards, data modelling, security and training, with fixed quotes or hourly rates and support after launch.";
 const PAGE_KEYWORDS = ["Power BI dashboard development Australia"];

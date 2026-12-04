@@ -22,7 +22,8 @@ const FormulasHero = () => {
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 id="frm-hero-title" className={styles.heading}>
-            Excel <span className={styles.accent}>Custom Formulas</span>
+            Excel Formula Help and{" "}
+            <span className={styles.accent}>Custom Functions</span>
           </h1>
           <p className={styles.lede}>
             Stuck on a formula, or need one Excel doesn’t have? Our experts

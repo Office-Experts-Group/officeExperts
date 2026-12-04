@@ -1,10 +1,19 @@
 // /app/blog/microsoft-access-alternatives-guide/layout.js
+// Keep PAGE_URL, PAGE_TITLE and PAGE_DESCRIPTION in sync with the constants in page.js.
+
 const PAGE_URL =
   "https://www.officeexperts.com.au/blog/microsoft-access-alternatives-guide";
 const PAGE_TITLE = "Microsoft Access Alternatives 2026 | Office Experts";
 const PAGE_DESCRIPTION =
-  "Thinking of replacing Microsoft Access? Compare SQL Server, Azure and Power Apps, and see when keeping your Access front-end is the smarter move.";
-const PAGE_KEYWORDS = ["microsoft access alternatives"];
+  "Compare Microsoft Access alternatives, from an Azure SQL back-end to Power Apps, and see when keeping your Access front-end is the smarter move.";
+const PAGE_KEYWORDS = [
+  "microsoft access alternatives",
+  "access database alternatives",
+  "replace microsoft access",
+  "access to sql server migration",
+  "access database migration",
+  "azure sql access front-end",
+];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";
 const OG_IMAGE = "/logo.png";
@@ -25,7 +34,7 @@ export const metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Office Experts logo",
+        alt: `${SITE_NAME} logo`,
       },
     ],
     locale: "en-AU",

@@ -2,19 +2,10 @@
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/services/microsoft-power-platform/ai-with-power-platform";
-const PAGE_TITLE = "AI with Power Platform | Office Experts";
+const PAGE_TITLE = "AI Builder & Copilot in Power Platform | Office Experts";
 const PAGE_DESCRIPTION =
   "AI inside Power Apps, Power Automate and Copilot Studio, using your own SharePoint and Dataverse data and permissions. Australian owned. Free consultation.";
-const PAGE_KEYWORDS = [
-  "AI with Power Platform",
-  "AI integrations",
-  "Power Platform AI",
-  "Copilot Studio agents",
-  "Power Automate AI",
-  "AI Builder",
-  "secure AI solutions Australia",
-  "Dataverse AI",
-];
+const PAGE_KEYWORDS = ["AI with Power Platform"];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";
 // Confirm /logo.png exists in the Office Experts /public folder.

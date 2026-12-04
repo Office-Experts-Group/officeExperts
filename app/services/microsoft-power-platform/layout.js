@@ -1,13 +1,13 @@
 import React from "react";
 
 export const metadata = {
-  title: "Microsoft Power Platform Services | Office Experts Group",
+  title: "Microsoft Power Platform Consultants | Office Experts Group",
   description:
     "We specialise in applications that efficiently perform daily tasks such as managing customer information, automating approvals and sending notifications.",
 
   // OpenGraph
   openGraph: {
-    title: "Microsoft Power Platform Services | Office Experts Group",
+    title: "Microsoft Power Platform Consultants | Office Experts Group",
     description:
       "We specialise in applications that efficiently perform daily tasks such as managing customer information, automating approvals and sending notifications.",
     url: "/services/microsoft-power-platform",
@@ -28,7 +28,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title: "Microsoft Power Platform Services | Office Experts Group",
+    title: "Microsoft Power Platform Consultants | Office Experts Group",
     description:
       "We specialise in applications that efficiently perform daily tasks such as managing customer information, automating approvals and sending notifications.",
     images: ["/logo.png"],

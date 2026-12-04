@@ -24,8 +24,8 @@ const PautoHero = () => (
     <div className={styles.inner}>
       <div className={styles.copy}>
         <h1 id="pauto-hero-heading" className={styles.heading}>
-          Power Automate{" "}
-          <span className={styles.accent}>&amp; AI Automation</span>
+          Power Automate Consulting &amp;{" "}
+          <span className={styles.accent}>AI Automation</span>
         </h1>
 
         <p className={styles.lede}>

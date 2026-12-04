@@ -2,7 +2,7 @@
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/services/microsoft-power-platform/power-pages";
-const PAGE_TITLE = "Microsoft Power Pages Services | Office Experts";
+const PAGE_TITLE = "Power Pages Development & Client Portals | Office Experts";
 const PAGE_DESCRIPTION =
   "Build secure customer, supplier and partner portals with Microsoft Power Pages. Australian experts in Dataverse, Power BI and custom development. Get a quote.";
 const PAGE_KEYWORDS = ["Microsoft Power Pages"];

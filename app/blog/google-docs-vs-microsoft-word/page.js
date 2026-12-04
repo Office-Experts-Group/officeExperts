@@ -40,7 +40,8 @@ import {
 // Keep these three in sync with layout.js
 const PAGE_URL =
   "https://www.officeexperts.com.au/blog/google-docs-vs-microsoft-word";
-const PAGE_TITLE = "Google Docs vs Microsoft Word | Office Experts";
+const PAGE_TITLE =
+  "Google Docs vs Microsoft Word: Which Is Better for Business?";
 const PAGE_DESCRIPTION =
   "Compare Google Docs and Microsoft Word for enterprise use: collaboration, compliance, automation and scale, plus how to migrate from Docs to Word.";
 
@@ -53,7 +54,7 @@ const READING_TIME = "16 min read";
 const HERO_IMAGE_PATH = "/blog/google-docs-or-word.webp";
 const HERO_IMAGE_ALT = "Google Docs or Word comparison";
 const DATE_PUBLISHED = "2025-08-27T09:00:00+10:00";
-const DATE_MODIFIED = "2026-10-28T00:00:00+11:00";
+const DATE_MODIFIED = "2026-12-04T00:00:00+11:00";
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString("en-AU", {

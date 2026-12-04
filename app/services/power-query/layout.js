@@ -2,9 +2,9 @@ import React from "react";
 
 export const metadata = {
   // Basic metadata
-  title: "Power Query Consultants & Automation | Office Experts",
+  title: "Power Query Excel Consultants & Automation | Office Experts",
   description:
-    "Power Query experts helping businesses automate data imports, clean messy datasets and build reliable reporting workflows that save time.",
+    "Automate Excel data imports and clean-ups with Power Query. Our consultants build refreshable queries, fix broken ones and train your team to maintain them.",
 
   keywords: ["Power Query"],
 
@@ -14,9 +14,9 @@ export const metadata = {
 
   // OpenGraph
   openGraph: {
-    title: "Power Query Consultants & Automation | Office Experts",
+    title: "Power Query Excel Consultants & Automation | Office Experts",
     description:
-      "Power Query experts helping businesses automate data imports, clean messy datasets and build reliable reporting workflows that save time.",
+      "Automate Excel data imports and clean-ups with Power Query. Our consultants build refreshable queries, fix broken ones and train your team to maintain them.",
     url: "https://www.officeexperts.com.au/services/power-query",
     siteName: "Office Experts Group",
     images: [
@@ -35,9 +35,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title: "Power Query Consultants & Automation | Office Experts",
+    title: "Power Query Excel Consultants & Automation | Office Experts",
     description:
-      "Power Query experts helping businesses automate data imports, clean messy datasets and build reliable reporting workflows that save time.",
+      "Automate Excel data imports and clean-ups with Power Query. Our consultants build refreshable queries, fix broken ones and train your team to maintain them.",
     images: ["/logo.png"],
   },
 };

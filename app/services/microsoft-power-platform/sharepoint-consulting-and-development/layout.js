@@ -2,7 +2,7 @@
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/services/microsoft-power-platform/sharepoint-consulting-and-development";
-const PAGE_TITLE = "SharePoint Consulting & Development | Office Experts"; // 52 characters
+const PAGE_TITLE = "SharePoint Consultants & Intranets | Office Experts Group";
 const PAGE_DESCRIPTION =
   "Australian SharePoint consultants for new builds, migration off SharePoint 2016 and 2019, intranets, custom development and Copilot readiness. Free assessment."; // 159 characters
 const PAGE_KEYWORDS = ["SharePoint consulting"];

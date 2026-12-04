@@ -23,7 +23,7 @@ const Contact = dynamic(() => import("@/components/Contact"));
 
 const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-access/sql-server-solutions`;
-const PAGE_NAME = "SQL Server Solutions for Access Databases";
+const PAGE_NAME = "Access to SQL Server Migration | Office Experts Group";
 const PAGE_DESCRIPTION =
   "Move your Access database to a SQL Server backend for faster multi-user performance, stronger security and reliable backups. Australia-wide migration experts.";
 

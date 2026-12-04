@@ -17,9 +17,7 @@ const AddInHero = () => {
           <div className={styles.copy}>
             <span className={styles.eyebrow}>Why use add-ins?</span>
             <h1 className={styles.heading}>
-              Add functionality to{" "}
-              <span className={styles.accent}>Excel, Word, Outlook</span> and
-              the rest of Microsoft 365
+              Office <span className={styles.accent}>Add-in </span>Development
             </h1>
             <p className={styles.lead}>
               An add-in puts your own buttons, panels and automation inside the

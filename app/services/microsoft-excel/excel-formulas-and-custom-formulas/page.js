@@ -26,11 +26,9 @@ import {
 /* ─── Constants ──────────────────────────────────────────────────────────── */
 const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-excel/excel-formulas-and-custom-formulas`;
-const PAGE_NAME = "Excel Formulas and Custom Formulas";
+const PAGE_NAME = "Excel Formula Help & Custom Functions";
 const DATE_PUBLISHED = "2018-08-31T22:15:28+00:00";
-// Update by hand on every content change: +11:00 (AEDT) from the first Sunday
-// of October to the first Sunday of April, otherwise +10:00.
-const DATE_MODIFIED = "2026-11-18T00:00:00+11:00";
+const DATE_MODIFIED = "2026-12-05T00:00:00+11:00";
 
 // One featured case study panel, then three cards in RelatedLinks.
 const FEATURED_CASE_STUDY_SLUG = "food-manufacturer-excel-costing-workbook";

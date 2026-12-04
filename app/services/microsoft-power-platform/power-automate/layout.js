@@ -3,17 +3,10 @@ import React from "react";
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/services/microsoft-power-platform/power-automate";
-const PAGE_TITLE = "Power Automate & AI Builder Consulting | Office Experts";
+const PAGE_TITLE = "Power Automate Consultants & AI Builder | Office Experts";
 const PAGE_DESCRIPTION =
   "Power Automate consultants who streamline approvals, documents and email with AI Builder and Copilot Studio agents, built inside your Microsoft 365 tenant.";
-const PAGE_KEYWORDS = [
-  "power automate",
-  "power automate consultants",
-  "power automate consulting australia",
-  "ai builder",
-  "copilot studio agents",
-  "microsoft workflow automation",
-];
+const PAGE_KEYWORDS = ["power automate consultants"];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";
 const OG_IMAGE = "/logo.png";

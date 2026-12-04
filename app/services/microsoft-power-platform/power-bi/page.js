@@ -23,7 +23,8 @@ import {
 const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-power-platform/power-bi`;
 const PAGE_NAME = "Microsoft Power BI Services";
-const PAGE_TITLE = "Microsoft Power BI Services | Office Experts";
+const PAGE_TITLE =
+  "Power BI Consultants & Consulting Services | Office Experts";
 const PAGE_DESCRIPTION =
   "Power BI consultants across Australia. Custom dashboards, data modelling and training, with fixed quotes or hourly rates and support after launch.";
 

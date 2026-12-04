@@ -2,9 +2,10 @@
 
 const PAGE_URL =
   "https://www.officeexperts.com.au/services/microsoft-excel/excel-formulas-and-custom-formulas";
-const PAGE_TITLE = "Excel Formulas and Custom Formulas | Office Experts";
+const PAGE_TITLE =
+  "Excel Formula Help & Custom Functions | Office Experts Group";
 const PAGE_DESCRIPTION =
-  "Expert help with Excel formulas, custom functions and VBA. We simplify complex workbooks, fix formula errors and build custom formulas. Remote or onsite.";
+  "Stuck on a complex Excel formula? We fix broken formulas, simplify heavy workbooks and build custom functions with LAMBDA or VBA. Remote or onsite.";
 const PAGE_KEYWORDS = ["excel custom formula development"];
 const SITE_NAME = "Office Experts";
 const TWITTER_HANDLE = "@OfficeExpertsG1";

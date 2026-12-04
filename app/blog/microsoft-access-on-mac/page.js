@@ -48,7 +48,8 @@ import {
 // Keep these three in sync with layout.js
 const PAGE_URL =
   "https://www.officeexperts.com.au/blog/microsoft-access-on-mac";
-const PAGE_TITLE = "Microsoft Access on Mac: 5 Solutions | Office Experts";
+const PAGE_TITLE =
+  "Microsoft Access for Mac: 5 Ways to Run It | Office Experts";
 const PAGE_DESCRIPTION =
   "Discover practical solutions for running Microsoft Access on Mac. Compare Parallels, cloud hosting, Boot Camp, file viewers, and migration alternatives.";
 
@@ -586,7 +587,7 @@ const MISTAKES = [
         Sync tools can copy a half-written file or create conflict copies, which
         can damage a database. Keep the data file on a server share or a proper
         SQL back end. Our{" "}
-        <A href={`${AE}/blog/why-dropbox-fails-with-access-databases`}>
+        <A href={`/blog/why-dropbox-fails-with-access-databases`}>
           article on Dropbox and Access
         </A>{" "}
         explains why.
@@ -703,7 +704,7 @@ const FAQS = [
         working system. Migration makes sense when most of your team is on Macs,
         when you want mobile access, or when the database has outgrown Access
         anyway, for example because it’s hitting{" "}
-        <A href={`${AE}/blog/2gb-access-database-limit`}>the 2GB limit</A>.
+        <A href={`/blog/2gb-access-database-limit`}>the 2GB limit</A>.
       </>,
       "If you’re not sure, a short assessment before you commit can save a lot of time.",
     ],
@@ -1115,7 +1116,7 @@ export default function AccessOnMacBlogPost() {
                 isn’t how to run Access on a Mac, but whether the database is
                 worth keeping as it is. It may be that your problems could be
                 resolved with some{" "}
-                <A href={"/microsoft-support-and-training"}>
+                <A href={"/microsoft-support-and-training-australia"}>
                   professional support
                 </A>
                 , and you never need to change platform at all.
@@ -1246,7 +1247,7 @@ export default function AccessOnMacBlogPost() {
               <H3>How cloud hosting works</H3>
               <P>
                 Rather than running Access on your Mac, you{" "}
-                <A href={`${AE}/access-azure-cloud-based-solutions`}>
+                <A href={`/services/cloud-based-solutions-with-azure`}>
                   connect to a Windows server in the cloud
                 </A>{" "}
                 where Access is installed. You interact with{" "}
@@ -1774,7 +1775,7 @@ export default function AccessOnMacBlogPost() {
                 team size, budget, technical expertise and long-term business
                 strategy. Is it all worth it, or could your problems be resolved
                 with some{" "}
-                <A href={"/microsoft-support-amd-training-australia"}>
+                <A href={"/microsoft-support-and-training-australia"}>
                   professional support
                 </A>
                 ?

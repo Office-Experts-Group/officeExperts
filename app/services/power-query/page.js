@@ -30,7 +30,7 @@ const schema = {
       url: "https://www.officeexperts.com.au/services/power-query",
       name: "Power Query Consultants & Automation | Office Experts",
       description:
-        "Power Query experts helping businesses automate data imports, clean messy datasets and build reliable reporting workflows that save time.",
+        "Automate Excel data imports and clean-ups with Power Query. Our consultants build refreshable queries, fix broken ones and train your team to maintain them.",
       isPartOf: {
         "@id": "https://www.officeexperts.com.au#website",
       },
@@ -38,7 +38,7 @@ const schema = {
         "@id": "https://www.officeexperts.com.au#organization",
       },
       datePublished: "2025-04-10T00:00:00+00:00",
-      dateModified: "2026-05-26T00:00:00+00:00",
+      dateModified: "2026-12-02T00:00:00+00:00",
       breadcrumb: {
         "@id":
           "https://www.officeexperts.com.au/services/power-query#breadcrumb",

@@ -1,7 +1,7 @@
 // app/services/database-development-and-solutions/layout.js
 import React from "react";
 
-const TITLE = "Database Development | Access, SQL Server & Web Databases";
+const TITLE = "Custom Database Development Services | Office Experts Group";
 const DESCRIPTION =
   "Custom database development since 2000. We build, upgrade and migrate Access, SQL Server, Azure and web databases, and connect AI to your business data.";
 
@@ -11,16 +11,7 @@ export const metadata = {
   description: DESCRIPTION,
 
   // Additional metadata
-  keywords: [
-    "database development",
-    "Access database developers",
-    "Access database upgrade and migration",
-    "SQL Server database development",
-    "Azure SQL database",
-    "web database development",
-    "connect AI to SQL database",
-    "AI knowledge base for business",
-  ],
+  keywords: ["database development"],
 
   alternates: {
     canonical: "/services/database-development-and-solutions",

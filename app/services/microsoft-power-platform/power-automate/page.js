@@ -26,7 +26,7 @@ import {
 const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-power-platform/power-automate`;
 const PAGE_NAME = "Power Automate";
-const PAGE_TITLE = "Power Automate & AI Builder Consulting | Office Experts";
+const PAGE_TITLE = "Power Automate Consultants & AI Builder | Office Experts";
 const PAGE_DESCRIPTION =
   "Power Automate consultants who streamline approvals, documents and email with AI Builder and Copilot Studio agents, built inside your Microsoft 365 tenant.";
 

@@ -1059,7 +1059,7 @@ export default function UsingPowerPlatformWithAccessDatabasePage() {
               <p>
                 Not sure where yours fits? Our{" "}
                 <a
-                  href="/services/microsoft-access/access-azure-cloud-based-solutions"
+                  href="/services/cloud-based-solutions-with-azure"
                   className={styles.inlineLink}
                 >
                   Access cloud and Azure solutions

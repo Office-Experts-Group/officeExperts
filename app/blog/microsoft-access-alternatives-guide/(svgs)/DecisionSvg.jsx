@@ -1,183 +1,229 @@
 // /app/blog/microsoft-access-alternatives-guide/(svgs)/DecisionSvg.jsx
-// Informative diagram: a yes/no flow from "what is wrong?" to the recommended starting point.
-// Hex values match tokens: #0d1b2a $text-primary, #4a5568 $text-secondary, #046999 $accent,
-// #e8f4fa $accent-light, rgba accent border approximated as #9cc6da, #ffffff white.
+// Decision ladder: four yes/no questions, each leading to a recommended option.
+// The recommended start is solid accent, the others are light accent.
+// Hex values and the tokens they match:
+//   #046999 $accent, #e8f4fa $accent-light, rgba(4,105,153,.28) $accent-border,
+//   #0d1b2a $text-primary, #cfdde6 neutral border
 
-const questions = [
-  { y: 16, lines: ["Is it slow, unstable or", "throwing errors?"] },
-  { y: 140, lines: ["Need more users, more data", "or access from anywhere?"] },
+const QUESTIONS = [
+  ["Is Access near its 2 GB limit,", "or do more than 15 people", "share it?"],
+  ["Do staff need native mobile apps", "or a browser-based front-end?"],
+  ["Is the database simple, with a", "small team and no IT support?"],
+  ["Is the main problem slowness,", "errors or corruption?"],
+];
+
+const OUTCOMES = [
   {
-    y: 264,
-    lines: ["Need native mobile apps or", "a browser-only front end?"],
+    label: "RECOMMENDED START",
+    lines: [
+      "SQL Server or Azure SQL",
+      "back-end, keep your Access",
+      "front-end",
+    ],
+    solid: true,
+  },
+  {
+    label: "THEN CONSIDER",
+    lines: [
+      "Power Apps on Azure SQL or",
+      "Dataverse, or a custom web",
+      "app for complex rules",
+    ],
+  },
+  {
+    label: "SIMPLE NEEDS",
+    lines: [
+      "A SaaS platform such as",
+      "Airtable, Knack or Caspio",
+      "(check the limits first)",
+    ],
+  },
+  {
+    label: "FIRST STEP",
+    lines: [
+      "Optimise and repair first,",
+      "then reassess whether you",
+      "need to migrate at all",
+    ],
   },
 ];
 
-const outcomes = [
-  {
-    x: 10,
-    y: 4,
-    label: "FIX FIRST",
-    lines: ["Optimise and repair,", "then reassess"],
-  },
-  {
-    x: 560,
-    y: 128,
-    label: "STAY PUT",
-    lines: ["Keep Access as it is,", "with regular check-ups"],
-  },
-  {
-    x: 560,
-    y: 252,
-    label: "ADD ON TOP",
-    lines: ["Power Apps or a web", "front end, same data"],
-  },
-];
+const ROW_Y = [20, 172, 324, 476];
+const BOX_H = 116;
+const Q_X = 12;
+const Q_W = 290;
+const O_X = 358;
+const O_W = 270;
+
+function Arrow({ x1, x2, y }) {
+  return (
+    <g>
+      <path d={`M${x1} ${y}H${x2 - 8}`} stroke="#046999" strokeWidth="2" />
+      <path d={`M${x2 - 10} ${y - 6}l10 6-10 6z`} fill="#046999" />
+    </g>
+  );
+}
 
 export default function DecisionSvg() {
   return (
     <svg
-      viewBox="0 0 760 520"
+      viewBox="0 0 640 764"
       role="img"
       aria-labelledby="aag-decision-title aag-decision-desc"
-      xmlns="http://www.w3.org/2000/svg"
       fontFamily="aptos"
     >
       <title id="aag-decision-title">
-        Decision flow for choosing an Access alternative
+        Which Access alternative fits? A decision ladder
       </title>
       <desc id="aag-decision-desc">
-        Start by asking whether Access is slow, unstable or throwing errors. If
-        yes, optimise and repair first, then reassess. If no, ask whether you
-        need more users, more data or access from anywhere. If no, keep Access
-        as it is. If yes, ask whether you need native mobile apps or a
-        browser-only front end. If yes, add Power Apps or a web front end on the
-        same data. If no, the recommended start is to keep the Access front-end
-        and move the data to SQL Server or Azure SQL.
+        Four questions asked in order. If Access is near 2 GB or shared by more
+        than 15 people, move the data to SQL Server or Azure SQL and keep the
+        Access front-end. Otherwise, if staff need native mobile or browser
+        access, consider Power Apps or a custom web app. Otherwise, if the needs
+        are simple and the team is small, consider a SaaS platform. Otherwise,
+        if the problem is slowness or errors, optimise and repair first. If none
+        apply, stay with Access and modernise when ready.
       </desc>
 
-      {/* Questions */}
-      {questions.map((q) => (
-        <g key={q.y}>
-          <rect
-            x="240"
-            y={q.y}
-            width="280"
-            height="72"
-            rx="12"
-            fill="#ffffff"
-            stroke="#046999"
-            strokeWidth="1.6"
-          />
-          <text
-            x="380"
-            y={q.y + 31}
-            fontSize="15"
-            fill="#0d1b2a"
-            textAnchor="middle"
-          >
-            {q.lines[0]}
-          </text>
-          <text
-            x="380"
-            y={q.y + 52}
-            fontSize="15"
-            fill="#0d1b2a"
-            textAnchor="middle"
-          >
-            {q.lines[1]}
-          </text>
-        </g>
-      ))}
+      {QUESTIONS.map((lines, i) => {
+        const y = ROW_Y[i];
+        const o = OUTCOMES[i];
+        return (
+          <g key={i}>
+            {/* question */}
+            <rect
+              x={Q_X}
+              y={y}
+              width={Q_W}
+              height={BOX_H}
+              rx="12"
+              fill="#fff"
+              stroke="#cfdde6"
+              strokeWidth="1.5"
+            />
+            <text
+              x={Q_X + 16}
+              y={y + 26}
+              fontSize="14"
+              fontWeight="700"
+              letterSpacing="1"
+              fill="#046999"
+            >
+              QUESTION
+            </text>
+            {lines.map((t, k) => (
+              <text
+                key={k}
+                x={Q_X + 16}
+                y={y + 52 + k * 20}
+                fontSize="15"
+                fill="#0d1b2a"
+              >
+                {t}
+              </text>
+            ))}
 
-      {/* Side outcomes */}
-      {outcomes.map((o) => (
-        <g key={o.label}>
-          <rect
-            x={o.x}
-            y={o.y}
-            width="190"
-            height="96"
-            rx="12"
-            fill="#e8f4fa"
-            stroke="#9cc6da"
-          />
-          <text
-            x={o.x + 16}
-            y={o.y + 28}
-            fontSize="14"
-            fontWeight="700"
-            fill="#046999"
-          >
-            {o.label}
-          </text>
-          <text x={o.x + 16} y={o.y + 54} fontSize="15" fill="#0d1b2a">
-            {o.lines[0]}
-          </text>
-          <text x={o.x + 16} y={o.y + 74} fontSize="15" fill="#0d1b2a">
-            {o.lines[1]}
-          </text>
-        </g>
-      ))}
+            {/* yes */}
+            <Arrow x1={Q_X + Q_W} x2={O_X} y={y + BOX_H / 2} />
+            <text
+              x={(Q_X + Q_W + O_X) / 2}
+              y={y + BOX_H / 2 - 10}
+              fontSize="14"
+              fontWeight="700"
+              fill="#046999"
+              textAnchor="middle"
+            >
+              Yes
+            </text>
 
-      {/* Recommended outcome */}
-      <rect x="210" y="380" width="340" height="130" rx="14" fill="#046999" />
+            {/* outcome */}
+            <rect
+              x={O_X}
+              y={y}
+              width={O_W}
+              height={BOX_H}
+              rx="12"
+              fill={o.solid ? "#046999" : "#e8f4fa"}
+              stroke={o.solid ? "#046999" : "rgba(4,105,153,0.28)"}
+              strokeWidth="1.5"
+            />
+            <text
+              x={O_X + 16}
+              y={y + 26}
+              fontSize="14"
+              fontWeight="700"
+              letterSpacing="1"
+              fill={o.solid ? "rgba(255,255,255,0.8)" : "#046999"}
+            >
+              {o.label}
+            </text>
+            {o.lines.map((t, k) => (
+              <text
+                key={k}
+                x={O_X + 16}
+                y={y + 52 + k * 20}
+                fontSize="15"
+                fontWeight={o.solid ? 700 : 400}
+                fill={o.solid ? "#fff" : "#0d1b2a"}
+              >
+                {t}
+              </text>
+            ))}
+
+            {/* no */}
+            <path
+              d={`M${Q_X + Q_W / 2} ${y + BOX_H}V${y + 152 - 8}`}
+              stroke="#046999"
+              strokeWidth="2"
+            />
+            <path
+              d={`M${Q_X + Q_W / 2 - 6} ${y + 152 - 10}l6 10 6-10z`}
+              fill="#046999"
+            />
+            <text
+              x={Q_X + Q_W / 2 + 12}
+              y={y + BOX_H + 24}
+              fontSize="14"
+              fontWeight="700"
+              fill="#046999"
+            >
+              No
+            </text>
+          </g>
+        );
+      })}
+
+      {/* final outcome */}
+      <rect
+        x={Q_X}
+        y="628"
+        width={Q_W}
+        height={BOX_H}
+        rx="12"
+        fill="#e8f4fa"
+        stroke="rgba(4,105,153,0.28)"
+        strokeWidth="1.5"
+        strokeDasharray="6 4"
+      />
       <text
-        x="232"
-        y="410"
+        x={Q_X + 16}
+        y="654"
         fontSize="14"
         fontWeight="700"
-        fill="#ffffff"
-        opacity="0.85"
+        letterSpacing="1"
+        fill="#046999"
       >
-        RECOMMENDED START
+        OTHERWISE
       </text>
-      <text x="232" y="438" fontSize="16" fontWeight="700" fill="#ffffff">
-        Keep the Access front-end and
+      <text x={Q_X + 16} y="680" fontSize="15" fill="#0d1b2a">
+        Stay with Access. Modernise
       </text>
-      <text x="232" y="460" fontSize="16" fontWeight="700" fill="#ffffff">
-        move the data to SQL Server
+      <text x={Q_X + 16} y="700" fontSize="15" fill="#0d1b2a">
+        with Power BI or cloud hosting
       </text>
-      <text x="232" y="482" fontSize="16" fontWeight="700" fill="#ffffff">
-        or Azure SQL
+      <text x={Q_X + 16} y="720" fontSize="15" fill="#0d1b2a">
+        when you are ready
       </text>
-
-      {/* Connectors */}
-      <g
-        fill="none"
-        stroke="#046999"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M240 52H206M212 46l-7 6 7 6" />
-        <path d="M380 88V134M374 128l6 7 6-7" />
-        <path d="M520 176H554M548 170l7 6-7 6" />
-        <path d="M380 212V258M374 252l6 7 6-7" />
-        <path d="M520 300H554M548 294l7 6-7 6" />
-        <path d="M380 336V374M374 368l6 7 6-7" />
-      </g>
-
-      {/* Yes / No labels */}
-      <g fontSize="14" fontWeight="700" fill="#4a5568">
-        <text x="223" y="42" textAnchor="middle">
-          Yes
-        </text>
-        <text x="394" y="116">
-          No
-        </text>
-        <text x="537" y="166" textAnchor="middle">
-          No
-        </text>
-        <text x="394" y="240">
-          Yes
-        </text>
-        <text x="537" y="290" textAnchor="middle">
-          Yes
-        </text>
-        <text x="394" y="364">
-          No
-        </text>
-      </g>
     </svg>
   );
 }

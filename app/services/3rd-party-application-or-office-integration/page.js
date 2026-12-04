@@ -83,7 +83,7 @@ const schema = {
       "@type": "WebPage",
       "@id": pageUrl,
       url: pageUrl,
-      name: "3rd Party App Integration | Microsoft Solutions",
+      name: "CRM & Software Integration with Microsoft 365",
       isPartOf: {
         "@id": "https://www.officeexperts.com.au#website",
       },

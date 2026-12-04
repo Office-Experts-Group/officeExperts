@@ -36,12 +36,9 @@ const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-excel`;
 const PAGE_TITLE = "Excel Consultants & Programmers Australia | Office Experts";
 const PAGE_DESCRIPTION =
-  "Australia's leading Excel consultants and programmers. Custom workbooks, VBA macros, formulas, Power Query and dashboards, built by senior Australian experts.";
-// datePublished kept from the excelexperts.com.au home page.
-// Update dateModified by hand (+11:00 AEDT first Sunday of October to first
-// Sunday of April, otherwise +10:00).
+  "Excel help from Australian Excel consultants and programmers: automation, VBA, dashboards, formulas and fixes for broken workbooks, since 2000.";
 const DATE_PUBLISHED = "2024-10-26T00:00:00+00:00";
-const DATE_MODIFIED = "2026-11-19T00:00:00+11:00";
+const DATE_MODIFIED = "2026-12-04T00:00:00+11:00";
 
 // One Offer per service in ExcelServices (main tiles plus Excel-only extras)
 const EXCEL_OFFERS = [

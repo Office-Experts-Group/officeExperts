@@ -27,7 +27,8 @@ const Contact = dynamic(() => import("@/components/Contact"));
 const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-power-platform`;
 const PAGE_NAME = "Microsoft Power Platform";
-const PAGE_TITLE = "Power Platform Consultants | Office Experts";
+const PAGE_TITLE =
+  "Microsoft Power Platform Consultants | Office Experts Group";
 const PAGE_DESCRIPTION =
   "Microsoft Power Platform consultants across Australia. We design, build and support Power Apps, Power BI, Power Automate and Power Pages, remote or onsite.";
 const PAGE_KEYWORDS = ["power platform consultants"];
