@@ -1,141 +1,254 @@
 // /styles/accessHero.module.scss
-// Section background and frame typography for AccessHero. Layout of the copy,
-// tabs and visual lives in accessHeroRotator.module.scss.
-@use "./globals" as *;
+// Microsoft Access hub hero: copy left and 3D stage right on desktop; stacked
+// (H1, stage, captions, CTAs) below desktop. Also holds the CSS fallback stage
+// shown before WebGL loads, the caption crossfade driven by [data-beat], the
+// step and pause controls, and the --ah-* palette the scene reads.
 
-.accessHero {
+@use "globals" as *;
+
+.hero {
+  // Palette for the three.js scene, from the site tokens only
+  --ah-bg: #{$dark-bg};
+  --ah-surface: #{$dark-surface};
+  --ah-mid: #{$dark-mid};
+  --ah-accent: #{$accent-on-dark};
+  --ah-accent-deep: #{$accent};
+  --ah-accent-dark: #{$accent-dark};
+  --ah-accent-tint: #{$accent-dim};
+  --ah-error: #{$error};
+  --ah-error-soft: #{$error-border};
+  --ah-text: #{$white-90};
+  --ah-text-soft: #{$white-75};
+  --ah-muted: #{$white-55};
+  --ah-faint: #{$white-35};
+  --ah-line: #{$white-12};
+  --ah-line-strong: #{$white-18};
+  --ah-hairline: #{$white-08};
+  --ah-white: #{$white};
+
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  background: $dark-bg;
-  color: $white;
+  display: grid;
+  grid-template-areas: "head" "stage" "caps" "ctrl" "ctas";
+  row-gap: 1.5rem;
+  background-color: $dark-bg;
   @include heroPadding;
 
-  @include belowDesktop {
-    padding: 10rem $mobGutter 5rem $mobGutter;
+  @include desktopUp {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+    grid-template-areas: ". stage" "head stage" "caps stage" "ctrl stage" "ctas stage" ". stage";
+    column-gap: clamp(2rem, 4vw, 4.5rem);
   }
-  @include phone {
-    padding: 8.5rem 1.25rem 4rem 1.25rem;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "head head" "stage stage" "caps caps" "ctas ctrl";
+    row-gap: 1.25rem;
+    padding: 7.5rem 1.25rem 4rem;
+  }
+
+  // Scene loaded: show the canvas, drop the CSS fallback grid
+  &[data-ready] .canvas {
+    opacity: 1;
+  }
+
+  &[data-ready] .stage {
+    background: none;
   }
 }
 
-.frame {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+// Full-bleed canvas behind everything (the copy sits above it)
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.head,
+.captions,
+.controls,
+.actions {
+  position: relative;
+  z-index: 1;
+}
+
+.head {
+  grid-area: head;
 }
 
 .eyebrow {
+  display: block;
   @include eyebrow-on-dark;
 }
 
 .title {
-  margin: 0;
+  margin-block: 0.9rem 1.1rem;
   @include heading-main($white);
-}
-
-.heading {
-  margin: 0;
-  @include heading-section-on-dark;
 }
 
 .accent {
   color: $accent-on-dark;
 }
 
-.lead {
+.lede {
+  max-width: 34rem;
   margin: 0;
-  max-width: 36rem;
   @include lede($white-75);
 }
 
+// The box the camera frames. Before WebGL loads it shows a soft glow and a
+// 48 px grid so the space never looks empty.
+.stage {
+  grid-area: stage;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 80vh;
+  background:
+    radial-gradient(circle at 60% 40%, $accent-dim, transparent 65%),
+    linear-gradient($white-08 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, $white-08 1px, transparent 1px) 0 0 / 48px 48px;
+
+  @include desktopUp {
+    // May bleed into the right-hand padding, never up under the header
+    width: calc(100% + #{$gutter} * 0.6);
+    aspect-ratio: 4 / 5;
+    max-height: min(720px, 80vh);
+  }
+
+  @include mobile {
+    width: calc(100% + 2.5rem);
+    max-height: none;
+    margin-inline: -1.25rem;
+    aspect-ratio: 10 / 9;
+  }
+}
+
+// Captions: stacked in one cell so the height never jumps; plain text only
+.captions {
+  grid-area: caps;
+  display: grid;
+  max-width: 34rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  @include body-text($white-75);
+
+  strong {
+    color: $white;
+  }
+}
+
+@for $i from 0 through 4 {
+  .hero[data-beat="#{$i}"] .caption:nth-child(#{$i + 1}) {
+    opacity: 1;
+  }
+}
+
 .actions {
+  grid-area: ctas;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.75rem;
-  margin-top: 0.5rem;
 }
 
 .link {
   @include arrow-link($accent-on-dark);
 }
 
-.trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.5rem;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    @include small-text($white-75);
-  }
-
-  svg {
-    flex-shrink: 0;
-    color: $accent-on-dark;
-  }
-}
-
-// Frame 2: four short points in a two-column grid
-.points {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 1.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  @include phone {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
-  }
-}
-
-.point {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.pointTitle,
-.stepTitle {
+// Step buttons and pause
+.controls {
+  grid-area: ctrl;
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  @include card-title(sm, $white);
-
-  &::before {
-    content: "";
-    flex-shrink: 0;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: $accent-on-dark;
-  }
+  gap: 0.75rem;
 }
 
-.pointText,
-.stepText {
-  margin: 0;
-  padding-inline-start: 1.05rem;
-  @include small-text($white-65);
-}
-
-// Frame 3: three steps
 .steps {
   display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-  margin: 0;
+  flex-wrap: wrap;
+
+  @include mobile {
+    display: none;
+  }
 }
 
 .step {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
+  position: relative;
+  min-height: 44px;
+  padding: 0 0.45rem;
+  border: 0;
+  background: none;
+  color: $white-55;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-current] {
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 2px;
+  }
+}
+
+.track {
+  position: absolute;
+  inset: auto 0.45rem 7px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: $radius-pill;
+  background: $white-12;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: $accent-on-dark;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid $white-18;
+  border-radius: 50%;
+  background: none;
+  color: $white;
+  cursor: pointer;
+
+  svg {
+    fill: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .canvas {
+    transition: none;
+  }
 }

@@ -26,8 +26,7 @@
     "actions stage"
     ". stage";
   column-gap: clamp(1.5rem, 3vw, 4rem);
-  // Clears the fixed site header; sides and bottom are set after it
-  @include heroPadding;
+
   padding-inline: max(5vw, 1.25rem);
   padding-bottom: clamp(2rem, 5vh, 4rem);
   color: $white;
@@ -50,6 +49,11 @@
       )
       0 0 / 48px 48px,
     $dark-bg;
+  // Clears the fixed site header; sides and bottom are set after it
+  @include heroPadding;
+  @media screen and (max-width: 700px) {
+    padding: 7.5rem 1.25rem 4rem 1.25rem;
+  }
 
   // Vignette, plus a soft scrim behind the copy so it reads over the scene
   &::after {
@@ -119,7 +123,7 @@
 
   @include belowDesktop {
     min-height: clamp(20rem, 64vw, 34rem);
-    margin: 0.75rem 0;
+    margin: 2rem 0;
   }
 
   @include mobile {
@@ -207,6 +211,9 @@
   @include belowDesktop {
     max-width: 40rem;
   }
+  @include phone {
+    display: none;
+  }
 }
 
 .steps {
@@ -214,6 +221,9 @@
   flex: 1;
   gap: 0.5rem;
   min-width: 0;
+  @include phone {
+    display: none;
+  }
 }
 
 .step {

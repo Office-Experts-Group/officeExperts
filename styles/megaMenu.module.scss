@@ -1,0 +1,398 @@
+// styles/megaMenu.module.scss
+// Styles for components/MegaMenu/MegaMenu.jsx (desktop mega menu, 1200px and up).
+// Match the @use line to your other modules if globals.scss lives elsewhere.
+@use "globals" as *;
+
+// Shared entrance: each column/card fades up in turn, delayed by its --i index
+%stagger {
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity 0.35s ease,
+    translate 0.35s ease;
+  transition-delay: calc(var(--i) * 45ms);
+
+  .panelOpen & {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+// ── Trigger (nav button) ────────────────────────────────────────────────────
+// Strips browser button styling so it sits flush with the header's navLink items
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  color: $white;
+
+  &[aria-expanded="true"] .chevron {
+    rotate: 180deg;
+  }
+}
+
+.chevron {
+  opacity: 0.7;
+  transition: rotate 0.25s ease;
+}
+
+// ── Wrapper and panels ──────────────────────────────────────────────────────
+// Centred under the header. Both panels share one grid cell so they cross-fade.
+.megaMenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 50;
+  display: grid;
+  width: clamp(1100px, 80vw, 1560px);
+  pointer-events: none;
+
+  @include belowDeskL {
+    display: none;
+  }
+}
+
+.panel {
+  grid-area: 1 / 1;
+  align-self: start;
+  max-height: calc(100dvh - $header-offset - 1rem);
+  overflow-y: auto;
+  padding: 2rem 2.5rem 0;
+  border-radius: $radius;
+  color: $white;
+  // Two soft accent glows over the dark base: depth without borders or photos
+  background:
+    radial-gradient(55% 70% at 100% 0%, $accent-dim, transparent 70%),
+    radial-gradient(45% 60% at 0% 100%, $accent-tint, transparent 70%), $dark-bg;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px $white-08;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 0.75rem;
+  // visibility waits for the fade-out to finish before hiding
+  transition:
+    opacity 0.25s ease,
+    translate 0.3s ease,
+    visibility 0s 0.3s;
+}
+
+.panelOpen {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  pointer-events: auto;
+  transition:
+    opacity 0.25s ease,
+    translate 0.3s ease;
+}
+
+.links,
+.cities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.7rem;
+  background: $accent;
+  color: $white;
+  box-shadow:
+    inset 0 1px 0 $white-18,
+    0 8px 20px color-mix(in srgb, $accent 35%, transparent);
+  transition:
+    translate 0.25s ease,
+    rotate 0.25s ease;
+}
+
+.arrowLink {
+  @include arrow-link($accent-on-dark);
+}
+
+// ── Services panel ──────────────────────────────────────────────────────────
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.column {
+  @extend %stagger;
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+  padding-inline: 1.25rem;
+
+  &:first-child {
+    padding-left: 0;
+  }
+
+  &:last-child {
+    padding-right: 0;
+  }
+
+  & + & {
+    border-left: 1px solid $white-08;
+  }
+}
+
+.group {
+  display: grid;
+  gap: 0.8rem;
+  transition: opacity 0.2s ease;
+}
+
+// While one platform is hovered, the others step back so the eye stays on it
+@media (hover: hover) {
+  .servicesGrid:has(.group:hover) .group:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+// Icon and name share the first row; the description runs full width beneath
+.groupHead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  color: $white;
+  text-decoration: none;
+
+  strong {
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  small {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: $white-55;
+  }
+
+  &:hover .icon {
+    translate: 0 -2px;
+    rotate: -6deg;
+  }
+}
+
+.links a {
+  position: relative;
+  display: block;
+  padding-block: 0.22rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: $white-65;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    translate 0.2s ease;
+
+  // Small dot that appears beside the hovered link
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -0.85rem;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: $accent-on-dark;
+    opacity: 0;
+    translate: 0 -50%;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $white;
+    translate: 0.35rem 0;
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+// Sticky so the call to action stays in view if the panel scrolls on short screens
+.footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 1.75rem -2.5rem 0;
+  padding: 1.1rem 2.5rem;
+  background: $dark-surface;
+  border-top: 1px solid $white-08;
+
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  span {
+    font-weight: 400;
+    color: $white-55;
+  }
+}
+
+.footerLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  flex-shrink: 0;
+}
+
+// ── Locations panel ─────────────────────────────────────────────────────────
+// Intro on the left spanning both rows, state cards in a 4 × 2 bento beside it
+.locationsGrid {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding-bottom: 2.25rem;
+}
+
+.locationsIntro {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding-right: 1.5rem;
+
+  .arrowLink {
+    margin-top: auto;
+  }
+}
+
+.introTitle {
+  margin: 0.4rem 0 0;
+  font-size: 1.65rem;
+  font-weight: $heading-weight;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.introText {
+  @include small-text($white-65);
+  margin: 0;
+}
+
+.state,
+.remoteTile {
+  @extend %stagger;
+  padding: 1.25rem;
+  border-radius: 1rem;
+}
+
+.state {
+  background: $dark-surface;
+  box-shadow: inset 0 0 0 1px $white-08;
+}
+
+.stateName {
+  margin: 0 0 0.9rem;
+  font-size: 0.8rem;
+  color: $white-55;
+
+  strong {
+    display: block;
+    font-size: 1.35rem;
+    color: $white;
+  }
+}
+
+.cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  a {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: $radius-pill;
+    background: $white-08;
+    color: $white-88;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: $accent;
+      color: $white;
+    }
+  }
+}
+
+// The one $accent tile: catches visitors whose city isn't listed
+.remoteTile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: $accent;
+  color: $white;
+  text-decoration: none;
+  transition-property: opacity, translate, background;
+
+  strong {
+    font-size: 1.15rem;
+  }
+
+  > span {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: $white-75;
+  }
+
+  .remoteCta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    font-weight: 700;
+    color: $white;
+
+    svg {
+      transition: translate 0.2s ease;
+    }
+  }
+
+  // Drop the entrance stagger delay so the hover colour responds instantly
+  &:hover {
+    background: $accent-dark;
+    transition-delay: 0s;
+
+    svg {
+      translate: 3px 0;
+    }
+  }
+}
+
+// Kept last so it overrides every transition above
+@media (prefers-reduced-motion: reduce) {
+  .megaMenu,
+  .megaMenu * {
+    transition: none;
+  }
+}

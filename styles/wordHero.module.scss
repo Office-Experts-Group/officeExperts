@@ -1,133 +1,351 @@
 // styles/wordHero.module.scss
-// Section background and frame typography for WordHero.
-// Kept separate from homeHero.module.scss so the two heroes can change independently.
-@use "./globals" as *;
+// Microsoft Word hub hero: copy left, three.js stage right. Under 1025px it
+// stacks like the home hero: H1, stage, captions, CTAs (step buttons hidden on
+// mobile so the CTA stays above the fold). Holds the CSS fallback stage shown before WebGL loads,
+// the scrim that keeps the copy readable over the full-bleed canvas, the
+// caption crossfades driven by [data-beat], the step controls and the
+// reduced-motion rules. Colours reach the scene through --hs-* custom properties.
 
-// Dark on purpose: the site header starts transparent with white links,
-// so the hero gives it a dark surface to sit on. Top padding clears the
-// top bar and header.
+@use "globals" as *;
+
 .hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  padding: calc($header-offset + 4.5rem) 8rem 4.5rem;
-  background:
-    radial-gradient(circle at 78% 58%, $accent-dim, transparent 55%), $dark-bg;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr auto auto auto auto 1fr auto;
+  grid-template-areas:
+    ". stage"
+    "intro stage"
+    "captions stage"
+    "controls stage"
+    "actions stage"
+    ". stage"
+    ". demo";
+  column-gap: 3rem;
+  width: 100vw;
+  background: $dark-bg;
+  color: $white;
+  // Read by createWordScene.js so the scene only uses site tokens
+  --hs-bg: #{$dark-bg};
+  --hs-surface: #{$dark-surface};
+  --hs-mid: #{$dark-mid};
+  --hs-accent: #{$accent-on-dark};
+  --hs-error: #{$error};
+  // Clears the fixed site header (mixins go after plain declarations)
+  @include heroPadding;
 
-  @include tablet {
-    padding: calc($header-offset + 3rem) 4rem 5rem;
+  // Scrim over the canvas, under the copy
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba($dark-bg, 0.92) 0%,
+      rgba($dark-bg, 0.7) 36%,
+      rgba($dark-bg, 0) 58%
+    );
   }
-  @include phoneLandscape {
-    padding: calc($header-offset + 2rem) 2rem 4rem;
+
+  @include belowDesktop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "intro" "stage" "captions" "controls" "actions" "demo";
+
+    &::before {
+      background: linear-gradient(
+        180deg,
+        rgba($dark-bg, 0.8) 0%,
+        rgba($dark-bg, 0) 26%
+      );
+    }
   }
-  @include phone {
-    padding: calc($header-offset + 1rem) 1.25rem 3.5rem;
+
+  // Same mobile spacing as the home hero
+  @include mobile {
+    padding: 7.5rem 1.25rem 4rem;
   }
 }
 
-// ── Frame content ───────────────────────────────
-.frame {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
+.intro,
+.captions,
+.actions,
+.controls,
+.demo {
+  position: relative;
+  z-index: 2;
+}
+
+.intro {
+  grid-area: intro;
 }
 
 .eyebrow {
-  @include eyebrow($accent-on-dark);
+  @include eyebrow-on-dark;
 }
 
-// Frame 1 <h1>, a step below the global main size so it fits beside the illustration
 .title {
+  margin-top: 0.9rem;
+  text-wrap: balance;
   @include heading-main($white);
-  font-size: clamp(2.3rem, 3.8vw, 3.3rem);
-}
 
-// Frame 2 and 3 <h2>s
-.heading {
-  @include heading-section($white);
+  // the eyebrow is hidden on phones, so no gap above the H1
+  @include phone {
+    margin-top: 0;
+  }
 }
 
 .accent {
   color: $accent-on-dark;
 }
 
-.lead {
-  @include lede($white-75);
-  font-size: 1.05rem;
-  max-width: 36rem;
-}
-
-// ── Frame 2 cards ───────────────────────────────
-.points {
+// ── Captions: stacked in one grid cell so the height never jumps ───────────
+.captions {
+  grid-area: captions;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem 2rem;
-  max-width: 38rem;
-  padding: 0;
+  max-width: 34rem;
+  margin-top: 1.4rem;
   list-style: none;
 
-  @include phone {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+  @include belowDesktop {
+    max-width: 40rem;
+    margin-top: 0;
   }
 }
 
-.point {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding-top: 1rem;
-  border-top: 1px solid $white-12;
+.caption {
+  grid-area: 1 / 1;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: $white-88;
+  opacity: 0;
+  visibility: hidden;
+  // the outgoing caption fades first so two never overlap
+  transition:
+    opacity 0.25s ease,
+    visibility 0s 0.25s;
+  @include inline-link($accent-on-dark);
+
+  @include mobile {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
 }
 
-// Card titles link to their service page
-.pointTitle {
-  @include card-title(sm, $white);
-  text-decoration: none;
+@for $i from 0 through 4 {
+  .hero[data-beat="#{$i}"] .caption:nth-child(#{$i + 1}) {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.45s ease 0.25s;
+  }
+}
+
+// ── Canvas and stage ────────────────────────────────────────────────────────
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.hero[data-ready="true"] .canvas {
+  opacity: 1;
+}
+
+// The camera fits this box; on desktop it may bleed into the right padding only
+.stage {
+  grid-area: stage;
+  position: relative;
+  z-index: 2;
+  height: clamp(32rem, 70vh, 46rem);
+  margin-right: calc(-1 * #{$gutter});
+
+  // CSS fallback stage until WebGL is ready (gradient plus a 48px grid)
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(
+        ellipse at 65% 35%,
+        rgba($accent-on-dark, 0.12),
+        transparent 60%
+      ),
+      linear-gradient($white-08 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, $white-08 1px, transparent 1px) 0 0 / 48px 48px;
+    mask-image: radial-gradient(ellipse at center, #000 35%, transparent 72%);
+    transition: opacity 0.6s ease;
+  }
+
+  @include belowDesktop {
+    height: clamp(20rem, 64vw, 34rem);
+    margin: 1.5rem 0;
+  }
+
+  @include mobile {
+    height: clamp(16.5rem, 76vw, 26rem);
+    margin-block: 1.25rem;
+  }
+}
+
+.hero[data-ready="true"] .stage::before {
+  opacity: 0;
+}
+
+// "Watch a demo": under the stage, lined up with the content edge
+.demo {
+  grid-area: demo;
+  justify-self: end;
+  margin-top: 1rem;
+
+  @include belowDesktop {
+    justify-self: start;
+    margin-top: 1.5rem;
+  }
+}
+
+// ── Step buttons and pause ──────────────────────────────────────────────────
+.controls {
+  grid-area: controls;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  max-width: 34rem;
+  margin-top: 1.75rem;
+
+  @include belowDesktop {
+    max-width: 40rem;
+    margin-top: 1rem;
+  }
+
+  // Mobile: no step buttons; the pause button shares the CTA row (right-hand
+  // end, level with the text link) so it costs no height and covers no art
+  @include mobile {
+    grid-area: actions;
+    align-self: end;
+    justify-self: end;
+    margin: 0;
+  }
+}
+
+.steps {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.step {
+  display: grid;
+  align-content: end;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 44px;
+  padding-block: 0.25rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 4px;
+  }
+}
+
+.stepLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $white-55;
+  transition: color 0.3s ease;
+
+  .step:hover &,
+  .step[aria-current="step"] & {
+    color: $white;
+  }
+}
+
+.bar {
+  height: 3px;
+  overflow: hidden;
+  background: $white-18;
+  border-radius: $radius-pill;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: $accent-on-dark;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  background: $white-08;
+  border: 1px solid $white-18;
+  border-radius: 50%;
+  color: $white;
+  cursor: pointer;
+  transition: background 0.2s ease;
 
   &:hover {
-    color: $accent-on-dark;
+    background: $white-12;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 3px;
   }
 }
 
-.pointText {
-  @include small-text($white-65);
-}
-
-// ── Frame 3 questions ───────────────────────────
-.faqs {
-  display: flex;
-  flex-direction: column;
-  max-width: 38rem;
-}
-
-.faq {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding-block: 0.85rem;
-  border-top: 1px solid $white-12;
-}
-
-.question {
-  @include card-title(sm, $white);
-}
-
-// Internal links in answers: bold, light accent so they read on the dark background
-.answer {
-  @include small-text($white-65);
-  @include inline-link($accent-on-dark);
-}
-
-// ── CTA row ─────────────────────────────────────
+// ── CTAs ────────────────────────────────────────────────────────────────────
 .actions {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.75rem;
-  margin-top: 0.5rem;
+  margin-top: 2rem;
+
+  @include belowDesktop {
+    margin-top: 1.5rem;
+  }
+
+  @include mobile {
+    margin-top: 1.25rem;
+  }
 }
 
 .link {
   @include arrow-link($accent-on-dark);
+}
+
+// ── Reduced motion: stills only, no transitions ─────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .hero[data-beat] .caption:nth-child(n),
+  .canvas,
+  .stage::before {
+    transition: none;
+  }
 }
