@@ -64,7 +64,10 @@ unused-images.csv
 scripts/_deleted-images/
 hero-animation.md
 Redirects.docx
-
+testAllRedirects.js
+checkLiveSites.js
+expected-redirects.csv
+live-redirect-results.csv
 
 # Playwright
 /test-results/
