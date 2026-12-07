@@ -32,8 +32,8 @@ const ContactNextSteps = () => {
         <div className={styles.intro}>
           <p className={styles.eyebrow}>Get in touch</p>
           <h2>
-            Let&apos;s talk about your{" "}
-            <span className={styles.accent}>next project</span>
+            We provide a{" "}
+            <span className={styles.accent}>free consultation</span>
           </h2>
           <p>
             Sole trader or large government organisation? Know exactly what you
