@@ -85,29 +85,31 @@ const formatNumber = (index) => String(index + 1).padStart(2, "0");
 
 const GroupIntro = () => (
   <>
-    <div className={styles.lightHeroBlock}></div>
+    {/* The hero above now clears the header and holds the page's H1 */}
     <section className={styles.section} aria-labelledby="group-intro-heading">
       <div className={styles.inner}>
         <div className={styles.top}>
           {/* ── Left: what we offer ── */}
           <div className={styles.copy}>
             <span className={styles.eyebrow}>Office Experts</span>
-            <h1 id="group-intro-heading" className={styles.heading}>
-              Microsoft Consulting and Custom Software Solutions{" "}
-              <span className={styles.accent}>for Your Business</span>
-            </h1>
+            <h2 id="group-intro-heading" className={styles.heading}>
+              The Microsoft solutions your team relies on,{" "}
+              <span className={styles.accent}>
+                designed, built and supported
+              </span>
+            </h2>
             <p className={styles.text}>
               Whether it is a spreadsheet that keeps breaking, a document
               process that eats hours, or a system that no longer talks to the
-              rest of your business, we design, build and repair the Microsoft
+              rest of your business, we design, build and repair the software
               solutions your team relies on every day.
             </p>
             <p className={styles.text}>
-              Our consultants work across Excel, Word, Access, PowerPoint,
-              Microsoft 365 and the Power Platform, with custom code and AI
-              where it is the better fit. We recommend the simplest solution
-              that solves the problem, then deliver and support it remotely or
-              on-site across Australia.
+              We focus on finding the simplest, most effective way to solve each
+              problem. That might mean fixing what you already have, improving
+              an existing process or building something new. Whatever the
+              solution, it should make work easier for your team, not add
+              another layer of complexity.
             </p>
           </div>
 

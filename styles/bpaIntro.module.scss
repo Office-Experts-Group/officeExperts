@@ -29,7 +29,14 @@
 // ─────────────────────────────────────────────
 .section {
   background: $white;
-  @include heroPaddingWhite;
+  padding: 8rem;
+
+  @include tablet {
+    padding: 6rem 4rem;
+  }
+  @include phone {
+    padding: 5rem 1.25rem;
+  }
 }
 
 .lightHeroBlock {

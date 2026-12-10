@@ -1,5 +1,5 @@
+// app/services/business-process-automation/(components)/BPAIntro.jsx
 import React from "react";
-import Link from "next/link";
 
 import IntroDropdowns from "./IntroDropdowns";
 import Counter from "./Counter";
@@ -8,34 +8,30 @@ import styles from "@/styles/bpaIntro.module.scss";
 const BPAIntro = () => {
   return (
     <>
-      <div className={styles.lightHeroBlock}></div>
       <section className={styles.section}>
         <div className={`${styles.grid} ${styles.gridVisible}`}>
           <div className={styles.leftCol}>
-            <h1 className={styles.headline}>
+            <h2 className={styles.headline}>
               Your processes are only as fast as the{" "}
               <span className={styles.accentWord}>slowest manual step.</span>
-            </h1>
+            </h2>
             <div className={styles.body}>
               <p>
-                Most Australian businesses are running a mix of legacy
-                automation and newer Microsoft 365 tools, but the two worlds can
-                struggle to combine. This alone is at best inconvenient and at
-                worst, a critical error waiting to happen.
+                Every business has tasks monotonous tasks that seem to add very
+                little value, copying information between systems, sorting
+                emails, entering invoices, etc. These jobs consume hours of
+                yours or your team's time everyday, when much of the work could
+                just be happening automatically.
               </p>
               <p>
-                We map your end-to-end processes and build automated solutions
-                that fills those gaps. With tools like{" "}
-                <Link
-                  href="/services/microsoft-power-platform/power-automate"
-                  className={styles.bodyLink}
-                >
-                  Power Automate
-                </Link>{" "}
-                to route and act, and Copilot to make approvals intelligent. The
-                results are not just faster processes , it&rsquo;s processes
-                that now run entirely in the background, freeing you to focus on
-                other tasks.
+                We identify these repetitive tasks and build practical
+                automation around the way your business already works. Sometimes
+                just an hour of development is enough to eliminate a task that
+                would otherwise consume thousands of hours over the years. The
+                added benefit is consistency: automated processes follow the
+                same steps every time, reducing human error, missed details and
+                the need to double-check work. Your team gets more time to focus
+                on the work that actually needs them.
               </p>
             </div>
 

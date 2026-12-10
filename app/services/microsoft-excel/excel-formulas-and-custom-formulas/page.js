@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 
-import FormulasHero from "./(components)/FormulasHero";
+// New 3D hero (server copy + lazy three.js scene)
+import ExcelFormulasHero from "./(components)/ExcelFormulasHero";
 import FormulasIntro from "./(components)/FormulasIntro";
 
 const FormulasDark = dynamic(() => import("./(components)/FormulasDark"));
@@ -28,7 +29,7 @@ const SITE_URL = "https://www.officeexperts.com.au";
 const PAGE_URL = `${SITE_URL}/services/microsoft-excel/excel-formulas-and-custom-formulas`;
 const PAGE_NAME = "Excel Formula Help & Custom Functions";
 const DATE_PUBLISHED = "2018-08-31T22:15:28+00:00";
-const DATE_MODIFIED = "2026-12-05T00:00:00+11:00";
+const DATE_MODIFIED = "2026-12-09T00:00:00+11:00";
 
 // One featured case study panel, then three cards in RelatedLinks.
 const FEATURED_CASE_STUDY_SLUG = "food-manufacturer-excel-costing-workbook";
@@ -68,7 +69,7 @@ const schema = {
       datePublished: DATE_PUBLISHED,
       dateModified: DATE_MODIFIED,
       description:
-        "Get expert help with complex Excel formulas and custom formula solutions. Our specialists simplify calculations, improve workbook performance, and implement unique business logic. Remote or onsite support available across Australia.",
+        "Get expert help with complex Excel formulas and custom formula development. Our specialists fix broken formulas, simplify calculations, improve workbook performance and build custom functions with LAMBDA or VBA. Remote or onsite support available across Australia.",
       inLanguage: "en-AU",
       potentialAction: [
         {
@@ -112,7 +113,7 @@ const schema = {
       "@id": `${PAGE_URL}#service`,
       name: "Excel Formulas and Custom Formula Development",
       description:
-        "Professional Excel formula writing, troubleshooting, and custom formula development. Services include VLOOKUP/XLOOKUP, INDEX/MATCH, SUMIF/SUMPRODUCT, array formulas, and fully bespoke UDF development to extend Excel’s native functionality.",
+        "Professional Excel formula writing, troubleshooting, and custom formula development. Services include VLOOKUP/XLOOKUP, INDEX/MATCH, SUMIFS/SUMPRODUCT, dynamic array formulas, LAMBDA functions and fully bespoke VBA UDF development to extend Excel’s native functionality.",
       url: PAGE_URL,
       serviceType: "Excel Consulting",
       provider: { "@id": `${SITE_URL}#organization` },
@@ -166,9 +167,18 @@ const schema = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Array formulas",
+              name: "Dynamic array formulas",
               description:
-                "Array formulas that handle large calculations in a single, auditable place.",
+                "Dynamic array formulas that spill results and handle large calculations in a single, auditable place.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "LAMBDA custom functions",
+              description:
+                "Named, reusable functions built with LAMBDA, so a business rule is written and tested once.",
             },
           },
           {
@@ -194,7 +204,7 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <FormulasHero />
+      <ExcelFormulasHero />
       <FormulasIntro />
       <FormulasDark />
       <FormulasCaseStudy study={featuredCaseStudy} />

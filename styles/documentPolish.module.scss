@@ -1,0 +1,146 @@
+// styles/documentPolish.module.scss
+// Document polishing on an $accent background with light text. The
+// before-and-after illustration sits on the left on desktop and above the
+// copy when stacked.
+
+@use "globals" as *;
+
+.section {
+  padding: 7rem $gutter;
+  background: $accent;
+
+  @include mobile {
+    padding: 4.5rem $mobGutter;
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4rem;
+  max-width: $container;
+  margin-inline: auto;
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+// Illustration colours, mapped from the SVG's data-tone attributes
+.art {
+  width: 100%;
+  height: auto;
+
+  [data-tone="paper"],
+  [data-tone="beforePill"],
+  [data-tone="afterPill"] {
+    fill: $white;
+  }
+
+  [data-tone="shadow"] {
+    fill: $accent-dark;
+  }
+
+  [data-tone="line"] {
+    fill: $line-strong;
+  }
+
+  [data-tone="muted"] {
+    fill: $text-muted;
+  }
+
+  [data-tone="ink"],
+  [data-tone="afterText"] {
+    fill: $accent;
+  }
+
+  [data-tone="error"],
+  [data-tone="beforeText"] {
+    fill: $error;
+  }
+
+  [data-tone="crooked"] {
+    fill: none;
+    stroke: $text-muted;
+  }
+
+  [data-tone="neat"] {
+    fill: none;
+    stroke: $line-strong;
+  }
+
+  [data-tone="divider"] {
+    stroke: $ink;
+  }
+
+  [data-tone="handle"] {
+    fill: $ink;
+  }
+
+  [data-tone="handleIcon"] {
+    fill: none;
+    stroke: $white;
+  }
+
+  @include belowDesktop {
+    max-width: 30rem;
+    justify-self: center;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.eyebrow {
+  @include eyebrow-on-dark;
+}
+
+.title {
+  @include heading-section-on-dark($white-75);
+}
+
+.accent {
+  color: $white;
+}
+
+.text {
+  @include body-text($white-88);
+}
+
+.fixes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.45rem 0.9rem;
+    background: $white-12;
+    border-radius: $radius-pill;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: $white;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.cta {
+  background: $white;
+  color: $accent;
+}
+
+.link {
+  @include arrow-link($white);
+}

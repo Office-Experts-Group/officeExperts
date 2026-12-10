@@ -1,0 +1,326 @@
+// styles/bpaHero.module.scss
+// Business process automation hero: dark keynote stage, copy on the left and
+// the three.js scene on the right; stacked (H1, stage, captions, controls,
+// CTAs) below 1025px. The --bp-* properties hand the theme tokens to the
+// canvas and shaders, so the scene never hard-codes a colour.
+@use "./globals" as *;
+
+.hero {
+  --bp-bg: #{$dark-bg};
+  --bp-mid: #{$dark-mid};
+  --bp-surface: #{$dark-surface};
+  --bp-accent: #{$accent};
+  --bp-accent-dark: #{$accent-dark};
+  --bp-glow: #{$accent-on-dark};
+  --bp-error: #{$error};
+  --bp-white: #{$white};
+  --bp-w88: #{$white-88};
+  --bp-w75: #{$white-75};
+  --bp-w65: #{$white-65};
+  --bp-w55: #{$white-55};
+  --bp-w35: #{$white-35};
+  --bp-w18: #{$white-18};
+  --bp-w12: #{$white-12};
+  --bp-w08: #{$white-08};
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  // Empty first and last rows centre the copy against the stage
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  grid-template-areas:
+    ". stage"
+    "intro stage"
+    "captions stage"
+    "controls stage"
+    "actions stage"
+    ". stage";
+  column-gap: 3rem;
+  width: 100vw;
+  background: $dark-bg;
+  color: $white;
+  @include heroPadding;
+
+  // Scrim: keeps the copy readable where the canvas runs behind it
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, $dark-bg 0%, rgba($dark-bg, 0.85) 30%, rgba($dark-bg, 0) 52%);
+  }
+
+  // Everything except the canvas sits above the scrim
+  > :not(.canvas) {
+    position: relative;
+    z-index: 2;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "intro"
+      "stage"
+      "captions"
+      "controls"
+      "actions";
+
+    &::before {
+      background: linear-gradient(180deg, $dark-bg 0, rgba($dark-bg, 0) 10rem);
+    }
+  }
+
+  @include mobile {
+    grid-template-areas:
+      "intro"
+      "stage"
+      "captions"
+      "actions";
+    padding: 7.5rem 1.25rem 4rem;
+  }
+}
+
+// ── Copy ────────────────────────────────────────────────────────────────────
+.intro {
+  grid-area: intro;
+  display: grid;
+  gap: 1.1rem;
+  max-width: 36rem;
+}
+
+.eyebrow {
+  @include eyebrow-on-dark;
+}
+
+.title {
+  @include heading-main($white);
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.lede {
+  max-width: 34rem;
+  @include lede($white-75);
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// Captions stack in one grid cell so the height never jumps
+.captions {
+  grid-area: captions;
+  display: grid;
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  padding: 0;
+  list-style: none;
+
+  @include belowDesktop {
+    margin-top: 1.5rem;
+  }
+}
+
+.caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  // The outgoing caption fades first, so two never overlap
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+  @include body-text($white-75);
+
+  a {
+    color: $accent-on-dark;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+@for $i from 0 through 4 {
+  .hero[data-beat="#{$i}"] .caption[data-i="#{$i}"] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.4s ease 0.3s,
+      visibility 0s;
+  }
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+.steps {
+  grid-area: controls;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1.75rem 3.75rem 0 0; // room for the pause button on the right
+  padding: 0;
+  list-style: none;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.step {
+  display: grid;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 44px;
+  align-content: end;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $white-55;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &[aria-current="step"] {
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent-on-dark;
+    outline-offset: 4px;
+  }
+}
+
+.track {
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  background: $white-18;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: $accent-on-dark;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pause {
+  grid-area: controls;
+  justify-self: end;
+  align-self: end;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid $white-12;
+  border-radius: 50%;
+  background: $white-08;
+  color: $white;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $accent-on-dark;
+    outline-offset: 3px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  // Phones: sits at the right-hand end of the CTA row
+  @include mobile {
+    grid-area: actions;
+    align-self: center;
+  }
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+  margin-top: 2rem;
+
+  @include mobile {
+    margin-top: 1.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+.link {
+  @include arrow-link($accent-on-dark);
+}
+
+// ── Stage and canvas ────────────────────────────────────────────────────────
+// The canvas covers the whole section; the stage is the box the camera
+// frames. The fallback grid shows until the scene is ready (or forever if
+// WebGL is unavailable).
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.hero[data-ready="true"] .canvas {
+  opacity: 1;
+}
+
+.stage {
+  grid-area: stage;
+  align-self: center;
+  height: clamp(32rem, 70vh, 46rem);
+  margin-right: calc(-1 * #{$gutter});
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 60% 45%, rgba($accent-on-dark, 0.12), transparent 60%),
+      linear-gradient($white-08 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, $white-08 1px, transparent 1px) 0 0 / 48px 48px;
+    transition: opacity 0.8s ease;
+  }
+
+  @include belowDesktop {
+    height: clamp(20rem, 64vw, 34rem);
+    margin: 2rem 0 0;
+  }
+
+  @include mobile {
+    height: clamp(16.5rem, 76vw, 26rem);
+    margin-top: 1.5rem;
+  }
+}
+
+.hero[data-ready="true"] .stage::before {
+  opacity: 0;
+}
+
+// Optional "Watch a demo" slot under the stage
+.demo {
+  grid-area: stage;
+  align-self: end;
+  justify-self: end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .canvas,
+  .stage::before {
+    transition: none;
+  }
+}

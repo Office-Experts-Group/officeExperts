@@ -2,7 +2,8 @@
 import React from "react";
 import dynamic from "next/dynamic";
 
-import RebrandingIntro from "./(components)/RebrandingIntro";
+// Animated three.js hero (replaces RebrandingIntro, which stays in place until the new hero is approved)
+import DocumentRebrandingHero from "./(components)/DocumentRebrandingHero";
 import RebrandingWhat from "./(components)/RebrandingWhat";
 
 // Everything below the first segment loads with next/dynamic
@@ -165,7 +166,7 @@ const page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <RebrandingIntro />
+      <DocumentRebrandingHero />
       <RebrandingWhat />
       <RebrandingWhy />
       <RebrandingWho />

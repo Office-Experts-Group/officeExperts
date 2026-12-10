@@ -1,0 +1,309 @@
+// styles/customDevHero.module.scss
+// Custom development hero: dark keynote stage with the copy on the left and
+// the 3D stage on the right. Stacks to H1, stage, captions, CTAs below desktop.
+@use "./globals" as *;
+
+.hero {
+  // Palette handed to the canvas (read by createCustomDevScene)
+  --cd-bg: #{$dark-bg};
+  --cd-surface: #{$dark-surface};
+  --cd-mid: #{$dark-mid};
+  --cd-accent: #{$accent};
+  --cd-accent-dark: #{$accent-dark};
+  --cd-accent-on-dark: #{$accent-on-dark};
+  --cd-error: #{$error};
+  --cd-white: #{$white};
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr repeat(4, auto) 1fr;
+  grid-template-areas:
+    ". stage"
+    "intro stage"
+    "captions stage"
+    "controls stage"
+    "actions stage"
+    ". stage";
+  column-gap: 3rem;
+  overflow: hidden;
+  background: $dark-bg;
+  color: $white;
+  @include heroPadding;
+
+  // Scrim keeps the copy readable over the canvas
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, $dark-bg 0%, rgba($dark-bg, 0.85) 30%, rgba($dark-bg, 0) 50%);
+    pointer-events: none;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "intro" "stage" "captions" "controls" "actions";
+
+    &::before {
+      background: linear-gradient(180deg, $dark-bg 0, rgba($dark-bg, 0) 8rem);
+    }
+  }
+
+  @include mobile {
+    grid-template-areas: "intro" "stage" "captions" "actions";
+    padding: 7.5rem 1.25rem 4rem;
+  }
+}
+
+// Copy and controls sit above the canvas and scrim
+.intro,
+.captions,
+.steps,
+.pause,
+.actions,
+.demo {
+  position: relative;
+  z-index: 2;
+}
+
+// ── Canvas and stage ────────────────────────────────────────────────────────
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  height: clamp(32rem, 70vh, 46rem);
+  margin-right: calc(-1 * #{$gutter});
+
+  // Fallback stage until (or unless) the 3D is ready
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 45%, rgba($accent-on-dark, 0.12), transparent 60%),
+      linear-gradient($white-08 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, $white-08 1px, transparent 1px) 0 0 / 48px 48px;
+    transition: opacity 0.6s ease;
+  }
+
+  @include belowDesktop {
+    height: clamp(20rem, 64vw, 34rem);
+    margin: 2rem 0 0;
+  }
+
+  @include mobile {
+    height: clamp(16.5rem, 76vw, 26rem);
+    margin-top: 1.5rem;
+  }
+}
+
+.hero[data-ready="true"] {
+  .canvas {
+    opacity: 1;
+  }
+
+  .stage::before {
+    opacity: 0;
+  }
+}
+
+.demo {
+  grid-area: stage;
+  align-self: end;
+  justify-self: center;
+}
+
+// ── Copy ────────────────────────────────────────────────────────────────────
+.intro {
+  grid-area: intro;
+}
+
+.eyebrow {
+  @include eyebrow-on-dark;
+}
+
+.title {
+  margin: 0.75rem 0 1.25rem;
+  @include heading-main($white);
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.lede {
+  max-width: 34rem;
+  @include lede($white-65);
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// Captions stack in one cell so the height never jumps
+.captions {
+  grid-area: captions;
+  display: grid;
+  max-width: 34rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include mobile {
+    margin-top: 1.5rem;
+  }
+}
+
+.caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+  @include body-text($white-75);
+
+  a {
+    color: $accent-on-dark;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+// The outgoing caption fades first, so two never overlap
+@for $i from 0 through 4 {
+  .hero[data-beat="#{$i}"] .caption[data-i="#{$i}"] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.4s ease 0.3s,
+      visibility 0s linear 0.3s;
+  }
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+.steps {
+  grid-area: controls;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: calc(100% - 3.75rem);
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.stepButton {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0 0;
+  background: none;
+  border: 0;
+  color: $white-55;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &[aria-current="step"] {
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+}
+
+.track {
+  display: block;
+  height: 2px;
+  background: $white-18;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: $accent-on-dark;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pause {
+  grid-area: controls;
+  justify-self: end;
+  align-self: end;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: $white-08;
+  border: 1px solid $white-18;
+  border-radius: 50%;
+  color: $white;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+
+  // On phones it joins the CTA row at the right-hand end
+  @include mobile {
+    grid-area: actions;
+    align-self: center;
+  }
+}
+
+// ── CTAs ────────────────────────────────────────────────────────────────────
+.actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+
+  @include mobile {
+    margin-top: 1.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+.link {
+  @include arrow-link($accent-on-dark);
+}
+
+// ── Reduced motion: no transitions at all ───────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .canvas,
+  .caption,
+  .stage::before {
+    transition: none;
+  }
+}

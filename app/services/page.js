@@ -2,6 +2,8 @@
 import React from "react";
 import dynamic from "next/dynamic";
 
+// Above the fold: animated hero (server copy plus a lazy 3D client half)
+import ServicesHero from "./(components)/ServicesHero";
 import GroupIntro from "./(components)/GroupIntro";
 // Small helper that builds the schema.org ItemList entries
 import { toListItems } from "./servicesHelpers";
@@ -108,6 +110,7 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
+      <ServicesHero />
       <GroupIntro />
       <AiAutomationSection />
       <PowerPlatformSection />

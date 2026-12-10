@@ -1,0 +1,364 @@
+// styles/issueList.module.scss
+// Browser-style tabs and expandable issue cards for the template checker
+// (app/services/microsoft-word/template-health-check/(components)/IssueList.jsx)
+
+@use "globals" as *;
+
+$tab-curve: 0.9rem;
+
+%focusRing {
+  &:focus-visible {
+    outline: 3px solid $accent-dark;
+    outline-offset: -3px;
+  }
+}
+
+// ── Tabs ──
+
+.wrap {
+  min-width: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.3rem;
+  // Clear the panel's rounded corner plus the selected tab's curve
+  padding-inline: calc(#{$radius} + #{$tab-curve});
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  @include mobile {
+    padding-inline: $radius;
+  }
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.15rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $text-secondary;
+  background: $line;
+  border: 0;
+  border-radius: $tab-curve $tab-curve 0 0;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    color: $text-primary;
+    background: $line-strong;
+  }
+
+  // The selected tab joins the panel, with inverted curves either side
+  &[aria-selected="true"] {
+    color: $text-primary;
+    background: $white;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: $tab-curve;
+      height: $tab-curve;
+    }
+
+    &::before {
+      left: -$tab-curve;
+      background: radial-gradient(circle at 0 0, transparent $tab-curve, $white $tab-curve);
+    }
+
+    &::after {
+      right: -$tab-curve;
+      background: radial-gradient(circle at 100% 0, transparent $tab-curve, $white $tab-curve);
+    }
+
+    .count {
+      background: $grayBGC;
+    }
+  }
+
+  &[data-severity="critical"] .count {
+    color: $error;
+  }
+
+  @extend %focusRing;
+
+  @include mobile {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}
+
+.count {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.75rem;
+  color: $text-secondary;
+  text-align: center;
+  background: $white;
+  border-radius: $radius-pill;
+}
+
+.panel {
+  padding: 1.25rem 2rem 2rem;
+  background: $white;
+  border-radius: $radius;
+  box-shadow: $shadow-panel;
+
+  @include mobile {
+    padding: 1rem 1rem 1.5rem;
+  }
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem 1rem;
+  background: $accent-tint;
+  border-radius: 0.75rem;
+  @include small-text($text-primary);
+}
+
+.clear {
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: $accent;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+// ── Issue cards ──
+
+.list {
+  list-style: none;
+
+  li + li {
+    border-top: 1px solid $line;
+  }
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1.1rem 0.5rem;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 0.75rem;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // Chevron that flips when the card opens
+  &::after {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    margin: 0 0.4rem 0.25rem;
+    border-right: 2px solid $text-muted;
+    border-bottom: 2px solid $text-muted;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  &:hover .issueTitle {
+    color: $accent;
+  }
+
+  @extend %focusRing;
+
+  @include belowDesktop {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+
+    .meta {
+      grid-row: 2;
+      grid-column: 2;
+    }
+
+    &::after {
+      grid-row: 1;
+      grid-column: 3;
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 1rem 0.25rem;
+
+    .chip {
+      justify-self: start;
+    }
+
+    .issueTitle,
+    .meta {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    &::after {
+      grid-column: 2;
+    }
+  }
+}
+
+.issue[open] .summary::after {
+  transform: rotate(-135deg);
+}
+
+.chip {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: $radius-pill;
+
+  &[data-severity="critical"] {
+    color: $error;
+    background: $error-bg;
+  }
+  &[data-severity="warning"] {
+    color: $accent-dark;
+    background: $accent-tint;
+  }
+  &[data-severity="tip"] {
+    color: $text-secondary;
+    background: $grayBGC;
+  }
+}
+
+.issueTitle {
+  font-weight: 700;
+  line-height: 1.4;
+  color: $text-primary;
+  transition: color 0.2s ease;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  color: $text-muted;
+}
+
+.cost {
+  font-weight: 700;
+  color: $text-secondary;
+  white-space: nowrap;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  padding: 0.25rem 0.5rem 1.75rem;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.25rem 0.25rem 1.5rem;
+  }
+}
+
+.block p {
+  @include body-text;
+}
+
+.block p.blockTitle {
+  margin-bottom: 0.3rem;
+  @include label($text-secondary);
+}
+
+// Examples and the help note span both columns
+.body > .block:nth-child(n + 3),
+.help {
+  grid-column: 1 / -1;
+}
+
+.examples {
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.8rem;
+    overflow-wrap: anywhere;
+    background: $light-bg;
+    border-radius: 0.6rem;
+    @include small-text($text-primary);
+  }
+
+  li.more {
+    background: none;
+    color: $text-muted;
+  }
+}
+
+.swatch {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  box-shadow: inset 0 0 0 1px $border-strong;
+}
+
+.help {
+  padding: 0.9rem 1rem;
+  background: $accent-tint;
+  border-radius: 0.75rem;
+  @include small-text($text-primary);
+
+  strong {
+    color: $accent-dark;
+  }
+}
+
+// ── Passed checks and empty state ──
+
+.passed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.6rem 1.5rem;
+  padding: 1rem 0.5rem;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+    @include small-text($text-primary);
+
+    &::before {
+      content: "✓";
+      font-weight: 700;
+      color: $success;
+    }
+  }
+}
+
+.empty {
+  padding: 2.5rem 0;
+  text-align: center;
+  @include body-text;
+}

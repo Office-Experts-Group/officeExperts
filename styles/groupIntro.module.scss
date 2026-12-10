@@ -3,7 +3,11 @@
 
 .section {
   background: $white;
-  @include heroPaddingWhite;
+  padding: 7rem $gutter;
+
+  @include phone {
+    padding: 4rem $gutter;
+  }
 }
 
 .lightHeroBlock {

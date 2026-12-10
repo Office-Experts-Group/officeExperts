@@ -2,8 +2,8 @@
 import React from "react";
 import dynamic from "next/dynamic";
 
-// Static import — above the fold (holds the H1)
-import AzureIntro from "./(components)/AzureIntro";
+// Static import — above the fold (holds the H1). Animated three.js hero; three.js itself loads lazily after idle.
+import AzureCloudHero from "./(components)/AzureCloudHero";
 
 // Dynamically imported — below the fold. dynamic() keeps SSR on by default, so crawlers still get the full HTML.
 const AccessOnAzure = dynamic(() => import("./(components)/AccessOnAzure"));
@@ -14,7 +14,6 @@ const AzureIntegratedSolutions = dynamic(
   () => import("./(components)/AzureIntegratedSolutions"),
 );
 const AzureSharePoint = dynamic(() => import("./(components)/AzureSharePoint"));
-const ExpertsAwait = dynamic(() => import("@/components/ExpertsAwait"));
 const AzureProcess = dynamic(() => import("./(components)/AzureProcess"));
 const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 const Contact = dynamic(() => import("@/components/Contact"));
@@ -36,7 +35,7 @@ const PAGE_DESCRIPTION =
 const SITE_URL = "https://www.officeexperts.com.au";
 
 const DATE_PUBLISHED = "2024-10-26T00:00:00+11:00";
-const DATE_MODIFIED = "2026-11-11T00:00:00+11:00";
+const DATE_MODIFIED = "2026-12-08T00:00:00+11:00";
 
 const schema = {
   "@context": "https://schema.org",
@@ -164,13 +163,11 @@ const Page = () => {
       />
 
       <main>
-        <AzureIntro />
+        <AzureCloudHero />
         <AccessOnAzure />
         <AzureDesktopApps />
         <AzureIntegratedSolutions />
         <AzureSharePoint />
-        <ExpertsAwait />
-        <AzureProcess />
         <RelatedLinks
           theme="dark"
           eyebrow="Case Studies"
@@ -201,6 +198,7 @@ const Page = () => {
             },
           ]}
         />
+        <AzureProcess />
         <Contact />
       </main>
     </>

@@ -1,0 +1,154 @@
+// styles/signsChecklist.module.scss
+// Tickable warning signs on the dark section. Each sign is a card that turns
+// accent when ticked; the summary below changes with the count.
+
+@use "globals" as *;
+
+.checklist {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 1rem;
+  @include label($white-55);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+
+  // The ninth sign takes the full row so the grid ends evenly
+  li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  height: 100%;
+  padding: 1rem 1.15rem;
+  background: $dark-surface;
+  border-radius: $radius;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: $dark-mid;
+  }
+
+  &:has(.input:focus-visible) {
+    outline: 2px solid $white;
+    outline-offset: 2px;
+  }
+
+  &:has(.input:checked) {
+    background: $accent;
+
+    .box {
+      background: $white;
+      color: $accent;
+    }
+
+    .text {
+      color: $white;
+    }
+  }
+}
+
+.input {
+  @include visually-hidden;
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: $white-12;
+  border-radius: 0.4rem;
+  color: transparent;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+
+.text {
+  @include small-text($white-75);
+}
+
+.result {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  background: $dark-mid;
+  border-radius: $radius;
+  transition: background-color 0.3s ease;
+
+  &[data-level="high"] {
+    background: $accent;
+
+    .tally,
+    .link {
+      color: $white;
+    }
+
+    .body {
+      color: $white-88;
+    }
+  }
+}
+
+.tally {
+  margin-bottom: 0.5rem;
+  @include label($accent-on-dark);
+}
+
+.verdict {
+  margin-bottom: 0.4rem;
+  @include card-title(lg, $white);
+}
+
+.body {
+  @include small-text($white-75);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.link {
+  @include arrow-link($accent-on-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .box,
+  .result {
+    transition: none;
+  }
+}

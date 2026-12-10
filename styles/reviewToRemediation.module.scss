@@ -1,0 +1,219 @@
+// styles/reviewToRemediation.module.scss
+// Four numbered steps on a white section. A track runs through the numbers:
+// across the top on desktop, down the left on tablet and phone.
+
+@use "globals" as *;
+
+.section {
+  padding: 7rem $gutter;
+  background: $white;
+
+  @include mobile {
+    padding: 4.5rem $mobGutter;
+  }
+}
+
+.header {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  max-width: 46rem;
+  margin: 0 auto 4rem;
+  text-align: center;
+
+  @include mobile {
+    margin-bottom: 2.5rem;
+  }
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.title {
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.intro {
+  @include body-text;
+  @include inline-link;
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: $container;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+
+  // The track joining the step numbers, ending at the centre of the last one
+  // (one column width, less half a number, in from the right)
+  &::before {
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    right: calc((100% - 3.75rem) / 4 - 1.25rem);
+    height: 2px;
+    background: $line-strong;
+  }
+
+  @include belowDesktop {
+    grid-template-columns: 1fr;
+
+    &::before {
+      top: 1.25rem;
+      bottom: 1.25rem;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+  }
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1.25rem;
+
+  @include belowDesktop {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 1rem;
+  }
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: $accent;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: $white;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  background: $light-bg;
+  border-radius: $radius;
+}
+
+.art {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.5rem;
+  background: $grayBGC;
+  border-radius: 1rem;
+
+  [data-tone="paper"] {
+    fill: $white;
+    stroke: $line;
+  }
+
+  [data-tone="line"] {
+    fill: $line-strong;
+  }
+
+  [data-tone="ink"] {
+    fill: $accent;
+  }
+
+  [data-tone="soft"] {
+    fill: $accent-tint;
+  }
+
+  [data-tone="error"] {
+    fill: $error;
+  }
+
+  [data-tone="errorLine"] {
+    stroke: $error;
+  }
+
+  [data-tone="inkStroke"],
+  [data-tone="guide"] {
+    fill: none;
+    stroke: $accent;
+  }
+
+  [data-tone="lens"] {
+    fill: $accent-tint;
+    stroke: $accent;
+  }
+
+  [data-tone="dashed"] {
+    fill: none;
+    stroke: $text-muted;
+  }
+
+  @include belowDesktop {
+    max-width: 22rem;
+  }
+}
+
+.stepTitle {
+  @include card-title;
+}
+
+.stepText {
+  @include small-text;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.3rem 0.75rem;
+    background: $accent-tint;
+    border-radius: $radius-pill;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $accent;
+  }
+
+  li + li {
+    background: $grayBGC;
+    color: $text-secondary;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+    @include small-text($text-primary);
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 0.4rem;
+      height: 0.4rem;
+      margin-top: 0.65rem;
+      background: $accent;
+      border-radius: 50%;
+    }
+  }
+}

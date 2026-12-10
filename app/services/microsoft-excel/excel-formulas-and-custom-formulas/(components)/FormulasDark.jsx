@@ -38,7 +38,8 @@ const FormulasDark = () => {
       <div className={styles.inner}>
         <div className={styles.top}>
           <h2 id="frm-overview-heading" className={styles.heading}>
-            VBA Solutions, <span className={styles.accent}>done properly.</span>
+            Custom formula development,{" "}
+            <span className={styles.accent}>done properly.</span>
           </h2>
 
           <div className={styles.body}>

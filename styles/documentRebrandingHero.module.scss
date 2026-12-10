@@ -1,0 +1,321 @@
+// styles/documentRebrandingHero.module.scss
+// Document Rebranding hero: copy on the left and the 3D stage on the right on
+// desktop, stacked (H1, stage, captions, controls, CTAs) below 1025 px.
+// Colours reach the canvas through the --dr-* custom properties below.
+
+@use "globals" as *;
+
+.hero {
+  // Palette read by the three.js scene (tokens only)
+  --dr-bg: #{$dark-bg};
+  --dr-mid: #{$dark-mid};
+  --dr-glow: #{$accent-on-dark};
+  --dr-accent: #{$accent};
+  --dr-accent-dark: #{$accent-dark};
+  --dr-accent-on-dark: #{$accent-on-dark};
+  --dr-white: #{$white};
+  --dr-white-12: #{$white-12};
+  --dr-white-18: #{$white-18};
+  --dr-ink: #{$text-primary};
+  --dr-text-secondary: #{$text-secondary};
+  --dr-muted: #{$text-muted};
+  --dr-line: #{$line};
+  --dr-line-strong: #{$line-strong};
+  --dr-grey: #{$grayText};
+  --dr-error: #{$error};
+  --dr-replace: #{$replace-x};
+  --dr-success: #{$success};
+  --dr-shadow: #{rgba($black, 0.7)};
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100vw;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  grid-template-areas:
+    ". stage"
+    "intro stage"
+    "captions stage"
+    "controls stage"
+    "actions stage"
+    ". stage";
+  column-gap: 3rem;
+  background: $dark-bg;
+  color: $white;
+  @include heroPadding;
+
+  // Scrim keeps the copy readable over the canvas
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba($dark-bg, 0.92) 0%,
+      rgba($dark-bg, 0.7) 34%,
+      rgba($dark-bg, 0) 52%
+    );
+  }
+
+  @include belowDesktop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "intro" "stage" "captions" "controls" "actions";
+
+    &::before {
+      background: linear-gradient(180deg, rgba($dark-bg, 0.85) 0%, rgba($dark-bg, 0) 18%);
+    }
+  }
+
+  @include mobile {
+    grid-template-areas: "intro" "stage" "captions" "actions";
+    padding: 7.5rem 1.25rem 4rem;
+  }
+}
+
+// Copy sits above the scrim
+.intro,
+.captions,
+.steps,
+.actions,
+.pause,
+.demo {
+  position: relative;
+  z-index: 2;
+}
+
+.intro {
+  grid-area: intro;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow-on-dark;
+}
+
+.title {
+  @include heading-main($white);
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.lede {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  @include lede($white-75);
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// ── Canvas and stage ────────────────────────────────────────────────────────
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+
+  .hero[data-ready="true"] & {
+    opacity: 1;
+  }
+}
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  height: clamp(32rem, 70vh, 46rem);
+  margin-right: calc(-1 * #{$gutter});
+
+  // CSS fallback stage: glow plus a faint grid, faded out once the scene is ready
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba($accent-on-dark, 0.1), transparent 65%),
+      linear-gradient($white-08 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, $white-08 1px, transparent 1px) 0 0 / 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 50%, #000 40%, transparent 75%);
+    transition: opacity 0.8s ease;
+  }
+
+  .hero[data-ready="true"] &::before {
+    opacity: 0;
+  }
+
+  @include belowDesktop {
+    height: clamp(20rem, 64vw, 34rem);
+    margin: 1.5rem calc(-1 * #{$gutter}) 0;
+  }
+
+  @include mobile {
+    height: clamp(16.5rem, 76vw, 26rem);
+    margin-inline: -1.25rem;
+  }
+}
+
+.demo {
+  grid-area: stage;
+  align-self: end;
+  justify-self: center;
+}
+
+// ── Captions: stacked in one cell so the height never jumps ────────────────
+.captions {
+  grid-area: captions;
+  display: grid;
+  max-width: 32rem;
+  margin-top: 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0.35s;
+  @include body-text($white-75);
+
+  a {
+    color: $accent-on-dark;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+// The outgoing caption fades first, then the incoming one fades in
+@for $i from 0 through 2 {
+  .hero[data-beat="#{$i}"] .caption[data-i="#{$i}"] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.45s ease 0.3s,
+      visibility 0s linear 0.3s;
+  }
+}
+
+// ── Step buttons and pause ─────────────────────────────────────────────────
+.steps {
+  grid-area: controls;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 3.75rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.step {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  background: none;
+  border: 0;
+  color: $white-55;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &[aria-current="step"] {
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent-on-dark;
+    outline-offset: 2px;
+  }
+}
+
+.track {
+  display: block;
+  height: 2px;
+  background: $white-18;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: $accent-on-dark;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pause {
+  grid-area: controls;
+  justify-self: end;
+  align-self: end;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: $white-08;
+  border: 1px solid $white-12;
+  border-radius: 50%;
+  color: $white;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $accent-on-dark;
+    outline-offset: 2px;
+  }
+
+  // Moves into the CTA row on phones, at the right-hand end
+  @include mobile {
+    grid-area: actions;
+    align-self: center;
+  }
+}
+
+// ── CTAs ───────────────────────────────────────────────────────────────────
+.actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+
+  @include mobile {
+    margin-right: 3.5rem;
+  }
+}
+
+.link {
+  @include arrow-link($accent-on-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .hero[data-beat] .caption,
+  .canvas,
+  .stage::before {
+    transition: none;
+  }
+}

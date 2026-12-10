@@ -1,6 +1,9 @@
+// app/services/business-process-automation/page.js
 import React from "react";
 import dynamic from "next/dynamic";
 
+// Above the fold: the animated hero (holds the page's H1) and the intro
+import BPAHero from "./(components)/BPAHero";
 import BPAIntro from "./(components)/BPAIntro";
 
 import {
@@ -14,7 +17,7 @@ const BPADocProcessing = dynamic(
 );
 const BPAApprovals = dynamic(() => import("./(components)/BPAApprovals"));
 const BPAEmailTriage = dynamic(() => import("./(components)/BPAEmailTriage"));
-const BPAReplaces = dynamic(() => import("./(components)/BPAReplaces"));
+// const BPAReplaces = dynamic(() => import("./(components)/BPAReplaces"));
 const BPAProcess = dynamic(() => import("./(components)/BPAProcess"));
 const BPAFaq = dynamic(() => import("./(components)/BPAFaq"));
 const Contact = dynamic(() => import("@/components/Contact"));
@@ -142,6 +145,7 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
+      <BPAHero />
       <BPAIntro />
       <BPADocProcessing />
       <BPAApprovals />
@@ -185,7 +189,7 @@ const Page = () => {
           },
         ]}
       />
-      <BPAReplaces />
+      {/* <BPAReplaces /> */}
       <BPAProcess />
       <BPAFaq />
       <Contact />

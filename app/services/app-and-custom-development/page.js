@@ -3,7 +3,8 @@ import React from "react";
 import dynamic from "next/dynamic";
 
 import AppDevIntro from "./(components)/AppDevIntro";
-import AppDevHero from "./(components)/AppDevHero";
+// Animated 3D hero (replaces AppDevHero; the old files stay until approval)
+import CustomDevHero from "./(components)/CustomDevHero";
 
 import {
   generateOrganizationSchema,
@@ -121,7 +122,7 @@ const schema = {
         "@id": `${SITE_URL}#website`,
       },
       datePublished: "2026-10-12T00:00:00+00:00",
-      dateModified: "2026-10-20T00:00:00+00:00",
+      dateModified: "2026-12-08T00:00:00+00:00",
       description:
         "Custom Next.js and React apps, WordPress and CRM portals, Power Platform, Power Pages and AI integrations from Australian developers since 2000.",
       breadcrumb: {
@@ -201,7 +202,7 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <AppDevHero />
+      <CustomDevHero />
       <AppDevIntro />
       <AppDevStack />
       <AppDevPortals />

@@ -183,7 +183,11 @@ const BPAProcess = () => {
   const toggle = (i) => setOpenStep((prev) => (prev === i ? null : i));
 
   return (
-    <section className={styles.section}>
+    <section
+      className={styles.section}
+      id={"process"}
+      style={{ scrollMarginTop: "125px" }}
+    >
       {/* ══════════════════════════════
           TOP BLOCK — headline + why-us
           ══════════════════════════════ */}

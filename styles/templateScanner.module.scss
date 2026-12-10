@@ -1,0 +1,242 @@
+// styles/templateScanner.module.scss
+// Client half of the template checker on the dark hero: an accent drop zone
+// with an inset dashed target, and dark cards for the progress list and
+// errors. The results screen has its own module (scanResults.module.scss).
+
+@use "globals" as *;
+
+.scanner {
+  position: relative;
+}
+
+.srOnly {
+  @include visually-hidden;
+}
+
+// ── Drop zone ───────────────────────────────────────────────────────────────
+
+.dropzone {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 3rem 2rem;
+  background-color: $accent;
+  background-image: radial-gradient(circle at 50% 0, $white-18, transparent 60%);
+  border-radius: $radius;
+  outline: 2px dashed $white-35;
+  outline-offset: -0.85rem;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    outline-color 0.2s ease,
+    outline-offset 0.2s ease;
+
+  &:hover {
+    background-color: $accent-dark;
+    outline-color: $white-55;
+  }
+
+  // A file is being dragged over the drop zone
+  &[data-dragging="true"] {
+    background-color: $accent-dark;
+    outline-color: $white;
+    outline-offset: -0.5rem;
+  }
+
+  @include mobile {
+    padding: 2.25rem 1.5rem;
+  }
+}
+
+.icon {
+  width: 4.5rem;
+  height: auto;
+  color: $white;
+}
+
+.dropTitle {
+  @include card-title(lg, $white);
+}
+
+// Touch screens can't drag and drop, so they see the other wording
+@media (hover: hover) {
+  .touchText {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .pointerText {
+    display: none;
+  }
+}
+
+.dropHint {
+  @include small-text($white-75);
+}
+
+.input {
+  @include visually-hidden;
+}
+
+.choose {
+  margin-top: 0.5rem;
+  @include btn;
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+}
+
+.sample {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  @include arrow-link($white);
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+.privacy {
+  max-width: 24rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: $white-75;
+}
+
+// ── Progress ────────────────────────────────────────────────────────────────
+
+.progress {
+  display: grid;
+  gap: 0.5rem;
+  padding: 2.25rem 2rem;
+  background: $dark-surface;
+  border-radius: $radius;
+}
+
+.progressLabel {
+  @include label($accent-on-dark);
+}
+
+.progressFile {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  @include card-title(lg, $white);
+}
+
+.steps {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: color 0.2s ease;
+  @include small-text($white-35);
+
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    background: $white-08;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+  }
+
+  &[data-state="active"] {
+    color: $white;
+
+    &::before {
+      background: $white;
+      animation: stepPulse 0.9s ease-in-out infinite;
+    }
+  }
+
+  &[data-state="done"] {
+    color: $white-75;
+
+    &::before {
+      background: $accent-on-dark;
+    }
+  }
+}
+
+@keyframes stepPulse {
+  50% {
+    opacity: 0.4;
+    transform: scale(0.6);
+  }
+}
+
+// ── Error ───────────────────────────────────────────────────────────────────
+
+.error {
+  display: grid;
+  gap: 1rem;
+  padding: 2.25rem 2rem;
+  background: $dark-surface;
+  border-radius: $radius;
+}
+
+.errorTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  @include card-title(lg, $white);
+
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: $error;
+    border-radius: 50%;
+  }
+}
+
+.errorText {
+  @include small-text($white-75);
+}
+
+.errorActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 0.5rem;
+
+  .choose {
+    margin-top: 0;
+  }
+
+  .sample {
+    color: $accent-on-dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropzone,
+  .step,
+  .step::before {
+    transition: none;
+  }
+
+  .step[data-state="active"]::before {
+    animation: none;
+  }
+}

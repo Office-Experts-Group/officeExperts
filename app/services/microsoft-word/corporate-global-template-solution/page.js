@@ -1,7 +1,10 @@
+// app/services/microsoft-word/corporate-global-template-solution/page.js
 import React from "react";
 import dynamic from "next/dynamic";
 
-import PageSegmentMain from "./(components)/PageSegmentMain";
+// Animated 3D hero (server copy + lazy client scene). Replaces PageSegmentMain,
+// which stays in (components) until the new hero is approved.
+import GlobalTemplateHero from "./(components)/GlobalTemplateHero";
 
 const IFrame = dynamic(() => import("../(wordComponents)/IFrame"));
 const Contact = dynamic(() => import("@/components/Contact"));
@@ -54,6 +57,17 @@ const caseStudies = [
     image: "/case-studies/theme-swap-sample.webp",
     imageAlt:
       "Word colour themes for each discipline of a national sporting organisation",
+  },
+  {
+    href: "/case-studies/environmental-consultancy-word-template-rebuild",
+    linkText: "Read about the full template rebuild",
+    title:
+      "Rebuilding a beautifully designed template that Word itself couldn't cope with",
+    description:
+      "The client's new Word templates looked exactly right, but hadn't been built the way Word needs to be built, which made them inefficient to use and prone to formatting errors. We rebuilt the entire suite on proper styles, headings and page structure, keeping the approved design intact.",
+    image:
+      "/case-studies/environmental-consultancy-word-template-rebuildLg.png",
+    imageAlt: "Word template suite rebuilt on proper styles and page structure",
   },
 ];
 
@@ -168,7 +182,7 @@ const Page = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Contents />
-      <PageSegmentMain />
+      <GlobalTemplateHero />
       <IFrame />
       <div style={{ marginTop: "9rem" }}>
         <BookSegment />
@@ -176,7 +190,7 @@ const Page = () => {
       <BlackSegment />
       <BoxSegment />
       <RelatedLinks
-        theme="light"
+        theme="dark"
         eyebrow="Case Studies"
         heading="Corporate and multi-brand template projects we've delivered"
         links={caseStudies}

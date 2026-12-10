@@ -2,7 +2,8 @@
 import dynamic from "next/dynamic";
 
 // Above the fold: import directly
-import AiAgentsHero from "./(components)/AiAgentsHero";
+// Animated 3D hero (replaces AiAgentsHero, which stays until approval)
+import AiAgentDevelopmentHero from "./(components)/AiAgentDevelopmentHero";
 import AiAgentsProblem from "./(components)/AiAgentsProblem";
 
 import {
@@ -107,7 +108,7 @@ const Page = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <AiAgentsHero />
+      <AiAgentDevelopmentHero />
       <AiAgentsProblem />
       <ProposalAssistantDemo />
       <AiAgentsUseCases />

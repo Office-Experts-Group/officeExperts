@@ -1,0 +1,142 @@
+"use client";
+// app/services/(components)/ServicesHeroScene.jsx
+// Client half of the services hub hero: the canvas, the stage, the step
+// buttons and the pause button. three.js loads only after the page is idle,
+// and the server-rendered copy in ServicesHero.jsx carries all the meaning.
+
+import { useEffect, useRef, useState } from "react";
+// Same module as the server half, so class names match
+import styles from "@/styles/servicesHero.module.scss";
+// Beat labels and times only (plain module, no three.js)
+import { BEATS } from "../(heroScene)/servicesTimeline";
+
+// Wait for an idle moment (Safari has no requestIdleCallback)
+const whenIdle = (fn) => {
+  if ("requestIdleCallback" in window) {
+    const id = window.requestIdleCallback(fn, { timeout: 2000 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = setTimeout(fn, 300);
+  return () => clearTimeout(id);
+};
+
+const ServicesHeroScene = ({ children }) => {
+  const canvasRef = useRef(null);
+  const stageRef = useRef(null);
+  const stepsRef = useRef(null);
+  const sceneRef = useRef(null);
+  const [playing, setPlaying] = useState(true);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const stage = stageRef.current;
+    const root = canvas.closest("section");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setReduced(reducedMotion);
+    let cancelled = false;
+
+    // Writes straight to the DOM, so React never re-renders mid-animation
+    const onBeat = (beat) => {
+      root.dataset.beat = String(beat);
+      stepsRef.current?.querySelectorAll("button").forEach((b, i) => {
+        if (i === beat) b.setAttribute("aria-current", "step");
+        else b.removeAttribute("aria-current");
+      });
+    };
+    const onProgress = (beat, fraction) => {
+      stepsRef.current?.querySelectorAll("[data-fill]").forEach((fill, i) => {
+        fill.style.transform = `scaleX(${i < beat ? 1 : i === beat ? fraction : 0})`;
+      });
+    };
+
+    const cancelIdle = whenIdle(async () => {
+      try {
+        // Lazy chunk: three.js and the scene code
+        const { createServicesScene } = await import("../(heroScene)/createServicesScene");
+        if (cancelled) return;
+        const scene = await createServicesScene({ canvas, stage, root, reducedMotion, onBeat, onProgress });
+        if (cancelled) {
+          scene.dispose();
+          return;
+        }
+        sceneRef.current = scene;
+        root.dataset.ready = "true";
+        // Exposed for visual checks (seek to a beat's still frame)
+        if (process.env.NODE_ENV !== "production") window.__servicesHero = scene;
+      } catch {
+        // No WebGL: the CSS fallback stage stays and the steps still work
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      cancelIdle();
+      sceneRef.current?.dispose();
+      sceneRef.current = null;
+    };
+  }, []);
+
+  // Step button: jump the scene, or just switch captions without WebGL
+  const goTo = (i) => {
+    const root = canvasRef.current.closest("section");
+    if (sceneRef.current) sceneRef.current.jumpTo(i);
+    else root.dataset.beat = String(i);
+  };
+
+  const togglePlay = () => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    if (scene.isPlaying()) scene.pause();
+    else scene.play();
+    setPlaying(scene.isPlaying());
+  };
+
+  return (
+    <>
+      <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+      <div ref={stageRef} className={styles.stage} />
+      {children && <div className={styles.demo}>{children}</div>}
+
+      <ol ref={stepsRef} className={styles.steps}>
+        {BEATS.map((beat, i) => (
+          <li key={beat.label}>
+            <button
+              type="button"
+              className={styles.step}
+              onClick={() => goTo(i)}
+              aria-current={i === 0 ? "step" : undefined}
+            >
+              <span className={styles.stepLabel}>{beat.label}</span>
+              <span className={styles.track}>
+                <span className={styles.fill} data-fill="" />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      {/* Nothing autoplays with reduced motion, so no pause button then */}
+      {!reduced && (
+        <button
+          type="button"
+          className={styles.pause}
+          onClick={togglePlay}
+          aria-label={playing ? "Pause animation" : "Play animation"}
+        >
+          {playing ? (
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M8 5v14M16 5v14" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M8 5l11 7-11 7z" fill="currentColor" />
+            </svg>
+          )}
+        </button>
+      )}
+    </>
+  );
+};
+
+export default ServicesHeroScene;
