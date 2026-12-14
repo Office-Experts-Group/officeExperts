@@ -38,17 +38,17 @@ const nextConfig = {
     return [
       { source: "/:path*", headers: GLOBAL_HEADERS },
       {
-        // /_next/static is excluded: proxy.js sets "noindex, nofollow" there, and two
-        // different X-Robots-Tag values on one response would conflict.
+        // Keep build assets out of the index
+        source: "/_next/static/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        // Everything else. /_next/static is excluded so it never gets two
+        // different X-Robots-Tag values.
         // noimageindex is intentional (keeps site images out of Google Images).
         source: "/((?!_next/static).*)",
         headers: [
           { key: "X-Robots-Tag", value: "index, follow, noimageindex" },
-          // Keep build assets out of the index (moved from proxy.js)
-          {
-            source: "/_next/static/:path*",
-            headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-          },
         ],
       },
     ];
