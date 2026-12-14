@@ -33,11 +33,19 @@ const HeroScene = ({ steps }) => {
   const [playing, setPlaying] = useState(true);
 
   useEffect(() => {
+    // TEMPORARY speed test: remove after diagnosing
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("noscene")) return; // never loads three.js
+
+    // Then, where the scene is created, force a single still frame with ?still
+    // reducedMotion: reducedMotion || params.has("still")
     const canvas = canvasRef.current;
     const section = canvas?.closest("section");
     if (!canvas || !section) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let cancelled = false;
     let beat = 0;
 
@@ -55,7 +63,8 @@ const HeroScene = ({ steps }) => {
     };
 
     const cancelIdle = whenIdle(async () => {
-      const { createHeroScene } = await import("@/utils/heroScene/createHeroScene");
+      const { createHeroScene } =
+        await import("@/utils/heroScene/createHeroScene");
       if (cancelled) return;
       const scene = await createHeroScene({
         canvas,
