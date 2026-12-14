@@ -49,6 +49,12 @@
   }
 }
 
+.animate-wrapper {
+  @include belowDesktop {
+    display: none;
+  }
+}
+
 .pageSegmentGrid {
   scroll-margin-top: 100px;
   padding: 0 10vw 2rem 10vw;

@@ -8,6 +8,7 @@
 // first response, so they are indexable and readable without JavaScript.
 // HeroScene (client) only sets data-beat on this section to show the caption
 // that matches the animation, and renders the canvas and its controls.
+// On phones HomeHeroMobile replaces the 3D, and CSS rotates the captions.
 
 // next/link for internal page links; "#contact" stays a plain <a> (in-page anchor)
 import Link from "next/link";
@@ -17,6 +18,9 @@ import styles from "@/styles/homeHero.module.scss";
 
 // Client: canvas, stage box, step buttons and the pause button
 import HeroScene from "./HeroScene";
+// Phone version of the illustration (CSS only), and the classes that switch to it
+import HomeHeroMobile from "./HomeHeroMobile";
+import mobileStyles from "@/styles/homeHeroMobile.module.scss";
 import { ArrowIcon } from "../(svgs)/HeroIcons";
 
 const HomeHero = () => {
@@ -67,15 +71,23 @@ const HomeHero = () => {
 
       {/* All captions stay in the HTML; CSS shows the one matching data-beat */}
       <ol className={styles.captions}>
-        {captions.map((caption) => (
-          <li key={caption.step} className={styles.caption}>
+        {captions.map((caption, index) => (
+          <li
+            key={caption.step}
+            className={`${styles.caption} ${mobileStyles.caption}`}
+            style={{ "--i": index }}
+          >
             <span className={styles.captionLabel}>{caption.label}</span>
             <span className={styles.captionText}>{caption.text}</span>
           </li>
         ))}
       </ol>
 
-      <HeroScene steps={captions.map((caption) => caption.step)} />
+      <div className={mobileStyles.desktopOnly}>
+        <HeroScene steps={captions.map((caption) => caption.step)} />
+      </div>
+
+      <HomeHeroMobile />
 
       <div className={styles.actions}>
         <a href="#contact" className="btn">

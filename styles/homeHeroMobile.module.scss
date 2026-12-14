@@ -1,0 +1,632 @@
+// styles/homeHeroMobile.module.scss
+// Phone-only hero illustration: a CSS 3D stage. A tilted platform sits inside a
+// perspective box; cards stand up on it by undoing the platform's tilt.
+// Only transform and opacity are animated, so the browser runs it all on the
+// compositor (no layout or paint work while it plays).
+@use "sass:list";
+@use "./globals" as *;
+
+$beat: 5s; // one caption per beat
+$loop: $beat * 5; // five beats
+$offset: -0.5s; // starts just after the first fade, so caption 1 paints at once
+$tilt: 58deg; // how far the platform leans back
+$spring: cubic-bezier(0.34, 1.45, 0.64, 1); // slight overshoot for landings and pop-ins
+
+// Each app card, as a share of the platform size (--s):
+// scattered x, y, lift and lean for the "issues" beat, then its tidy x, y
+$cards: (
+  (-0.3, -0.22, 2.4rem, -7deg, -0.29, -0.36),
+  (0.26, -0.4, 0.9rem, 6deg, 0.29, -0.36),
+  (-0.22, 0.38, 1.5rem, 5deg, -0.29, 0.36),
+  (0.29, 0.18, 2.8rem, -5deg, 0.29, 0.36)
+);
+
+// Wraps HeroScene: invisible to the layout on larger screens, gone on phones
+.desktopOnly {
+  display: contents;
+  @include mobile {
+    display: none;
+  }
+}
+
+.phone {
+  display: none;
+  @include mobile {
+    --s: min(78vw, 21rem); // platform width; everything on it scales from this
+    --w: calc(var(--s) * 0.36); // card width
+    position: relative;
+    display: block;
+    grid-area: stage;
+  }
+}
+
+// Perspective box. clip stops the swaying camera causing sideways scroll.
+.scene {
+  position: relative;
+  height: calc(var(--s) * 1.05);
+  overflow: clip;
+  perspective: 60rem;
+  perspective-origin: 50% 20%;
+}
+
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+// The platform: a square laid back by $tilt, centred a little low in the box
+.floor {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  width: var(--s);
+  aspect-ratio: 1;
+  margin-left: calc(var(--s) / -2);
+  transform: rotateX($tilt);
+  transform-style: preserve-3d;
+  // Span order in HomeHeroMobile: grid, glow, track, 4 spokes (4-7),
+  // 2 rings (8-9), 3 packets (10-12). The nth-of-type rules below rely on it.
+  > span {
+    position: absolute;
+  }
+}
+
+// Grid lines faded out towards the rim (mask sits on a leaf so 3D isn't flattened)
+.grid {
+  inset: 0;
+  border-radius: 50%;
+  background:
+    linear-gradient($white-12 1px, transparent 1px) 50% 50% / 12.5% 12.5%,
+    linear-gradient(90deg, $white-12 1px, transparent 1px) 50% 50% / 12.5% 12.5%;
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+
+.glow {
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, $accent-dim, transparent);
+}
+
+// Square loop the data packets run around (automate beat)
+.track {
+  inset: 14% 21%;
+  border: 2px dashed $white-18;
+  border-radius: 1rem;
+  opacity: 0;
+}
+
+// Lines from the hub out to each card (connect beat)
+.spoke {
+  top: 50%;
+  left: 50%;
+  width: calc(var(--s) * 0.4);
+  height: 3px;
+  overflow: hidden;
+  background: $white-18;
+  border-radius: $radius-pill;
+  transform-origin: 0 50%;
+  transform: rotate(var(--a)) scaleX(0);
+  @for $i from 1 through 4 {
+    &:nth-of-type(#{$i + 3}) {
+      --a: #{list.nth((-129deg, -51deg, 51deg, 129deg), $i)};
+    }
+  }
+}
+
+// Bright blip that travels down each spoke
+.pulse {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, $accent-on-dark, transparent);
+  transform: translateX(-100%);
+}
+
+.ring {
+  top: 50%;
+  left: 50%;
+  width: calc(var(--s) * 0.5);
+  aspect-ratio: 1;
+  margin: calc(var(--s) * -0.25) 0 0 calc(var(--s) * -0.25);
+  border: 2px solid $accent-on-dark;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.packet {
+  top: 50%;
+  left: 50%;
+  width: 0.7rem;
+  aspect-ratio: 1;
+  margin: -0.35rem 0 0 -0.35rem;
+  background: $accent-on-dark;
+  border-radius: 50%;
+  box-shadow: 0 0 0.8rem $accent-on-dark;
+  opacity: 0;
+}
+
+// Zero-size anchor at a point on the platform; children hang off it
+.centre,
+.slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.tiles {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+// Undoes the platform's lean so a card stands upright, base on the anchor
+.stand {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--w) / -2);
+  width: var(--w);
+  transform-origin: 50% 100%;
+  transform: rotateX(-$tilt);
+}
+
+.slot {
+  @for $i from 1 through list.length($cards) {
+    $card: list.nth($cards, $i);
+    &:nth-child(#{$i}) {
+      --sx: #{list.nth($card, 1)};
+      --sy: #{list.nth($card, 2)};
+      --z: #{list.nth($card, 3)};
+      --lean: #{list.nth($card, 4)};
+      --tx: #{list.nth($card, 5)};
+      --ty: #{list.nth($card, 6)};
+      --d: #{($i - 1) * 0.35s}; // stagger, so the cards move one after another
+    }
+  }
+  // Base state is the scattered "issues" frame, which matches the first caption
+  transform: translate(calc(var(--sx) * var(--s)), calc(var(--sy) * var(--s)));
+  > .stand {
+    transform-style: preserve-3d;
+    transform: translateZ(var(--z)) rotateX(-$tilt) rotate(var(--lean));
+  }
+}
+
+.shadow,
+.ripple {
+  position: absolute;
+  top: calc(var(--w) * -0.4);
+  left: calc(var(--w) * -0.4);
+  width: calc(var(--w) * 0.8);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.shadow {
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+}
+
+.ripple {
+  border: 2px solid $accent-on-dark;
+  opacity: 0;
+}
+
+// The card itself: two faces back to back, flipped round the vertical axis
+.tile {
+  display: grid;
+  transform-style: preserve-3d;
+  @include smallPhone {
+    font-size: 0.85rem;
+  }
+  // Text inside uses em, so the whole card can shrink on very small phones
+  > div {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: 0.3em;
+    padding: 0.6em 0.65em;
+    border-radius: 0.75em;
+    color: $white;
+    backface-visibility: hidden;
+  }
+}
+
+.front {
+  background: $dark-surface;
+  border: 1px solid $white-12;
+}
+
+.back {
+  background: $accent;
+  transform: rotateY(180deg);
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.8em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+// Letter badge for each platform
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  aspect-ratio: 1;
+  background: $white-12;
+  border-radius: 0.45em;
+  font-size: 0.85em;
+}
+
+.issue,
+.ok {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.72em;
+  white-space: nowrap;
+}
+
+.issue {
+  color: $error-border;
+}
+
+.dot {
+  width: 0.6em;
+  aspect-ratio: 1;
+  background: $error-border;
+  border-radius: 50%;
+}
+
+// Tick drawn with two borders
+.ok::before {
+  content: "";
+  width: 0.4em;
+  height: 0.75em;
+  margin-bottom: 0.2em;
+  border: solid $white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+// Centre pieces share one cell, so the hub takes the chart's place
+.centre > .stand {
+  display: grid;
+  justify-items: center;
+  transform: translateZ(0.5rem) rotateX(-$tilt);
+}
+
+.chart,
+.hub {
+  grid-area: 1 / 1;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  color: $white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0;
+}
+
+.chart {
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  height: calc(var(--s) * 0.18);
+  > span {
+    width: 0.55rem;
+    height: 100%;
+    background: $accent-on-dark;
+    border-radius: 0.15rem 0.15rem 0 0;
+    transform-origin: bottom;
+    transform: scaleY(0);
+  }
+  // Each bar's height, then the share of it that it jumps to mid-beat (looks live)
+  $heights: (35%, 0.6), (55%, 1.2), (45%, 0.7), (80%, 1.15), (100%, 0.85);
+  @for $i from 1 through list.length($heights) {
+    > span:nth-child(#{$i}) {
+      --live: #{list.nth(list.nth($heights, $i), 2)};
+      height: list.nth(list.nth($heights, $i), 1);
+    }
+  }
+}
+
+.hub {
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  background: linear-gradient(160deg, $accent, $accent-dark);
+  border-radius: $radius-pill;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+// Four-point AI sparkle: one square turned 45 degrees with its sides pinched
+.spark {
+  width: 1.1rem;
+  aspect-ratio: 1;
+  background: $white;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.badge {
+  position: absolute;
+  top: 0.25rem;
+  left: 50%;
+  translate: -50%;
+  padding: 0.35rem 0.7rem;
+  background: $white;
+  border-radius: $radius-pill;
+  color: $dark-bg;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  // Pause icon (two bars), swapped for a play triangle when checked
+  &::after {
+    content: "";
+    width: 0.3rem;
+    height: 0.9rem;
+    border-inline: 0.25rem solid $white-65;
+  }
+  &:has(:checked)::after {
+    width: 0;
+    height: 0;
+    border-block: 0.5rem solid transparent;
+    border-inline: 0.8rem solid $white-65;
+    border-right: 0;
+  }
+  &:has(:focus-visible) {
+    outline: 2px solid $accent-on-dark;
+  }
+}
+
+// Visually hidden but still focusable and read by screen readers
+.pause {
+  position: absolute;
+  opacity: 0;
+}
+
+.hidden {
+  @include visually-hidden;
+}
+
+// Extra class on each caption in HomeHero; the animation is added below
+.caption {
+  @include mobile {
+    transition: none;
+  }
+}
+
+// Motion: phones only, and only for visitors who haven't asked for less of it
+@media (max-width: 766px) and (prefers-reduced-motion: no-preference) {
+  .caption {
+    animation: caption $loop linear calc(var(--i) * #{$beat} + #{$offset}) infinite both;
+  }
+  .camera {
+    animation: sway $loop ease-in-out $offset infinite both;
+  }
+  .glow {
+    animation: glow $loop ease $offset infinite both;
+  }
+  .track {
+    animation: track $loop ease $offset infinite both;
+  }
+  .spoke {
+    animation: spoke $loop ease $offset infinite both;
+  }
+  .pulse {
+    animation: pulse $loop linear $offset infinite both;
+  }
+  .ring {
+    animation: ring $loop ease-out $offset infinite both;
+    &:nth-of-type(9) {
+      animation-delay: $offset + 1.1s;
+    }
+  }
+  .packet {
+    animation: packet $loop linear $offset infinite both;
+    @for $i from 2 through 3 {
+      &:nth-of-type(#{$i + 9}) {
+        animation-delay: $offset - ($i - 1) * 1.2s;
+      }
+    }
+  }
+  // Each card runs the same keyframes, nudged by its own --d
+  .slot {
+    animation: slot $loop $spring calc(#{$offset} - var(--d)) infinite both;
+    > .stand {
+      animation: lift $loop $spring calc(#{$offset} - var(--d)) infinite both;
+    }
+  }
+  .tile {
+    animation: flip $loop cubic-bezier(0.45, 0, 0.25, 1.2) calc(#{$offset} - var(--d)) infinite both;
+  }
+  .front {
+    animation: glitch $loop linear calc(#{$offset} - var(--d)) infinite both;
+  }
+  .ripple {
+    animation: ripple $loop ease-out calc(#{$offset} - var(--d)) infinite both;
+  }
+  .dot {
+    animation: blink 1.25s ease-in-out infinite;
+  }
+  .chart {
+    animation: chart $loop ease $offset infinite both;
+  }
+  .bars > span {
+    animation: bar $loop $spring $offset infinite both;
+    @for $i from 2 through 5 {
+      &:nth-child(#{$i}) {
+        animation-delay: $offset - ($i - 1) * 0.12s;
+      }
+    }
+  }
+  .hub {
+    animation: hub $loop $spring $offset infinite both;
+  }
+  .badge {
+    animation: badge $loop $spring $offset infinite both;
+  }
+  // Pause button freezes the illustration and the captions together
+  section:has(.pause:checked) :is(.caption, .phone *) {
+    animation-play-state: paused;
+  }
+}
+
+// Reduced motion: nothing moves, so there is nothing to pause
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    display: none;
+  }
+}
+
+// Beats as a share of the loop: issues 0, fix 20, automate 40, connect 60, solution 80
+@keyframes caption {
+  0% { opacity: 0; visibility: visible; }
+  2%, 18% { opacity: 1; visibility: visible; }
+  20%, 100% { opacity: 0; visibility: hidden; }
+}
+
+// Camera drifts left, then swings right for the finale
+@keyframes sway {
+  0%, 100% { transform: rotateY(-6deg) rotateX(0deg); }
+  45% { transform: rotateY(5deg) rotateX(0deg); }
+  70% { transform: rotateY(-3deg) rotateX(0deg); }
+  90% { transform: rotateY(9deg) rotateX(-3deg); }
+}
+
+@keyframes glow {
+  0%, 60% { opacity: 0.6; transform: scale(0.9); }
+  68%, 94% { opacity: 1; transform: scale(1.25); }
+}
+
+// Cards pop up scattered, then land in formation
+@keyframes slot {
+  0% { transform: translate(calc(var(--sx) * var(--s)), calc(var(--sy) * var(--s))) scale(0); }
+  2%, 21% { transform: translate(calc(var(--sx) * var(--s)), calc(var(--sy) * var(--s))) scale(1); }
+  28%, 96% { transform: translate(calc(var(--tx) * var(--s)), calc(var(--ty) * var(--s))) scale(1); }
+  100% { transform: translate(calc(var(--tx) * var(--s)), calc(var(--ty) * var(--s))) scale(0); }
+}
+
+// Height and lean: wobbly and floating, then level, then raised once connected
+@keyframes lift {
+  0%, 21% { transform: translateZ(var(--z)) rotateX(-$tilt) rotate(var(--lean)); }
+  10% { transform: translateZ(calc(var(--z) + 0.6rem)) rotateX(-$tilt) rotate(calc(var(--lean) * -0.6)); }
+  28%, 61% { transform: translateZ(0.3rem) rotateX(-$tilt) rotate(0deg); }
+  67%, 100% { transform: translateZ(1.4rem) rotateX(-$tilt) rotate(0deg); }
+}
+
+// Problem side to fixed side; the jump back happens while the card is shrunk away
+@keyframes flip {
+  0%, 22% { transform: rotateY(0deg); }
+  28%, 100% { transform: rotateY(180deg); }
+}
+
+// Short shudders on the broken side
+@keyframes glitch {
+  0%, 5%, 6.6%, 13%, 14.6%, 100% { transform: none; }
+  5.4% { transform: translateX(-4px) skewX(-8deg); }
+  6% { transform: translateX(3px); }
+  13.4% { transform: translateX(3px) skewX(6deg); }
+  14% { transform: translateX(-2px); }
+}
+
+@keyframes ripple {
+  0%, 24% { transform: scale(0.3); opacity: 0; }
+  25% { transform: scale(0.4); opacity: 1; }
+  33%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes blink {
+  50% { opacity: 0.25; transform: scale(0.7); }
+}
+
+@keyframes track {
+  0%, 40% { opacity: 0; }
+  43%, 58% { opacity: 1; }
+  62%, 100% { opacity: 0; }
+}
+
+// Round the track: top left, top right, bottom right, bottom left, home
+@keyframes packet {
+  0%, 41% { transform: translate(calc(var(--s) * -0.29), calc(var(--s) * -0.36)); opacity: 0; }
+  42% { transform: translate(calc(var(--s) * -0.29), calc(var(--s) * -0.36)); opacity: 1; }
+  46% { transform: translate(calc(var(--s) * 0.29), calc(var(--s) * -0.36)); }
+  50% { transform: translate(calc(var(--s) * 0.29), calc(var(--s) * 0.36)); }
+  54% { transform: translate(calc(var(--s) * -0.29), calc(var(--s) * 0.36)); }
+  57% { transform: translate(calc(var(--s) * -0.29), calc(var(--s) * -0.1)); opacity: 1; }
+  59%, 100% { transform: translate(calc(var(--s) * -0.29), calc(var(--s) * -0.36)); opacity: 0; }
+}
+
+@keyframes chart {
+  0%, 40% { opacity: 0; transform: translateY(0.75rem); }
+  43%, 58% { opacity: 1; transform: none; }
+  61%, 100% { opacity: 0; transform: translateY(0.75rem); }
+}
+
+@keyframes bar {
+  0%, 41% { transform: scaleY(0); }
+  47% { transform: scaleY(1); }
+  51%, 53% { transform: scaleY(var(--live)); }
+  57%, 59% { transform: scaleY(1); }
+  61%, 100% { transform: scaleY(0); }
+}
+
+@keyframes hub {
+  0%, 60% { opacity: 0; transform: translateY(1.5rem) scale(0.6); }
+  65%, 96% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(1rem) scale(0.8); }
+}
+
+@keyframes spoke {
+  0%, 62% { transform: rotate(var(--a)) scaleX(0); }
+  66%, 95% { transform: rotate(var(--a)) scaleX(1); }
+  99%, 100% { transform: rotate(var(--a)) scaleX(0); }
+}
+
+// Three trips out from the hub, snapping back between trips
+@keyframes pulse {
+  0%, 66% { transform: translateX(-100%); }
+  72% { transform: translateX(300%); }
+  72.01%, 74% { transform: translateX(-100%); }
+  80% { transform: translateX(300%); }
+  80.01%, 82% { transform: translateX(-100%); }
+  88% { transform: translateX(300%); }
+  88.01%, 100% { transform: translateX(-100%); }
+}
+
+@keyframes ring {
+  0%, 63% { transform: scale(0.3); opacity: 0; }
+  64% { transform: scale(0.35); opacity: 0.8; }
+  72% { transform: scale(1.3); opacity: 0; }
+  72.01%, 73% { transform: scale(0.3); opacity: 0; }
+  74% { transform: scale(0.35); opacity: 0.8; }
+  82% { transform: scale(1.3); opacity: 0; }
+  82.01%, 83% { transform: scale(0.3); opacity: 0; }
+  84% { transform: scale(0.35); opacity: 0.8; }
+  92% { transform: scale(1.3); opacity: 0; }
+  92.01%, 100% { transform: scale(0.3); opacity: 0; }
+}
+
+@keyframes badge {
+  0%, 80% { opacity: 0; transform: translateY(0.75rem) scale(0.8); }
+  84%, 95% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: translateY(0.5rem); }
+}
