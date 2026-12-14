@@ -117,7 +117,7 @@ const schemaData = {
       isPartOf: { "@id": `${SITE_URL}#website` },
       datePublished: "2025-03-13T00:00:00+00:00",
       // Melbourne is on daylight saving (+11:00) on this date
-      dateModified: "2026-11-30T00:00:00+11:00",
+      dateModified: "2026-12-14T00:00:00+11:00",
       breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
       inLanguage: "en-AU",
       potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],
@@ -206,7 +206,6 @@ const Page = () => {
         />
         <MelbourneSupportTraining />
 
-        {/* Melbourne has four local people in meetTheTeam.js */}
         <YourArea
           place="Melbourne"
           locations={["melbourne"]}
@@ -215,7 +214,7 @@ const Page = () => {
           headingAccent="support team."
         >
           <p>
-            Four of our consultants are based in Melbourne. They handle most
+            Some of our consultants are based in Melbourne. They handle most
             fixes and training sessions over Teams and screen-share, and can
             come to your office when being in the room helps. Anything bigger is
             backed by the national team.

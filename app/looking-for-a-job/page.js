@@ -1,12 +1,13 @@
 import React from "react";
 
-import Contact from "@/components/Contact";
 import ServiceHero from "@/components/ServiceHero";
-import PageSegmentMain from "./(components)/PageSegmentMain";
-import PageSegment4 from "./(components)/PageSegment4";
-import PageSegment7 from "./(components)/PageSegment7";
-import Promo from "@/components/Promo";
-import BlackSegment from "./(components)/BlackSegment";
+// import PageSegmentMain from "./(components)/PageSegmentMain";
+// import PageSegment4 from "./(components)/PageSegment4";
+// import PageSegment7 from "./(components)/PageSegment7";
+// import Promo from "@/components/Promo";
+// import BlackSegment from "./(components)/BlackSegment";
+// import Contact from "@/components/Contact";
+import NotHiring from "./(components)/NotHiring";
 
 import resume from "@/public/pageHeros/resume.webp";
 import resumeMob from "@/public/pageHeros/mob/resumeMob.webp";
@@ -25,7 +26,7 @@ const schema = {
         "@id": "https://www.officeexperts.com.au#website",
       },
       datePublished: "2024-10-26T00:00:00+00:00",
-      dateModified: "2025-03-26T00:00:00+00:00",
+      dateModified: "2026-12-14T00:00:00+00:00",
       breadcrumb: {
         "@id": "https://www.officeexperts.com.au/looking-for-a-job#breadcrumb",
       },
@@ -71,7 +72,7 @@ const Page = () => {
         altDesk={"Resume"}
         altMob={"Resume"}
       />
-      <PageSegmentMain />
+      {/* <PageSegmentMain />
       <PageSegment4 />
       <BlackSegment />
       <Promo
@@ -81,7 +82,8 @@ const Page = () => {
         }
       />
       <PageSegment7 />
-      <Contact />
+      <Contact /> */}
+      <NotHiring />
     </>
   );
 };

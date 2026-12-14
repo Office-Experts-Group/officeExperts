@@ -264,7 +264,7 @@ const QUOTES = {
   cyber: {
     text: "“Online PDF editors and converters can pose security risks including malware, phishing, and other threats when uploading documents to third-party services.”",
     source: "Cyber Security News",
-    href: "https://cybersecuritynews.com",
+    href: "https://cybersecuritynews.com/beware-of-free-file-word-to-pdf-converter/",
   },
   docflyErrors: {
     text: "“Even good tools can introduce small errors—maybe a misplaced line or a substituted font—that can accumulate, especially in long documents. What seems minor (a font change, an odd spacing) can affect professionalism.”",

@@ -1,7 +1,8 @@
 // /app/services/microsoft-power-platform/ai-with-power-platform/page.js
 import dynamic from "next/dynamic";
 
-import AippHero from "./(components)/AippHero";
+// Animated three.js hero (the old SVG AippHero stays in place until approved)
+import AiPowerPlatformHero from "./(components)/AiPowerPlatformHero";
 import AippProblem from "./(components)/AippProblem";
 
 const AippLayers = dynamic(() => import("./(components)/AippLayers"));
@@ -148,7 +149,7 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <AippHero />
+      <AiPowerPlatformHero />
       <AippProblem />
       <AippLayers />
       <AippScenarios />

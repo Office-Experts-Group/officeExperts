@@ -65,7 +65,7 @@ const schema = {
       isPartOf: { "@id": `${SITE_URL}#website` },
       about: { "@id": `${SITE_URL}#organization` },
       datePublished: "2026-10-20T00:00:00+11:00",
-      dateModified: "2026-10-20T00:00:00+11:00",
+      dateModified: "2026-12-09T00:00:00+11:00",
       breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
       inLanguage: "en-AU",
       potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],

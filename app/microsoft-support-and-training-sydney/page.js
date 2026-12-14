@@ -12,7 +12,6 @@ import {
   generateProfessionalServiceSchema,
   generateWebSiteSchema,
 } from "@/utils/schemaGenerators";
-
 // Everything below the first section loads on demand
 const SydneySupportFixes = dynamic(
   () => import("./(components)/SydneySupportFixes"),
@@ -120,7 +119,7 @@ const schemaData = {
       about: { "@id": `${PAGE_URL}#service` },
       isPartOf: { "@id": "https://www.officeexperts.com.au#website" },
       datePublished: "2025-03-13T00:00:00+00:00",
-      dateModified: "2026-12-02T00:00:00+11:00",
+      dateModified: "2026-12-13T00:00:00+11:00",
       breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
       inLanguage: "en-AU",
       potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],

@@ -11,6 +11,8 @@ const BrisbaneServices = dynamic(
 const BrisbaneContext = dynamic(() => import("./(components)/BrisbaneContext"));
 const BrisbaneWhy = dynamic(() => import("./(components)/BrisbaneWhy"));
 const Contact = dynamic(() => import("@/components/Contact"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 
 import {
   generateLocalBusinessSchema,
@@ -100,6 +102,47 @@ const Page = () => {
           altMob="Brisbane city skyline"
         />
         <BrisbaneIntro />
+        <YourArea
+          place="Brisbane"
+          locations={["brisbane"]}
+          theme="dark"
+          heading="Your Brisbane"
+          headingAccent="consulting team."
+        ></YourArea>
+        <RelatedLinks
+          theme="light"
+          eyebrow="Related work"
+          heading="Less admin,"
+          headingAccent="more momentum"
+          links={[
+            {
+              href: "/case-studies/manufacturing-project-setup-automation",
+              title: "Job folders built in under a minute",
+              description:
+                "A Power Automate flow reads the new project email and creates the SharePoint folders and templates.",
+              image: "/case-studies/manufacturing-project-setupLg.webp",
+              linkText: "See our automated project folder setup",
+            },
+            {
+              href: "/case-studies/building-consultants-inspection-crm",
+              title: "From inspection enquiry to emailed quote",
+              description:
+                "SharePoint and Power Platform now receive enquiries, track them through to completion and produce quotes.",
+              image:
+                "/case-studies/gm-building-consultants-inspection-crmLg.png",
+              linkText: "Explore our enquiry-to-quote automation",
+            },
+            {
+              href: "/case-studies/professional-services-sharepoint-foundation-workshops",
+              title: "Moving a team away from shared logins",
+              description:
+                "Live workshops produced a proper SharePoint structure, access model and plan to retire shared accounts.",
+              image:
+                "/case-studies/professional-services-sharepoint-foundationLg.png",
+              linkText: "Explore our SharePoint Foundation Workshops",
+            },
+          ]}
+        />
         <BrisbaneServices />
         <BrisbaneContext />
         <BrisbaneWhy />

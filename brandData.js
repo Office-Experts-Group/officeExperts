@@ -36,7 +36,7 @@ export const brandData = [
     alt: "bekaert logo",
     width: 150,
     height: 36,
-    href: "https://www.bekaert.com/en/",
+    href: "https://www.bekaert.com/en",
   },
   {
     src: QueenslandRail,

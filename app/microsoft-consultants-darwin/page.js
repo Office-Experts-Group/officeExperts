@@ -9,6 +9,7 @@ const DarwinServices = dynamic(() => import("./(components)/DarwinServices"));
 const DarwinContext = dynamic(() => import("./(components)/DarwinContext"));
 const DarwinWhy = dynamic(() => import("./(components)/DarwinWhy"));
 const Contact = dynamic(() => import("@/components/Contact"));
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 
 import {
   generateLocalBusinessSchema,
@@ -100,6 +101,40 @@ const Page = () => {
           altMob="Darwin waterfront"
         />
         <DarwinIntro />
+        <RelatedLinks
+          theme="dark"
+          eyebrow="Previous work"
+          heading="Skills and systems"
+          headingAccent="teams can use"
+          links={[
+            {
+              href: "/case-studies/government-health-department-editable-pdf-forms",
+              title: "Editable PDF forms on a brand template",
+              description:
+                "Two staff forms for a health department, with training so its own team can make minor changes.",
+              image:
+                "/case-studies/government-health-editable-pdf-formsLg.webp",
+              linkText: "See our editable PDF form design",
+            },
+            {
+              href: "/case-studies/legal-firm-word-training-workshop",
+              title: "Live Word training for a legal firm",
+              description:
+                "Around 29 legal professionals joined a Teams session built on the firm's own documents.",
+              image: "/case-studies/legal-firm-word-training-workshopLg.png",
+              linkText: "Explore our Word training workshop",
+            },
+            {
+              href: "/case-studies/professional-services-sharepoint-foundation-workshops",
+              title: "Building a SharePoint foundation together",
+              description:
+                "Online-ready structure, security groups and document libraries shaped around how a small team works.",
+              image:
+                "/case-studies/professional-services-sharepoint-foundationLg.png",
+              linkText: "Explore our SharePoint Foundation Workshops",
+            },
+          ]}
+        />
         <DarwinServices />
         <DarwinContext />
         <DarwinWhy />

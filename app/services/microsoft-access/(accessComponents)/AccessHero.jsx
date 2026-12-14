@@ -54,8 +54,8 @@ const AccessHero = () => {
           Access upgrades, cloud migration and integration
         </span>
         <h1 id="access-hero-heading" className={styles.title}>
-          Microsoft Access experts,{" "}
-          <span className={styles.accent}>from upgrade to cloud</span>
+          Microsoft Access consulting{" "}
+          <span className={styles.accent}>since 2000</span>
         </h1>
         <p className={styles.lede}>
           We upgrade ageing Access databases, move the data to Azure SQL or SQL

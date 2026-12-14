@@ -96,7 +96,7 @@ const schemaData = {
       about: { "@id": `${PAGE_URL}#service` },
       isPartOf: { "@id": "https://www.officeexperts.com.au#website" },
       datePublished: "2025-03-13T00:00:00+00:00",
-      dateModified: "2026-11-30T00:00:00+10:00",
+      dateModified: "2026-12-14T00:00:00+10:00",
       breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
       inLanguage: "en-AU",
       potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],

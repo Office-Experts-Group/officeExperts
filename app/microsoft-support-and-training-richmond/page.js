@@ -98,7 +98,7 @@ const schemaData = {
       isPartOf: { "@id": "https://www.officeexperts.com.au#website" },
       datePublished: "2025-03-13T00:00:00+00:00",
       // Victoria is on daylight saving (+11:00) on this date
-      dateModified: "2026-12-01T00:00:00+11:00",
+      dateModified: "2026-12-11T00:00:00+11:00",
       breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
       inLanguage: "en-AU",
       potentialAction: [{ "@type": "ReadAction", target: [PAGE_URL] }],

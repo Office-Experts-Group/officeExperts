@@ -14,6 +14,8 @@ const MelbourneContext = dynamic(
 );
 const MelbourneWhy = dynamic(() => import("./(components)/MelbourneWhy"));
 const Contact = dynamic(() => import("@/components/Contact"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 
 import {
   generateLocalBusinessSchema,
@@ -103,6 +105,53 @@ const Page = () => {
           altMob="Melbourne skyline"
         />
         <MelbourneIntro />
+        <YourArea
+          place="Melbourne"
+          locations={["melbourne"]}
+          theme="dark"
+          heading="Melbourne minds on"
+          headingAccent="your project."
+        >
+          <p>
+            With a large local presence, our Melbourne team take on projects
+            spanning the entire Microsoft suite. They can sit down with your
+            team to scope the problem, then bring in the right developers from
+            across our national group if needed.
+          </p>
+        </YourArea>
+        <RelatedLinks
+          theme="light"
+          eyebrow="A few of our recent projects"
+          heading="Clearer data,"
+          headingAccent="better decisions"
+          links={[
+            {
+              href: "/case-studies/private-client-cashflow-forecasting-tool",
+              title: "A cash flow planner for a Melbourne client",
+              description:
+                "A private web tool turns uneven income into one clear monthly figure, with what-if scenarios.",
+              image: "/case-studies/private-client-cashflow-plannerLg.png",
+              linkText: "See our private web planning tool",
+            },
+            {
+              href: "/case-studies/retail-power-bi-partner-reporting-security",
+              title: "Partner reporting secured in Power BI",
+              description:
+                "Row-Level Security, tested with a real external account, keeps each retail partner's figures separate.",
+              image: "/case-studies/retail-power-bi-partner-securityLg.webp",
+              linkText: "See how we secured partner Power BI reports",
+            },
+            {
+              href: "/case-studies/life-insurance-real-time-competitive-intelligence",
+              title: "Competitor alerts in minutes",
+              description:
+                "An AI system on Microsoft 365 cut a life insurer's response time from two weeks to 12 minutes.",
+              image:
+                "/case-studies/life-insurance-competitive-intelligenceLg.png",
+              linkText: "Explore our competitive intelligence system",
+            },
+          ]}
+        />
         <MelbourneServices />
         <MelbourneContext />
         <MelbourneWhy />

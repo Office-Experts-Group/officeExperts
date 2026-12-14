@@ -1010,9 +1010,12 @@ export const WORD_RULES = [
         .map((a) => `Link “${a.text}” points to a missing bookmark`);
       const all = [...errors, ...broken, ...links];
       if (!all.length) return null;
+      // A broken field usually shows both its "Error!" text and a missing
+      // bookmark: count the field once, not twice
+      const count = Math.max(errors.length, broken.length) + links.length;
       return {
-        title: `${plural(all.length, "broken cross-reference")}`,
-        scale: clamp01(all.length / 5),
+        title: `${plural(count, "broken cross-reference")}`,
+        scale: clamp01(count / 5),
         examples: all,
       };
     },

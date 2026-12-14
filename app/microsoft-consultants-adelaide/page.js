@@ -11,6 +11,7 @@ const AdelaideServices = dynamic(
 const AdelaideContext = dynamic(() => import("./(components)/AdelaideContext"));
 const AdelaideWhy = dynamic(() => import("./(components)/AdelaideWhy"));
 const Contact = dynamic(() => import("@/components/Contact"));
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 
 import {
   generateLocalBusinessSchema,
@@ -102,6 +103,39 @@ const Page = () => {
           altMob="Adelaide city skyline"
         />
         <AdelaideIntro />
+        <RelatedLinks
+          theme="light"
+          eyebrow="Related work"
+          heading="Smarter processes"
+          headingAccent="we've built"
+          links={[
+            {
+              href: "/case-studies/rdao-application-ai-review-workflow",
+              title: "An AI agent workflow for investment reviews",
+              description:
+                "A review that took six to seven days of manual research now takes about 90 minutes, with every finding referenced.",
+              image: "/case-studies/review-platform.webp",
+              linkText: "See our AI agent review workflow",
+            },
+            {
+              href: "/case-studies/insurance-word-quoting-report-popup-form",
+              title: "One pop-up form for every quoting report",
+              description:
+                "Staff complete a single Word form that checks mandatory fields and fills the report automatically.",
+              image:
+                "/case-studies/insurance-word-quoting-report-popup-form.webp",
+              linkText: "See our pop-up form for Word reports",
+            },
+            {
+              href: "/case-studies/legal-firm-template-suite-formatting-tab",
+              title: "A law firm style guide built into its templates",
+              description:
+                "A full document suite and custom Formatting tab make legal numbering easy to apply and hard to override.",
+              image: "/case-studies/legal-firm-template-formatting-tabLg.png",
+              linkText: "See our law firm Formatting tab",
+            },
+          ]}
+        />
         <AdelaideServices />
         <AdelaideContext />
         <AdelaideWhy />

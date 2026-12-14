@@ -1,5 +1,4 @@
 // /app/blog/microsoft-access-alternatives-guide/page.js
-// Keep PAGE_URL, PAGE_TITLE and PAGE_DESCRIPTION in sync with the constants in layout.js.
 
 import Image from "next/image";
 import Link from "next/link";
@@ -89,10 +88,8 @@ const Ext = ({ href, children }) => (
 
 const URL_OPTIMISE =
   "/services/microsoft-access/access-database-optimisation-and-repair";
-const URL_SQL =
-  "/services/microsoft-access/sql-server-backend-business-solutions";
-const URL_AZURE =
-  "/services/microsoft-access/access-azure-cloud-based-solutions";
+const URL_SQL = "/services/microsoft-access/sql-server-solutions";
+const URL_AZURE = "/services/microsoft-access/cloud-based-solutions-with-azure";
 const URL_POWER_BI =
   "/services/microsoft-access/integrate-access-with-power-bi";
 const URL_POWER_APPS = "/services/microsoft-power-platform/power-apps";

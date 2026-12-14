@@ -1,0 +1,26 @@
+// styles/notHiring.module.scss
+@use "./globals" as *;
+
+.notHiring {
+  background: $dark-bg;
+  text-align: center;
+  @include heroPadding;
+}
+
+.eyebrow {
+  @include eyebrow-on-dark;
+}
+
+.title {
+  @include heading-main($white);
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.lede {
+  max-width: 34rem;
+  margin-inline: auto;
+  @include lede($white-75);
+}

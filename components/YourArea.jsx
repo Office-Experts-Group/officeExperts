@@ -49,11 +49,17 @@ const compactMax = 2;
 // The grid never goes wider than this many columns (matches the desktop grid)
 const maxColumns = 5;
 
-// Team members whose location key is in `keys`, kept in meetTheTeam.js order
+// Anyone who covers at least one of `keys`, kept in meetTheTeam.js order
 const membersIn = (keys = []) =>
-  teamMembers.filter((member) => keys.includes(member.location));
+  teamMembers.filter((member) =>
+    member.location.some((key) => keys.includes(key)),
+  );
 
-// ["melbourne", "sydney"] -> "Melbourne and Sydney"
+// Only people whose home location (the first entry) is in `keys`
+const membersBasedIn = (keys = []) =>
+  teamMembers.filter((member) => keys.includes(member.location[0]));
+
+// ["melbourne", "sydney"] -> "Melbourne and Sydney" alterations to allow for multiple locations from an array
 const joinAreas = (keys) => {
   const names = keys.map((key) => areaNames[key] ?? key);
   return names.length > 1
@@ -70,12 +76,11 @@ const YourArea = ({
   heading,
   headingAccent,
   theme = "light",
-  maxSkills = 3,
   children,
 }) => {
   const local = membersIn(locations);
   const isNearby = local.length === 0;
-  const members = isNearby ? membersIn(nearby) : local;
+  const members = isNearby ? membersBasedIn(nearby) : local;
 
   // Nothing honest to show, so leave the section out entirely
   if (!members.length) return null;
@@ -124,12 +129,12 @@ const YourArea = ({
         >
           {members.map((member) => (
             <li
-              key={`${member.name}-${member.location}`}
+              key={`${member.name}-${member.location[0]}`}
               className={styles.card}
             >
               <Image
                 src={member.image}
-                alt={`${member.name}, ${areaNames[member.location]}`}
+                alt={`${member.name}, ${areaNames[member.location[0]]}`}
                 className={styles.photo}
                 placeholder="blur"
                 sizes="(max-width: 766px) 50vw, 240px"

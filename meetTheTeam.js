@@ -34,7 +34,16 @@ export const teamMembers = [
   {
     name: "Scott",
     role: "MANAGING DIRECTOR",
-    location: "northernRivers",
+    location: [
+      "northernRivers",
+      "centralCoast",
+      "sydney",
+      "wollongong",
+      "brisbane",
+      "goldCoast",
+      "melbourne",
+      "richmond",
+    ],
     skills: [
       "Excel",
       "Word",
@@ -52,14 +61,23 @@ export const teamMembers = [
   {
     name: "Rochelle",
     role: "SENIOR WORD/POWERPOINT DESIGNER",
-    location: "northernRivers",
+    location: [
+      "northernRivers",
+      "centralCoast",
+      "sydney",
+      "wollongong",
+      "brisbane",
+      "goldCoast",
+      "melbourne",
+      "richmond",
+    ],
     skills: ["Word", "PowerPoint", "Excel", "InDesign"],
     image: rochelle,
   },
   {
     name: "David",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "sydney",
+    location: ["sydney", "centralCoast", "northernRivers", "wollongong"],
     skills: [
       "Excel",
       "Word",
@@ -82,7 +100,7 @@ export const teamMembers = [
   {
     name: "Paul",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "sydney",
+    location: ["sydney", "centralCoast", "northernRivers", "wollongong"],
     skills: [
       "Excel",
       "Word",
@@ -100,7 +118,7 @@ export const teamMembers = [
   {
     name: "Marcello",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "brisbane",
+    location: ["brisbane", "goldCoast"],
     skills: [
       "Power Apps",
       "Power Automate",
@@ -116,14 +134,14 @@ export const teamMembers = [
   {
     name: "Damien",
     role: "SENIOR WORD/POWERPOINT DESIGNER",
-    location: "centralCoast",
+    location: ["centralCoast", "northernRivers", "sydney", "wollongong"],
     skills: ["Word", "PowerPoint", "Excel"],
     image: damien,
   },
   {
     name: "Stephen",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "bali",
+    location: ["bali"],
     skills: [
       "Access",
       "Excel",
@@ -140,7 +158,7 @@ export const teamMembers = [
   {
     name: "Carl",
     role: "SENIOR BUSINESS ANALYST",
-    location: "brisbane",
+    location: ["brisbane", "goldCoast"],
     skills: [
       "Agile",
       "Scrum Master",
@@ -154,7 +172,7 @@ export const teamMembers = [
   {
     name: "Grant",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "goldCoast",
+    location: ["goldCoast", "brisbane"],
     skills: [
       "Excel",
       "VBA",
@@ -172,7 +190,7 @@ export const teamMembers = [
   {
     name: "Yuriy",
     role: "SENIOR ACCOUNTANT AND ANALYST PROGRAMMER",
-    location: "melbourne",
+    location: ["melbourne", "richmond"],
     skills: [
       "Accounting",
       "Excel",
@@ -189,14 +207,14 @@ export const teamMembers = [
   {
     name: "Martin",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "melbourne",
+    location: ["melbourne", "richmond"],
     skills: ["Excel", "Word", "Access", "Outlook", "PowerPoint", "VBA"],
     image: martin,
   },
   {
     name: "Paul",
     role: "SENIOR DEVELOPER",
-    location: "goldCoast",
+    location: ["goldCoast", "brisbane"],
     skills: [
       "Dynamics 365",
       "Power Apps",
@@ -213,14 +231,14 @@ export const teamMembers = [
   {
     name: "Aleisha",
     role: "SENIOR WORD/POWERPOINT DESIGNER",
-    location: "northernRivers",
+    location: ["northernRivers", "centralCoast", "sydney", "wollongong"],
     skills: ["Word", "PowerPoint", "InDesign", "Excel"],
     image: aleisha,
   },
   {
     name: "Andreas",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "perth",
+    location: ["perth"],
     skills: [
       "Power Apps",
       "Power Automate",
@@ -235,7 +253,7 @@ export const teamMembers = [
   {
     name: "Ross",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "melbourne",
+    location: ["melbourne", "richmond"],
     skills: [
       "Excel",
       "Word",
@@ -251,21 +269,21 @@ export const teamMembers = [
   {
     name: "James",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "northernRivers",
+    location: ["northernRivers", "centralCoast", "sydney", "wollongong"],
     skills: ["Access", "Excel", "VBA", "Visio", "Word"],
     image: james,
   },
   {
     name: "Deva",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "brisbane",
+    location: ["brisbane", "goldCoast"],
     skills: ["Power Apps", "Power Automate", "SharePoint"],
     image: deva,
   },
   {
     name: "Jason",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "sydney",
+    location: ["sydney", "centralCoast", "northernRivers", "wollongong"],
     skills: [
       "Excel",
       "Word",
@@ -280,28 +298,28 @@ export const teamMembers = [
   {
     name: "Nae",
     role: "SENIOR WORD/POWERPOINT DESIGNER",
-    location: "brisbane",
+    location: ["brisbane", "goldCoast", "northernRivers"],
     skills: ["Word", "PowerPoint", "Photoshop", "Illustrator", "Indesign"],
     image: nae,
   },
   {
     name: "Renee",
     role: "SENIOR WORD/POWERPOINT DESIGNER",
-    location: "goldCoast",
+    location: ["goldCoast", "brisbane"],
     skills: ["Word", "PowerPoint", "Excel"],
     image: renee,
   },
   {
     name: "Emma",
     role: "WORD/POWERPOINT DESIGNER",
-    location: "centralCoast",
+    location: ["centralCoast", "northernRivers", "sydney", "wollongong"],
     skills: ["Word", "PowerPoint"],
     image: emma,
   },
   {
     name: "Richard",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "wollongong",
+    location: ["wollongong", "centralCoast", "northernRivers", "sydney"],
     skills: [
       "Access",
       "Excel",
@@ -320,8 +338,8 @@ export const teamMembers = [
   },
   {
     name: "Dan",
-    role: "WEBSITE DEVELOPER",
-    location: "cairns",
+    role: "AI & JAVASCRIPT DEVELOPER",
+    location: ["cairns"],
     skills: [
       "NextJS",
       "Node",
@@ -338,14 +356,14 @@ export const teamMembers = [
   {
     name: "Dylan",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "melbourne",
+    location: ["melbourne", "richmond"],
     skills: ["Access", "SQL Server", "VBA", "Power BI"],
     image: dylan,
   },
   {
     name: "Nick",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: null,
+    location: ["thailand"],
     skills: [
       "Access",
       "Excel",
@@ -362,21 +380,21 @@ export const teamMembers = [
   {
     name: "Jamie",
     role: "WORD/POWERPOINT DESIGNER",
-    location: "northernRivers",
+    location: ["northernRivers", "centralCoast", "sydney", "wollongong"],
     skills: ["Word", "Excel", "PowerPoint"],
     image: jamie,
   },
   {
     name: "Linda",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "perth",
+    location: ["perth"],
     skills: ["Excel", "VBA", "Power BI"],
     image: linda,
   },
   {
     name: "Ganesh",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: null,
+    location: ["null"],
     skills: [
       "SharePoint",
       ".NET",
@@ -389,14 +407,14 @@ export const teamMembers = [
   {
     name: "Penny",
     role: "SENIOR ANALYST PROGRAMMER",
-    location: "canberra",
+    location: ["canberra"],
     skills: ["Excel", "Word", "Access", "PowerPoint", "VBA", "VSTO"],
     image: penny,
   },
   {
     name: "Lani",
     role: "SENIOR WORD/POWERPOINT DESIGNER",
-    location: null,
+    location: ["null"],
     skills: ["Word", "PowerPoint"],
     image: lani,
   },

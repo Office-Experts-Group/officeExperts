@@ -20,6 +20,7 @@ const NorthernNswAi = dynamic(() => import("./(components)/NorthernNswAi"));
 const NorthernNswResilience = dynamic(
   () => import("./(components)/NorthernNswResilience"),
 );
+const YourArea = dynamic(() => import("@/components/YourArea"));
 const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 const NorthernNswFaq = dynamic(() => import("./(components)/NorthernNswFaq"));
 const Contact = dynamic(() => import("@/components/Contact"));
@@ -51,6 +52,19 @@ const Page = () => {
       <NorthernNswIntro />
       <NorthernNswStory />
       <NorthernNswRegions />
+      <YourArea
+        place="Northern Rivers NSW"
+        locations={["northernRivers"]}
+        theme="dark"
+        heading="Our roots are in the"
+        headingAccent="Northern Rivers."
+      >
+        <p>
+          Our Northern Rivers consultants help local businesses, farms and
+          community organisations build practical systems, with the depth of a
+          national team that has been doing this for a long time.
+        </p>
+      </YourArea>
       <NorthernNswPlatforms />
       <NorthernNswAi />
       <NorthernNswResilience />

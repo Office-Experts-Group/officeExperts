@@ -14,6 +14,7 @@ const WollongongContext = dynamic(
 );
 const WollongongWhy = dynamic(() => import("./(components)/WollongongWhy"));
 const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
 const Contact = dynamic(() => import("@/components/Contact"));
 
 import {
@@ -88,7 +89,7 @@ const schemaData = {
         "@id": "https://www.officeexperts.com.au#website",
       },
       datePublished: "2026-10-20T00:00:00+11:00",
-      dateModified: "2026-10-20T00:00:00+11:00",
+      dateModified: "2026-12-12T00:00:00+11:00",
       breadcrumb: {
         "@id": `${PAGE_URL}#breadcrumb`,
       },
@@ -153,6 +154,21 @@ const Page = () => {
           altMob="Wollongong coastline"
         />
         <WollongongIntro />
+        <YourArea
+          place="Wollongong"
+          locations={["wollongong"]}
+          theme="dark"
+          heading="Illawarra-based"
+          headingAccent="Microsoft experts."
+        >
+          <p>
+            Our Wollongong consultants work with Illawarra businesses that have
+            outgrown the systems they started with. Whether it is an Access
+            database nobody wants to touch or a workbook running the whole
+            operation, they can assess what to keep, what to rebuild and what to
+            move to the cloud.
+          </p>
+        </YourArea>
         <WollongongServices />
         <WollongongContext />
         <RelatedLinks

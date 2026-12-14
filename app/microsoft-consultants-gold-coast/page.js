@@ -13,6 +13,8 @@ const GoldCoastContext = dynamic(
 );
 const GoldCoastWhy = dynamic(() => import("./(components)/GoldCoastWhy"));
 const Contact = dynamic(() => import("@/components/Contact"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 
 import {
   generateLocalBusinessSchema,
@@ -105,7 +107,56 @@ const Page = () => {
         />
         <GoldCoastIntro />
         <GoldCoastServices />
+        <YourArea
+          place="Gold Coast"
+          locations={["goldCoast"]}
+          theme="dark"
+          heading="Your Gold Coast"
+          headingAccent="consultants."
+        >
+          <p>
+            Busy seasons expose weak systems quickly. Our Gold Coast consultants
+            work with growing businesses to automate bookings, rosters, quoting
+            and reporting, so your team can handle more work without adding more
+            spreadsheets. We can start small and extend the solution as you
+            grow.
+          </p>
+        </YourArea>
         <GoldCoastContext />
+        <RelatedLinks
+          theme="dark"
+          eyebrow="Previous work"
+          heading="Built to handle"
+          headingAccent="more demand"
+          links={[
+            {
+              href: "/case-studies/sporting-goods-agentic-ai-customer-service",
+              title: "Customer tickets resolved in hours, not days",
+              description:
+                "Chained AI agents cut average resolution time from 48 hours to three, with people handling escalations.",
+              image:
+                "/case-studies/sporting-goods-agentic-customer-serviceLg.png",
+              linkText: "Explore our agentic AI customer service",
+            },
+            {
+              href: "/case-studies/sporting-organisation-multi-brand-word-template",
+              title: "One Word template for many brands",
+              description:
+                "Colour themes give each sporting discipline its own identity from a single Master Template.",
+              image: "/case-studies/theme-swap-sample.webp",
+              linkText: "Explore our multi-brand Word template",
+            },
+            {
+              href: "/case-studies/building-consultants-inspection-crm",
+              title: "Quoting that keeps up with enquiries",
+              description:
+                "An automated pipeline replaced manual logging and quoting, freeing the owners to focus on clients.",
+              image:
+                "/case-studies/gm-building-consultants-inspection-crmLg.png",
+              linkText: "Explore our enquiry-to-quote automation",
+            },
+          ]}
+        />
         <GoldCoastWhy />
         <Contact />
       </main>

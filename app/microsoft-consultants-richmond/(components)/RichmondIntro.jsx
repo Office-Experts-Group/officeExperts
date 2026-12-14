@@ -24,14 +24,6 @@ const RichmondIntro = () => (
             {/* Overline rule */}
             <div className={styles.rule} aria-hidden="true" />
 
-            <p className={styles.lead}>
-              Richmond businesses move quickly. A studio takes on three new
-              clients, a venue gets ready for a big weekend, a clinic adds
-              another practitioner, and suddenly the spreadsheet, the Word
-              template or the old Access database that held everything together
-              starts to creak.
-            </p>
-
             <p className={styles.body}>
               We work across the whole Microsoft stack, from Excel, Word and
               Access through to Power Platform, Microsoft 365 and custom AI

@@ -1966,6 +1966,7 @@ export const caseStudies = [
     ],
   },
   {
+    // on LinkedIn
     slug: "environmental-consultancy-word-template-rebuild",
     client: "the client",
     author: "Jamie",

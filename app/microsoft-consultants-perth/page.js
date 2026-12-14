@@ -9,6 +9,7 @@ const PerthServices = dynamic(() => import("./(components)/PerthServices"));
 const PerthContext = dynamic(() => import("./(components)/PerthContext"));
 const PerthWhy = dynamic(() => import("./(components)/PerthWhy"));
 const Contact = dynamic(() => import("@/components/Contact"));
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 
 import {
   generateLocalBusinessSchema,
@@ -46,7 +47,7 @@ const schemaData = {
         "@id": "https://www.officeexperts.com.au#website",
       },
       datePublished: "2026-05-18T00:00:00+08:00",
-      dateModified: "2026-05-18T00:00:00+08:00",
+      dateModified: "2026-12-05T00:00:00+08:00",
       breadcrumb: {
         "@id": `${PAGE_URL}#breadcrumb`,
       },
@@ -97,6 +98,40 @@ const Page = () => {
           altMob="Perth city skyline"
         />
         <PerthIntro />
+        <RelatedLinks
+          theme="light"
+          eyebrow="Past work"
+          heading="Microsoft solutions"
+          headingAccent="we have delivered"
+          links={[
+            {
+              href: "/case-studies/water-education-program-word-powerpoint-templates",
+              title: "Lesson templates for WA curriculum writers",
+              description:
+                "An InDesign layout became working Word and PowerPoint templates with Quick Parts and Slide Masters.",
+              image: "/case-studies/water-education-program-templatesLg.png",
+              linkText: "Explore our Word and PowerPoint lesson templates",
+            },
+            {
+              href: "/case-studies/corporate-group-multi-entity-master-template-suite",
+              title: "Templates for four resources entities",
+              description:
+                "A shared Global Common template keeps four brands consistent without four separate rebuilds.",
+              image:
+                "/case-studies/corporate-group-multi-entity-templatesLg.webp",
+              linkText: "See our multi-entity template suite",
+            },
+            {
+              href: "/case-studies/government-health-master-template-document-transfer",
+              title: "A whole document set, rebranded",
+              description:
+                "A health department received a new Master Template and had its existing documents moved into it.",
+              image:
+                "/case-studies/government-health-master-template-transferLg.png",
+              linkText: "See our Master Template transfer process",
+            },
+          ]}
+        />
         <PerthServices />
         <PerthContext />
         <PerthWhy />

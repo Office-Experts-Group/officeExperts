@@ -13,6 +13,8 @@ const CentralCoastContext = dynamic(
 );
 const CentralCoastFaq = dynamic(() => import("./(components)/CentralCoastFaq"));
 const Contact = dynamic(() => import("@/components/Contact"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 
 import {
   generateLocalBusinessSchema,
@@ -105,7 +107,55 @@ const Page = () => {
         />
         <CentralCoastIntro />
         <CentralCoastServices />
+        <RelatedLinks
+          theme="dark"
+          eyebrow="A few of our projects"
+          heading="Practical tools"
+          headingAccent="at work"
+          links={[
+            {
+              href: "/case-studies/food-manufacturer-excel-costing-workbook",
+              title: "One costing system for a food manufacturer",
+              description:
+                "Disconnected workbooks became a single Excel system that updates costs and margins automatically.",
+              image:
+                "/case-studies/food-manufacturer-excel-costing-workbookLg.png",
+              linkText: "See our Excel costing workbook",
+            },
+            {
+              href: "/case-studies/golf-supplier-sales-data-consolidation",
+              title: "A year of supplier files in one summary",
+              description:
+                "Power Query and Power Pivot combine supplier sales files and compare results year on year.",
+              image: "/case-studies/on-course-golf-sales-summaryLg.png",
+              linkText: "See our supplier sales consolidation",
+            },
+            {
+              href: "/case-studies/research-organisation-access-kanban-planner",
+              title: "A Kanban planner inside Microsoft Access",
+              description:
+                "Drag and drop task columns and due date highlighting, built into the database the client already used.",
+              image: "/case-studies/research-kanban-planner-boardLg.webp",
+              linkText: "See our Kanban planner for Access",
+            },
+          ]}
+        />
         <CentralCoastContext />
+        <YourArea
+          place="Central Coast NSW"
+          locations={["centralCoast"]}
+          theme="dark"
+          heading="Consultants on the"
+          headingAccent="Central Coast."
+        >
+          <p>
+            You don't need to head to Sydney or Newcastle for Microsoft
+            expertise. Our Central Coast consultants help manufacturers, trades
+            and service businesses replace double handling with connected Excel,
+            Access and Power Platform tools, starting with the process that
+            costs you the most time.
+          </p>
+        </YourArea>
         <CentralCoastFaq />
         <Contact />
       </main>

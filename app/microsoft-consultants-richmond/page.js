@@ -11,6 +11,8 @@ const RichmondServices = dynamic(
 const RichmondContext = dynamic(() => import("./(components)/RichmondContext"));
 const RichmondWhy = dynamic(() => import("./(components)/RichmondWhy"));
 const Contact = dynamic(() => import("@/components/Contact"));
+const YourArea = dynamic(() => import("@/components/YourArea"));
+const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 
 import {
   generateLocalBusinessSchema,
@@ -102,6 +104,53 @@ const Page = () => {
           altMob="Richmond and the Melbourne skyline"
         />
         <RichmondIntro />
+        <YourArea
+          place="Richmond VIC"
+          locations={["richmond"]}
+          theme="dark"
+          heading="Right here in"
+          headingAccent="Richmond."
+        >
+          <p>
+            Our Richmond consultants work with small teams, tight deadlines and
+            plenty of client-facing documents. From branded Word and PowerPoint
+            templates to automated proposals and client trackers, they can shape
+            a solution with you and refine it as you use it.
+          </p>
+        </YourArea>
+        <RelatedLinks
+          theme="light"
+          eyebrow="Some of our work"
+          heading="Client documents"
+          headingAccent="made easier"
+          links={[
+            {
+              href: "/case-studies/advisory-branding-template-rollout",
+              title: "Locking a new brand into Word",
+              description:
+                "Eleven advisory templates rebuilt with a custom Formatting tab and branded Quick Parts.",
+              image: "/case-studies/red-fox-advisory-brand-templatesLg.png",
+              linkText: "Explore our branded Word template suite",
+            },
+            {
+              href: "/case-studies/internal-ai-proposal-assistant-azure-migration",
+              title: "An AI assistant that drafts proposals",
+              description:
+                "Call notes and a live rate card become a first-pass proposal inside the real Word template.",
+              image: "/case-studies/internal-ai-proposal-assistant.png",
+              linkText: "See how our AI proposal assistant works",
+            },
+            {
+              href: "/case-studies/financial-planning-word-document-builder",
+              title: "Reports assembled from a heading library",
+              description:
+                "A pop-up form lets financial planning staff pick only the sections each client report needs.",
+              image:
+                "/case-studies/financial-planning-word-document-builder-libraryLg.webp",
+              linkText: "See our Word document builder",
+            },
+          ]}
+        />
         <RichmondServices />
         <RichmondContext />
         <RichmondWhy />
