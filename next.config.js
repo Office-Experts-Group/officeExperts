@@ -44,6 +44,11 @@ const nextConfig = {
         source: "/((?!_next/static).*)",
         headers: [
           { key: "X-Robots-Tag", value: "index, follow, noimageindex" },
+          // Keep build assets out of the index (moved from proxy.js)
+          {
+            source: "/_next/static/:path*",
+            headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+          },
         ],
       },
     ];

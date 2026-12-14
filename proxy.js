@@ -81,17 +81,6 @@ export function proxy(request) {
   const path = request.nextUrl.pathname;
   const normalisedPath = path.toLowerCase();
 
-  // Hashed build assets: cache forever and keep them out of the index
-  if (path.startsWith("/_next/static/") || path.startsWith("/_next/data/")) {
-    const response = NextResponse.next();
-    response.headers.set("X-Robots-Tag", "noindex, nofollow");
-    response.headers.set(
-      "Cache-Control",
-      "public, max-age=31536000, immutable",
-    );
-    return response;
-  }
-
   if (isGoneUrl(normalisedPath)) {
     return new NextResponse(null, {
       status: 410,
@@ -161,7 +150,5 @@ export const config = {
   matcher: [
     // Pages (excludes API routes, static assets, image optimiser and favicon)
     "/((?!api|_next/static|_next/image|favicon.ico).*)",
-    "/_next/static/:path*",
-    "/_next/data/:path*",
   ],
 };
