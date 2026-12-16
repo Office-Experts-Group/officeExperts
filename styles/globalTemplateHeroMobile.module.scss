@@ -1,0 +1,842 @@
+// styles/globalTemplateHeroMobile.module.scss
+// Phone version of the Corporate Global Template hero (under 767 px): one
+// report page with an inspector column beside it. Problem labels are added one
+// at a time, then region by region the pasted mess slides off and the on-brand
+// version clicks in while each label turns into the template feature that
+// fixed it. The band then takes each entity's colour theme, and the finished
+// page slides off as a new messy one slides in.
+// One loop (--loop, 32 s) drives every keyframe and the caption rotation:
+//   Mess 0–20%   Headings 20–40%   Pasting 40–60%   Tables 60–80%   Entities 80–100%
+// Only transform and opacity are animated (captions also switch visibility).
+// Also holds the desktopOnly wrapper, the caption rotation and the pause toggle.
+
+// Sass list access for the timing tables
+@use "sass:list";
+// Tokens and breakpoint mixins (same @use as the other hero modules)
+@use "globals" as *;
+
+// ── Timing (percentages of --loop) ──────────────────────────────────────────
+$chip-in: (3.3%, 6.7%, 10%); // problem labels, one every ~1 s
+$fix: (24%, 44%, 64%); // each region is fixed early in its own beat
+$tags-out: 81%; // features clear for the entities
+$masters-in: 82%;
+$pill-in: (84%, 86%, 88%); // entities and their band colours
+$swap: 96.5%; // finished page starts sliding off
+$snap-ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+
+// Every animated element runs on the shared loop; --t0 freezes it for reduced motion
+@mixin loop($name) {
+  animation-name: $name;
+  animation-duration: var(--loop);
+  animation-delay: var(--t0);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+// Shared look for the problem labels and the template features
+@mixin label-base {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: $white;
+  box-shadow: 0 0.4rem 1rem rgba($black, 0.35);
+}
+
+// ── Switching between the 3D scene and the phone version ───────────────────
+// display: contents keeps the 3D scene's pieces as the hero's grid items
+.desktopOnly {
+  display: contents;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.wrap {
+  grid-area: stage;
+
+  @include tabletUp {
+    display: none;
+  }
+}
+
+.demoRow {
+  margin-top: 0.75rem;
+}
+
+// ── Stage ───────────────────────────────────────────────────────────────────
+.phone {
+  --loop: 32s;
+  --t0: 0s;
+  --pw: clamp(10.5rem, 48vw, 17rem); // page width
+  --ph: calc(var(--pw) * 4 / 3); // page height (3 × 4, as on desktop)
+  --side: 8.25rem; // inspector column
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: clamp(16.5rem, 76vw, 26rem);
+  // Soft lift behind the page and a faint dot grid
+  background:
+    radial-gradient(
+      ellipse 55% 55% at 40% 50%,
+      rgba($accent-on-dark, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(circle, $white-08 1px, transparent 1.5px) 0 0 / 1.25rem
+      1.25rem;
+
+  @include smallPhone {
+    --pw: 9rem;
+    --side: 8rem;
+    gap: 0.5rem;
+  }
+}
+
+// ── The report page ────────────────────────────────────────────────────────
+.page {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: var(--pw);
+  height: var(--ph);
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: $white;
+  box-shadow: 0 0.8rem 1.6rem rgba($black, 0.45);
+  will-change: transform;
+}
+
+.region {
+  position: relative;
+
+  // Brief highlight as the region clicks into place
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba($accent-on-dark, 0.22);
+    opacity: 0;
+  }
+}
+
+.head {
+  height: 37%;
+}
+
+.body {
+  height: 27%;
+}
+
+.tableRegion {
+  height: 36%;
+}
+
+// The off-brand and on-brand versions of a region, stacked
+.layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.6rem;
+  white-space: nowrap; // page text never wraps; the paper clips any overflow
+}
+
+// ── Head ────────────────────────────────────────────────────────────────────
+.oldLogo {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  border: 1.5px dashed $grayText;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $grayText;
+}
+
+.pastedTitle {
+  margin: 0.3rem 0 0 0.4rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: $success;
+}
+
+.pastedHeading {
+  margin: 0.25rem 0 0 -0.2rem;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $error;
+  text-decoration: underline 1.5px;
+}
+
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 1.6rem;
+  margin: 0 -0.6rem;
+  padding: 0 0.6rem;
+  background: $accent;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: $white;
+
+  // Ridge mark at the right of the band
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0.6rem;
+    width: 1.5rem;
+    height: 0.7rem;
+    background: $white;
+    clip-path: polygon(
+      0 100%,
+      35% 10%,
+      60% 60%,
+      75% 35%,
+      100% 100%,
+      88% 100%,
+      75% 60%,
+      60% 85%,
+      35% 40%,
+      12% 100%
+    );
+  }
+}
+
+// An entity's colour theme laid over the band
+.theme {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 0.6rem;
+  text-transform: uppercase;
+  opacity: 0;
+
+  &:nth-child(1) {
+    background: $accent-on-dark;
+    color: $ink;
+  }
+
+  &:nth-child(2) {
+    background: $ink;
+  }
+
+  &:nth-child(3) {
+    background: $success;
+  }
+}
+
+.title {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $ink;
+}
+
+.heading {
+  margin-top: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $accent;
+}
+
+// ── Body ────────────────────────────────────────────────────────────────────
+// Pasted lines: every one a different weight, colour and indent
+.pasted {
+  margin-top: 0.55rem;
+  border-radius: 2px;
+
+  &:nth-child(1) {
+    width: 88%;
+    height: 5px;
+    background: $body;
+  }
+
+  &:nth-child(2) {
+    width: 70%;
+    height: 3px;
+    margin-left: 0.6rem;
+    background: repeating-linear-gradient(
+      to right,
+      $text-primary 0 5px,
+      transparent 5px 7px
+    );
+  }
+
+  &:nth-child(3) {
+    width: 82%;
+    height: 6px;
+    margin-left: -0.3rem;
+    background: $body;
+    box-shadow: 0 0 0 3px $error-bg;
+  }
+
+  &:nth-child(4) {
+    width: 60%;
+    height: 4px;
+    margin-left: 1.4rem;
+    background: $success;
+  }
+
+  &:nth-child(5) {
+    width: 74%;
+    height: 2.5px;
+    background: $grayText;
+  }
+}
+
+// Normal style: one size, one colour, one indent
+.lines {
+  height: calc(100% - 0.9rem);
+  margin-top: 0.55rem;
+  background: repeating-linear-gradient(
+    to bottom,
+    $line-strong 0 4px,
+    transparent 4px 0.6rem
+  );
+}
+
+// ── Table ───────────────────────────────────────────────────────────────────
+.pastedLabel {
+  margin-top: 0.3rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $body;
+}
+
+.tableLabel {
+  margin-top: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $ink;
+}
+
+.messyTable,
+.table {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0.3rem 0 0.6rem;
+
+  span {
+    flex: 1;
+  }
+}
+
+// Heavy uneven borders and cells all over the place
+.messyTable span {
+  border: 1px solid $black;
+  background: linear-gradient(
+      to right,
+      $body 0 22%,
+      transparent 22% 48%,
+      $body 48% 58%,
+      transparent 58% 74%,
+      $body 74% 92%,
+      transparent 92%
+    )
+    center / calc(100% - 0.8rem) 4px no-repeat;
+
+  &:nth-child(2) {
+    border-width: 2.5px;
+    background-position: 30% center;
+  }
+
+  &:nth-child(3) {
+    margin-left: 0.4rem;
+  }
+
+  &:nth-child(4) {
+    border-width: 2px 1px;
+    background-position: 80% center;
+  }
+}
+
+// Default table style: branded header row, banding, aligned cells
+.table {
+  border-bottom: 1.5px solid $line;
+
+  span {
+    background: linear-gradient(
+        to right,
+        $line-strong 0 34%,
+        transparent 34% 52%,
+        $line-strong 52% 64%,
+        transparent 64% 78%,
+        $line-strong 78%
+      )
+      center / calc(100% - 1rem) 4px no-repeat;
+  }
+
+  span:nth-child(1) {
+    background:
+      linear-gradient(
+          to right,
+          $white-75 0 34%,
+          transparent 34% 52%,
+          $white-75 52% 64%,
+          transparent 64% 78%,
+          $white-75 78%
+        )
+        center / calc(100% - 1rem) 4px no-repeat,
+      $accent;
+  }
+
+  span:nth-child(3) {
+    background-color: $light-bg;
+  }
+}
+
+// ── Inspector column ────────────────────────────────────────────────────────
+.side {
+  position: relative;
+  flex: none;
+  width: var(--side);
+  height: var(--ph);
+}
+
+// Lined up with the middle of its page region; the label and feature share it
+.slot {
+  position: absolute;
+  left: 0;
+  display: grid;
+  justify-items: start;
+  transform: translateY(-50%);
+
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  &:nth-child(1) {
+    top: 18.5%;
+  }
+
+  &:nth-child(2) {
+    top: 50.5%;
+  }
+
+  &:nth-child(3) {
+    top: 82%;
+  }
+}
+
+.chip {
+  gap: 0.3rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.35rem;
+  border-radius: $radius-pill;
+  background: $error;
+  font-size: 0.8125rem;
+  @include label-base;
+
+  // Warning dot
+  &::before {
+    content: "!";
+    display: grid;
+    place-items: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: $white;
+    color: $error;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+}
+
+.tag,
+.masters {
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.5rem;
+  background: $accent;
+  font-size: 0.875rem;
+  @include label-base;
+}
+
+.entities {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  transform: translateY(-50%);
+}
+
+.pill {
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem 0.35rem 0.45rem;
+  border-radius: $radius-pill;
+  background: $white-12;
+  font-size: 0.8125rem;
+  @include label-base;
+
+  // The entity's theme colour (first child of .entities is the masters tag)
+  &::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+  }
+
+  &:nth-child(2)::before {
+    background: $accent-on-dark;
+  }
+
+  &:nth-child(3)::before {
+    background: $white;
+  }
+
+  &:nth-child(4)::before {
+    background: $success;
+  }
+}
+
+// ── Keyframes ───────────────────────────────────────────────────────────────
+// Ending: the finished page slides off left and a new messy one slides in
+@keyframes page {
+  0%,
+  #{$swap} {
+    opacity: 1;
+    transform: translateX(0);
+    animation-timing-function: ease-in;
+  }
+  #{$swap + 1.5%} {
+    opacity: 0;
+    transform: translateX(-2rem);
+  }
+  #{$swap + 1.6%} {
+    opacity: 0;
+    transform: translateX(2rem);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.page {
+  @include loop(page);
+}
+
+@for $j from 1 through 3 {
+  $f: list.nth($fix, $j);
+  $c: list.nth($chip-in, $j);
+
+  // The pasted mess slides off as the fix lands; back in, unseen, during the swap
+  @keyframes broken#{$j} {
+    0%,
+    #{$f} {
+      opacity: 1;
+      transform: translateX(0);
+      animation-timing-function: ease-in;
+    }
+    #{$f + 1.2%},
+    #{$swap + 1.5%} {
+      opacity: 0;
+      transform: translateX(-0.5rem);
+    }
+    #{$swap + 1.6%},
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  // The on-brand version clicks in from the template side with one small overshoot
+  @keyframes fixed#{$j} {
+    0%,
+    #{$f + 0.4%} {
+      opacity: 0;
+      transform: translateX(0.75rem);
+      animation-timing-function: $snap-ease;
+    }
+    #{$f + 1.6%} {
+      opacity: 1;
+      transform: translateX(-0.12rem);
+      animation-timing-function: ease-out;
+    }
+    #{$f + 2.2%},
+    #{$swap + 1.5%} {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    #{$swap + 1.6%},
+    100% {
+      opacity: 0;
+      transform: translateX(0.75rem);
+    }
+  }
+
+  @keyframes pulse#{$j} {
+    0%,
+    #{$f + 0.4%} {
+      opacity: 0;
+    }
+    #{$f + 1.2%} {
+      opacity: 1;
+    }
+    #{$f + 3.5%},
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .region:nth-child(#{$j}) {
+    .broken {
+      @include loop(broken#{$j});
+    }
+
+    .fixed {
+      @include loop(fixed#{$j});
+    }
+
+    &::after {
+      @include loop(pulse#{$j});
+    }
+  }
+
+  // Mess: each problem label pops in, then pops off as its region is fixed
+  @keyframes chip#{$j} {
+    0%,
+    #{$c} {
+      opacity: 0;
+      transform: scale(0.5);
+      animation-timing-function: ease-out;
+    }
+    #{$c + 1%} {
+      opacity: 1;
+      transform: scale(1.08);
+      animation-timing-function: ease-in-out;
+    }
+    #{$c + 1.8%},
+    #{$f - 0.4%} {
+      opacity: 1;
+      transform: scale(1);
+      animation-timing-function: ease-in;
+    }
+    #{$f + 0.4%},
+    100% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+
+  // The feature that fixed the region slides in where its label was
+  @keyframes tag#{$j} {
+    0%,
+    #{$f + 0.4%} {
+      opacity: 0;
+      transform: translateX(1rem);
+      animation-timing-function: $snap-ease;
+    }
+    #{$f + 1.6%},
+    #{$tags-out} {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    #{$tags-out + 1.5%},
+    100% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+  }
+
+  .slot:nth-child(#{$j}) {
+    .chip {
+      @include loop(chip#{$j});
+    }
+
+    .tag {
+      @include loop(tag#{$j});
+    }
+  }
+
+  // Entities: each one listed in turn as the band takes its colour theme
+  $p: list.nth($pill-in, $j);
+
+  @keyframes pill#{$j} {
+    0%,
+    #{$p} {
+      opacity: 0;
+      transform: translateX(1rem);
+      animation-timing-function: $snap-ease;
+    }
+    #{$p + 1%},
+    #{$swap} {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    #{$swap + 1.5%},
+    100% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes theme#{$j} {
+    0%,
+    #{$p} {
+      opacity: 0;
+    }
+    #{$p + 0.6%},
+    #{$swap + 1.5%} {
+      opacity: 1;
+    }
+    #{$swap + 1.6%},
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .pill:nth-child(#{$j + 1}) {
+    @include loop(pill#{$j});
+  }
+
+  .theme:nth-of-type(#{$j}) {
+    @include loop(theme#{$j});
+  }
+}
+
+@keyframes masters {
+  0%,
+  #{$masters-in} {
+    opacity: 0;
+    transform: translateX(1rem);
+    animation-timing-function: $snap-ease;
+  }
+  #{$masters-in + 1.2%},
+  #{$swap} {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  #{$swap + 1.5%},
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+.masters {
+  @include loop(masters);
+}
+
+// ── Captions: one per beat, rotating in step with the loop on phones ───────
+// Visible for its fifth of the loop; the outgoing one fades before the next arrives
+@keyframes captionCycle {
+  0% {
+    opacity: 0;
+    visibility: visible;
+    transform: none;
+  }
+  1.2%,
+  18.6% {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  20%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
+  }
+}
+
+.caption {
+  @include mobile {
+    --loop: 32s;
+    --t0: 0s;
+    animation-name: captionCycle;
+    animation-duration: var(--loop);
+    // Caption i starts its fifth at i/5 of the loop
+    animation-delay: calc((var(--i) / 5 - 1) * var(--loop) + var(--t0));
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+}
+
+// ── Pause without JavaScript (WCAG 2.2.2) ───────────────────────────────────
+// A 44 px toggle at the right-hand end of the CTA row; the checkbox inside it
+// pauses the stage and the captions together so they stay in step
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: auto;
+  border-radius: 50%;
+  background: $white-12;
+  cursor: pointer;
+
+  // Pause bars, or a play triangle once paused
+  &::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.8rem;
+    background: linear-gradient(
+      to right,
+      $white 0 35%,
+      transparent 35% 65%,
+      $white 65%
+    );
+  }
+
+  &:has(.pause:checked)::before {
+    background: $white;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  }
+
+  &:has(.pause:focus-visible) {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+
+  @include tabletUp {
+    display: none;
+  }
+}
+
+.pause,
+.hidden {
+  @include visually-hidden;
+}
+
+section:has(.pause:checked) {
+  .phone *,
+  .phone *::after,
+  .caption {
+    animation-play-state: paused;
+  }
+}
+
+// ── Reduced motion: one finished frame (the Entities payoff) and its caption ─
+@media (prefers-reduced-motion: reduce) {
+  .phone,
+  .caption {
+    --t0: calc(var(--loop) * -0.92);
+  }
+
+  .phone *,
+  .phone *::after,
+  .caption {
+    animation-play-state: paused;
+  }
+}

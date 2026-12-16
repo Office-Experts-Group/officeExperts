@@ -3,7 +3,9 @@
 // Client half of the template checker: drop zone, progress list, errors and
 // results. Scanning happens in the visitor's browser (../(scanner)/scanFile),
 // so files are never uploaded. The root's data-phase (idle, scanning, done or
-// error) is read by the hero's stylesheet to change its layout.
+// error) is read by the hero's stylesheet to change its layout. Free checks are
+// capped per browser session; once the cap is hit the drop zone switches to a
+// limit state that points visitors to the contact form.
 
 import { useEffect, useRef, useState } from "react";
 // Accepted file types, size limit, progress steps and messages. The scanner
@@ -19,6 +21,32 @@ import styles from "@/styles/templateScanner.module.scss";
 // reads as a sequence rather than a flash
 const STEP_MS = 280;
 
+// Free checks allowed per visit. sessionStorage clears when the tab closes,
+// so this deters repeat use rather than enforcing a hard limit.
+const SCAN_LIMIT = 3;
+const STORAGE_KEY = "oeg-template-checks";
+
+// Checks used so far this session. Storage can be blocked (private browsing,
+// strict privacy settings), so a failed read counts as none used.
+const readScanCount = () => {
+  try {
+    return Number(sessionStorage.getItem(STORAGE_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+};
+
+// Adds one check to this session's count and returns the new total
+const recordScan = () => {
+  const count = readScanCount() + 1;
+  try {
+    sessionStorage.setItem(STORAGE_KEY, String(count));
+  } catch {
+    // Storage blocked: the limit can't be kept, so the check stays free
+  }
+  return count;
+};
+
 // Sends a GTM event once a scan succeeds (no file content is sent)
 const trackScan = (report) => {
   window.dataLayer?.push({
@@ -31,6 +59,7 @@ const trackScan = (report) => {
 
 const TemplateScanner = ({ sampleUrl = "/downloads/sample-word-template.dotx" }) => {
   const [phase, setPhase] = useState("idle"); // idle | scanning | done | error
+  const [limited, setLimited] = useState(false); // free check limit reached
   const [dragging, setDragging] = useState(false);
   const [fileName, setFileName] = useState("");
   const [steps, setSteps] = useState(STEPS.word);
@@ -44,6 +73,13 @@ const TemplateScanner = ({ sampleUrl = "/downloads/sample-word-template.dotx" })
   const dragDepth = useRef(0);
   const inputRef = useRef(null);
   const chooseRef = useRef(null);
+  const contactRef = useRef(null);
+
+  // Reads this session's usage after hydration, as sessionStorage doesn't
+  // exist on the server and reading it during render would mismatch
+  useEffect(() => {
+    if (readScanCount() >= SCAN_LIMIT) setLimited(true);
+  }, []);
 
   // Ticks progress steps off one at a time, never ahead of the real scan
   useEffect(() => {
@@ -63,8 +99,9 @@ const TemplateScanner = ({ sampleUrl = "/downloads/sample-word-template.dotx" })
     }
   }, [phase, shown, steps.length]);
 
-  const scan = async (file) => {
-    if (!file || phase === "scanning") return;
+  // counts: false for the sample template, which doesn't use up a free check
+  const scan = async (file, { counts = true } = {}) => {
+    if (!file || limited || phase === "scanning") return;
     reached.current = 0;
     pending.current = null;
     setFileName(file.name);
@@ -87,6 +124,9 @@ const TemplateScanner = ({ sampleUrl = "/downloads/sample-word-template.dotx" })
       });
       pending.current = result;
       trackScan(result);
+      // Only successful checks count. The results still show; the limit
+      // state appears when the visitor goes back to the drop zone.
+      if (counts && recordScan() >= SCAN_LIMIT) setLimited(true);
     } catch (err) {
       if (!err?.code) console.error("Template checker:", err);
       setError(errorMessage(err));
@@ -96,11 +136,12 @@ const TemplateScanner = ({ sampleUrl = "/downloads/sample-word-template.dotx" })
 
   // Fetches the sample template from /public and scans it like an upload
   const scanSample = async () => {
+    if (limited) return;
     try {
       const response = await fetch(sampleUrl);
       if (!response.ok) throw new Error(`Sample not found (${response.status})`);
       const blob = await response.blob();
-      scan(new File([blob], sampleUrl.split("/").pop()));
+      scan(new File([blob], sampleUrl.split("/").pop()), { counts: false });
     } catch (err) {
       console.error("Template checker:", err);
       setError(errorMessage(err));
@@ -112,8 +153,9 @@ const TemplateScanner = ({ sampleUrl = "/downloads/sample-word-template.dotx" })
     setPhase("idle");
     setReport(null);
     if (inputRef.current) inputRef.current.value = "";
-    // Wait for the drop zone to render before moving focus to it
-    requestAnimationFrame(() => chooseRef.current?.focus());
+    // Wait for the drop zone to render before moving focus to it. The file
+    // button is disabled at the limit, so focus goes to the contact link.
+    requestAnimationFrame(() => (limited ? contactRef : chooseRef).current?.focus());
   };
 
   // Drag events fire for every child element, so count enters and leaves
@@ -127,7 +169,11 @@ const TemplateScanner = ({ sampleUrl = "/downloads/sample-word-template.dotx" })
       dragDepth.current -= 1;
       if (dragDepth.current <= 0) setDragging(false);
     },
-    onDragOver: (e) => e.preventDefault(),
+    onDragOver: (e) => {
+      e.preventDefault();
+      // Shows a "not allowed" cursor once the limit is reached
+      e.dataTransfer.dropEffect = limited ? "none" : "copy";
+    },
     onDrop: (e) => {
       e.preventDefault();
       dragDepth.current = 0;
@@ -137,7 +183,7 @@ const TemplateScanner = ({ sampleUrl = "/downloads/sample-word-template.dotx" })
   };
 
   const announcement = {
-    idle: "",
+    idle: limited ? `You’ve used the ${SCAN_LIMIT} free checks for this visit.` : "",
     scanning: `Checking ${fileName}`,
     done: report ? `Check complete. ${report.fileName} scored ${report.score} out of 100: ${report.band.label}.` : "",
     error,
@@ -154,21 +200,31 @@ const TemplateScanner = ({ sampleUrl = "/downloads/sample-word-template.dotx" })
       {phase === "idle" && (
         <div
           className={styles.dropzone}
-          data-dragging={dragging}
+          data-dragging={dragging && !limited}
+          data-limited={limited}
           {...dragHandlers}
           // Clicking the empty area opens the file picker too (the buttons
           // below are the keyboard-accessible way in)
-          onClick={(e) => e.target === e.currentTarget && inputRef.current?.click()}
+          onClick={(e) => !limited && e.target === e.currentTarget && inputRef.current?.click()}
         >
           <ScanDocumentSvg className={styles.icon} />
-          {/* Touch screens can't drag and drop, so they get different wording */}
-          <p className={styles.dropTitle}>
-            <span className={styles.pointerText}>Drag and drop your Word file here</span>
-            <span className={styles.touchText}>Check your Word file</span>
-          </p>
-          <p className={styles.dropHint}>
-            Templates (.dotx, .dotm), documents (.docx, .docm) or PDFs, up to {MAX_FILE_MB} MB
-          </p>
+          {limited ? (
+            <>
+              <p className={styles.dropTitle}>You’ve used your free checks</p>
+              <p className={styles.dropHint}>The free check covers {SCAN_LIMIT} files per visit.</p>
+            </>
+          ) : (
+            <>
+              {/* Touch screens can't drag and drop, so they get different wording */}
+              <p className={styles.dropTitle}>
+                <span className={styles.pointerText}>Drag and drop your Word file here</span>
+                <span className={styles.touchText}>Check your Word file</span>
+              </p>
+              <p className={styles.dropHint}>
+                Templates (.dotx, .dotm), documents (.docx, .docm) or PDFs, up to {MAX_FILE_MB} MB
+              </p>
+            </>
+          )}
           <input
             ref={inputRef}
             id="template-checker-file"
@@ -176,17 +232,36 @@ const TemplateScanner = ({ sampleUrl = "/downloads/sample-word-template.dotx" })
             type="file"
             tabIndex={-1}
             accept={ACCEPTED}
+            disabled={limited}
             onChange={(e) => scan(e.target.files?.[0])}
           />
-          <button type="button" ref={chooseRef} className={styles.choose} onClick={() => inputRef.current?.click()}>
+          <button
+            type="button"
+            ref={chooseRef}
+            className={styles.choose}
+            disabled={limited}
+            onClick={() => inputRef.current?.click()}
+          >
             Choose a file
           </button>
-          <button type="button" className={styles.sample} onClick={scanSample}>
+          <button type="button" className={styles.sample} disabled={limited} onClick={scanSample}>
             No file handy? Try our sample template
           </button>
-          <p className={styles.privacy}>
-            The check runs entirely in your browser. Your file isn’t uploaded, stored or seen by anyone.
-          </p>
+          {limited ? (
+            <div className={styles.limit}>
+              <p className={styles.limitText}>
+                For a proper assessment, our Word team can review your templates in full and fix the issues an
+                automated check can’t.
+              </p>
+              <a href="#contact" ref={contactRef} className={styles.choose}>
+                Get your templates reviewed
+              </a>
+            </div>
+          ) : (
+            <p className={styles.privacy}>
+              The check runs entirely in your browser. Your file isn’t uploaded, stored or seen by anyone.
+            </p>
+          )}
         </div>
       )}
 

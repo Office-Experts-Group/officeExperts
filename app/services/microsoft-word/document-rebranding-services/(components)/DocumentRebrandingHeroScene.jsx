@@ -1,9 +1,10 @@
 "use client";
 // app/services/microsoft-word/document-rebranding-services/(components)/DocumentRebrandingHeroScene.jsx
-// Client half of the Document Rebranding hero: the canvas, the empty stage the
-// scene measures, the step buttons and the pause button. Rendered as a fragment
-// so each piece is its own grid item in the hero's layout.
-// three.js is imported only after the page is idle, so it never delays the H1.
+// Client half of the Document Rebranding hero (tablet and desktop): the canvas,
+// the empty stage the scene measures, the step buttons and the pause button.
+// Rendered as a fragment so each piece is its own grid item in the hero's layout.
+// three.js is imported only after the page is idle, so it never delays the H1,
+// and never at all on phones, which get the CSS-only DocumentRebrandingHeroMobile.
 // Beat changes and progress are written straight to the DOM, so React never
 // re-renders while the animation plays.
 
@@ -14,6 +15,9 @@ import styles from "@/styles/documentRebrandingHero.module.scss";
 import { BEATS } from "../(heroScene)/documentRebrandingTimeline";
 // Play and pause icons
 import { PauseIcon, PlayIcon } from "../(svgs)/DocumentRebrandingHeroSvgs";
+
+// Matches the tabletUp mixin: below this the phone animation runs instead
+const WIDE_QUERY = "(min-width: 767px)";
 
 const DocumentRebrandingHeroScene = ({ children }) => {
   const canvasRef = useRef(null);
@@ -46,13 +50,14 @@ const DocumentRebrandingHeroScene = ({ children }) => {
     const canvas = canvasRef.current;
     const root = canvas.closest("section");
     rootRef.current = root;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReduced(reducedMotion);
-    if (reducedMotion) setPlaying(false);
-    showBeat(0);
-
+    const wide = window.matchMedia(WIDE_QUERY);
+    const idle = "requestIdleCallback" in window;
     let cancelled = false;
-    const start = async () => {
+    let started = false;
+    let handle = null;
+
+    // Builds the scene (three.js arrives as its own lazy chunk here)
+    const build = async (reducedMotion) => {
       try {
         const { createDocumentRebrandingScene } = await import(
           "../(heroScene)/createDocumentRebrandingScene"
@@ -77,16 +82,32 @@ const DocumentRebrandingHeroScene = ({ children }) => {
       }
     };
 
-    // Wait for idle (Safari has no requestIdleCallback)
-    const idle = "requestIdleCallback" in window;
-    const handle = idle
-      ? window.requestIdleCallback(start, { timeout: 2000 })
-      : window.setTimeout(start, 300);
+    // Starts once, and only on tablet and desktop widths
+    const begin = () => {
+      if (started || !wide.matches) return;
+      started = true;
+      wide.removeEventListener("change", begin);
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setReduced(reducedMotion);
+      if (reducedMotion) setPlaying(false);
+      showBeat(0);
+      // Wait for idle (Safari has no requestIdleCallback)
+      handle = idle
+        ? window.requestIdleCallback(() => build(reducedMotion), { timeout: 2000 })
+        : window.setTimeout(() => build(reducedMotion), 300);
+    };
+
+    // Phones never fetch three.js; if the window is widened later, start then
+    begin();
+    if (!started) wide.addEventListener("change", begin);
 
     return () => {
       cancelled = true;
-      if (idle) window.cancelIdleCallback(handle);
-      else window.clearTimeout(handle);
+      wide.removeEventListener("change", begin);
+      if (handle !== null) {
+        if (idle) window.cancelIdleCallback(handle);
+        else window.clearTimeout(handle);
+      }
       sceneRef.current?.dispose();
       sceneRef.current = null;
       delete root.dataset.ready;

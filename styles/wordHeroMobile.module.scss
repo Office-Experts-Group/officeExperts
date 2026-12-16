@@ -1,0 +1,879 @@
+// styles/wordHeroMobile.module.scss
+// Phone version of the Word hub hero (WordHeroMobile.jsx), the desktopOnly
+// wrapper for the 3D scene, and the phone caption rotation. Everything here
+// shows only below 767 px; from tabletUp the three.js scene takes over.
+// Only transform and opacity are animated, all on one loop.
+//
+// Loop (percentages of $loop, 6.4 s a beat):
+//   0–20    beat 0  messy quote, two stray copies fanned behind it, red glow
+//   20–40   beat 1  copies merge, the ink wipe turns the page into the master
+//                   template, style names appear in the style area
+//   40–60   beat 2  fill-in fields type themselves, Quick Parts block docks
+//   60–80   beat 3  identical copies are dealt from the master to the team
+//   80–100  beat 4  copies swap for existing PDF and InDesign files, then the
+//                   ink rolls back up to the messy copy (the cycle restarts)
+
+// Colour tokens, breakpoint mixins and visually-hidden
+@use "globals" as *;
+
+// One loop shared by every keyframe and the caption rotation
+$loop: 32s;
+
+// Reduced-motion still, as a share of the loop: the middle of beat 3, where
+// the finished master and the team's identical copies are all on screen
+$still: 0.7;
+
+// Plays a keyframe on the shared loop. $offset (a share of the loop, or a calc
+// expression) shifts one element's timing. Every segment between keyframes
+// uses $timing. The pause checkbox stops everything in step, and reduced
+// motion holds the $still frame instead of playing.
+@mixin loop($name, $offset: 0, $timing: ease-in-out) {
+  animation-name: $name;
+  animation-duration: var(--loop);
+  animation-timing-function: $timing;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-delay: calc(var(--loop) * #{$offset});
+
+  section:has(.pause:checked) & {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-play-state: paused;
+    animation-delay: calc(var(--loop) * (#{$offset} - #{$still}));
+  }
+}
+
+// Georgia is a system font (nothing downloads): it's the "wrong font" on the
+// messy copy
+$wrong-font: Georgia, "Times New Roman", serif;
+
+// ── Wrappers ────────────────────────────────────────────────────────────────
+
+// Hides the 3D scene (canvas, stage, steps, pause) on phones. From tabletUp,
+// display: contents keeps each of its children a direct item of the hero grid
+.desktopOnly {
+  display: none;
+
+  @include tabletUp {
+    display: contents;
+  }
+}
+
+// display: contents puts the scene in the stage area and the pause toggle at
+// the end of the CTA row
+.phone {
+  display: contents;
+
+  @include tabletUp {
+    display: none;
+  }
+}
+
+// Phone captions rotate on the same loop as the scene, one per beat, so they
+// stay in step without JavaScript (tablet and desktop switch on data-beat)
+.caption {
+  @include mobile {
+    --loop: #{$loop};
+    @include loop(turn, calc((var(--i) - 5) / 5));
+  }
+}
+
+// ── Stage ───────────────────────────────────────────────────────────────────
+
+.scene {
+  --loop: #{$loop};
+  position: relative;
+  grid-area: stage;
+  height: clamp(16.5rem, 76vw, 26rem);
+  overflow: hidden;
+}
+
+// Red wash while the quote is broken, accent glow once it's fixed
+.alert,
+.glow {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.alert {
+  background: radial-gradient(closest-side, rgba($error, 0.22), rgba($error, 0));
+  @include loop(alert);
+}
+
+.glow {
+  background: radial-gradient(
+    closest-side,
+    rgba($accent-on-dark, 0.18),
+    rgba($accent-on-dark, 0)
+  );
+  @include loop(calm);
+}
+
+// Fixed-size composition centred in the stage, so nothing reflows
+.desk {
+  position: absolute;
+  inset: 0;
+  height: 16rem;
+  margin: auto;
+}
+
+// ── Label above the page (one per beat) ─────────────────────────────────────
+
+.labels {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  justify-items: center;
+}
+
+.label {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: $white;
+  @include loop(turn, calc((var(--i) - 5) / 5));
+
+  &::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: $accent-on-dark;
+  }
+
+  // Beat 0 is the problem
+  &:first-child::before {
+    background: $error;
+  }
+}
+
+// ── Sheets fanned behind the page ───────────────────────────────────────────
+
+.sheet {
+  position: absolute;
+  top: 2.5rem;
+  inset-inline: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+  width: 10.5rem;
+  height: 13.5rem;
+  margin-inline: auto;
+  padding: 2.125rem 0.5rem 0.75rem;
+  background: $white;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.75rem 1.5rem rgba($black, 0.35);
+  @include loop(sheet);
+}
+
+// --x and --r set the fan; everything sits on the strip that sticks out. The
+// tilt leans the tops in, so the strip is widest at the bottom, by the labels
+.left {
+  --x: -4rem;
+  --r: 5deg;
+}
+
+.right {
+  --x: 4rem;
+  --r: -5deg;
+  align-items: flex-end;
+
+  .tags {
+    justify-items: end;
+  }
+
+  .oldMark {
+    background: $accent-dark;
+    border-radius: 50%;
+  }
+}
+
+.marks {
+  display: grid;
+}
+
+.oldMark,
+.newMark {
+  grid-area: 1 / 1;
+  width: 1.5rem;
+  height: 1rem;
+}
+
+.oldMark {
+  background: $grayText;
+  border-radius: 0.125rem;
+}
+
+.newMark {
+  background: $accent;
+  border-radius: 0.25rem;
+  @include loop(brandMark);
+}
+
+.lines {
+  width: 3rem;
+  height: 2.5rem;
+  background: repeating-linear-gradient($line 0 0.25rem, transparent 0.25rem 0.625rem);
+}
+
+.tags {
+  display: grid;
+  margin-top: auto;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.version,
+.team,
+.source {
+  grid-area: 1 / 1;
+}
+
+.version {
+  color: $error;
+  @include loop(versionTag);
+}
+
+.team {
+  color: $accent;
+  @include loop(teamTag);
+}
+
+.source {
+  color: $text-secondary;
+  @include loop(sourceTag);
+}
+
+// ── The page ────────────────────────────────────────────────────────────────
+
+.page {
+  position: absolute;
+  top: 2.5rem;
+  inset-inline: 0;
+  z-index: 2;
+  width: 10.5rem;
+  height: 13.5rem;
+  margin-inline: auto;
+  border-radius: 0.375rem;
+  box-shadow: 0 1.25rem 2.5rem rgba($black, 0.45);
+}
+
+// Messy copy underneath, master template on top
+.layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: $white;
+  border-radius: inherit;
+}
+
+// The ink wipe: the box slides down from above the page while the master
+// slides up inside it by the same amount, so the master stays still and is
+// uncovered top to bottom (transforms only, no clip-path)
+.wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  @include loop(wipe);
+}
+
+.branded {
+  @include loop(unwipe);
+
+  .strip {
+    font-weight: 700;
+    color: $ink;
+  }
+}
+
+// Leading edge of the wipe
+.ink {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 1.25rem;
+  background: linear-gradient(rgba($accent, 0), rgba($accent, 0.25));
+  @include loop(ink);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: $accent;
+  }
+}
+
+// File name bar at the top of each layer
+.strip {
+  display: flex;
+  align-items: center;
+  height: 1.5rem;
+  padding-inline: 0.5rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  color: $text-secondary;
+  background: $light-bg;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  font-size: 0.8125rem;
+  color: $text-primary;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: $ink;
+}
+
+.mark {
+  width: 1rem;
+  height: 1rem;
+  background: $accent;
+  border-radius: 0.25rem;
+}
+
+.oldLogo {
+  font-family: $wrong-font;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: $gray;
+
+  .mark {
+    background: $line-strong;
+    border-radius: 0;
+  }
+}
+
+.rule {
+  height: 2px;
+  background: $accent;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $accent;
+}
+
+.titleOld {
+  font-family: $wrong-font;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.25rem;
+  white-space: nowrap;
+}
+
+// Spelling error (en-AU flags "harbor")
+.typo {
+  text-decoration: underline wavy $error;
+  text-decoration-skip-ink: none;
+}
+
+.fieldLabel {
+  width: 2.625rem;
+  color: $text-secondary;
+}
+
+.value {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  overflow: hidden;
+  padding-inline: 0.375rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: $ink;
+  background: $light-bg;
+  border-radius: 0.25rem;
+}
+
+// Slides right in steps, so the value looks typed
+.cover {
+  position: absolute;
+  inset: 0;
+  background: $light-bg;
+  @include loop(type, 0, steps(12));
+}
+
+.field + .field .cover {
+  @include loop(type, 0.045, steps(9));
+}
+
+.bar {
+  width: 50%;
+  height: 0.375rem;
+  background: $line;
+  border-radius: 0.1875rem;
+}
+
+.terms {
+  display: grid;
+  place-items: center;
+  height: 3.125rem;
+  margin-top: auto;
+  color: $text-muted;
+  border: 1px dashed $line-strong;
+  border-radius: 0.375rem;
+}
+
+.termsOld {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  height: 3.125rem;
+  margin-top: auto;
+  font-family: $wrong-font;
+  font-style: italic;
+  color: $gray;
+
+  .bar {
+    width: 90%;
+    background: $grayText;
+  }
+
+  .bar + .bar {
+    width: 70%;
+    margin-left: 0.5rem;
+  }
+}
+
+// ── Style area (left of the page) ───────────────────────────────────────────
+
+.styleArea {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 0.5rem);
+  width: 4.25rem;
+  height: 100%;
+  @include loop(styleArea);
+}
+
+// Each name appears as the ink reaches its line
+.styleTag {
+  position: absolute;
+  top: 2.125rem;
+  right: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+  color: $white-75;
+  @include loop(tag);
+
+  &:nth-child(2) {
+    top: 4.25rem;
+    @include loop(tag, 0.01);
+  }
+
+  &:nth-child(3) {
+    top: 8.75rem;
+    @include loop(tag, 0.03);
+  }
+}
+
+// ── Quick Parts block ───────────────────────────────────────────────────────
+
+.block {
+  position: absolute;
+  inset: auto 0.625rem 0.625rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+  height: 3.125rem;
+  padding: 0.375rem 0.5rem;
+  background: $light-bg;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.5rem 1.25rem rgba($black, 0.18);
+  @include loop(dock);
+
+  .bar {
+    width: 100%;
+  }
+
+  .bar + .bar {
+    width: 70%;
+  }
+}
+
+.blockHead {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1rem;
+  color: $accent;
+}
+
+// Tab naming the deliverable while the block flies in
+.pill {
+  position: absolute;
+  top: -0.75rem;
+  right: -1.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.125rem;
+  color: $white;
+  background: $accent;
+  border-radius: $radius-pill;
+  @include loop(pill);
+}
+
+// ── Pause toggle (end of the CTA row) ───────────────────────────────────────
+
+.toggle {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  grid-area: actions;
+  justify-self: end;
+  align-self: start;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: $white;
+  background: $white-08;
+  border-radius: 50%;
+  cursor: pointer;
+
+  // Pause bars, swapped for a play triangle while paused
+  &::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.875rem;
+    background: linear-gradient(
+      to right,
+      currentColor 35%,
+      transparent 35% 65%,
+      currentColor 65%
+    );
+  }
+
+  &:has(.pause:checked)::before {
+    background: currentColor;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  }
+
+  &:has(.pause:focus-visible) {
+    outline: 2px solid $white;
+    outline-offset: 2px;
+  }
+
+  // Nothing plays with reduced motion, so there's nothing to pause
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+.pause,
+.hidden {
+  @include visually-hidden;
+}
+
+// ── Keyframes ───────────────────────────────────────────────────────────────
+
+// Captions and labels: each holds for its own beat (offset by --i) and fades
+// out before the next fades in, so two never show at once
+@keyframes turn {
+  0%,
+  18% {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+  19%,
+  99% {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+    visibility: hidden;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+}
+
+// Beat 0 red wash, back on as the cycle restarts
+@keyframes alert {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  24%,
+  96% {
+    opacity: 0;
+  }
+  99.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+// Accent glow from beat 1 to beat 4
+@keyframes calm {
+  0%,
+  20% {
+    opacity: 0.25;
+  }
+  26%,
+  95% {
+    opacity: 1;
+  }
+  99.5%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+// Beat 0 fanned; beat 1 merge into the page; beat 3 dealt from the master;
+// beat 4 a quick swing out and back while the labels swap
+@keyframes sheet {
+  0%,
+  20%,
+  64%,
+  80%,
+  84.5%,
+  100% {
+    opacity: 1;
+    transform: translateX(var(--x)) rotate(var(--r));
+  }
+  23%,
+  60% {
+    opacity: 0;
+    transform: none;
+  }
+  82% {
+    opacity: 1;
+    transform: translateX(calc(var(--x) * 1.6)) rotate(calc(var(--r) * 2));
+  }
+}
+
+// Brand logo on the sheets from beat 3, off again as the cycle restarts
+@keyframes brandMark {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  23%,
+  97% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+
+// Sheet labels: version (beat 0), team (beat 3), source file (beat 4)
+@keyframes versionTag {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  21.5%,
+  97.5% {
+    opacity: 0;
+  }
+  99%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes teamTag {
+  0%,
+  59% {
+    opacity: 0;
+  }
+  60%,
+  81.25% {
+    opacity: 1;
+  }
+  82%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sourceTag {
+  0%,
+  81.25% {
+    opacity: 0;
+  }
+  82%,
+  97.5% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+
+// Beat 1 wipe down (23–31%), beat 4 roll back up (96–99%)
+@keyframes wipe {
+  0%,
+  23% {
+    transform: translateY(-100%);
+  }
+  31%,
+  96% {
+    transform: none;
+  }
+  99%,
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes unwipe {
+  0%,
+  23% {
+    transform: translateY(100%);
+  }
+  31%,
+  96% {
+    transform: none;
+  }
+  99%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes ink {
+  0%,
+  22.5% {
+    opacity: 0;
+  }
+  23.5%,
+  30% {
+    opacity: 1;
+  }
+  31.5%,
+  95.5% {
+    opacity: 0;
+  }
+  96.5%,
+  98.5% {
+    opacity: 1;
+  }
+  99.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+// Beat 1 style names in, gone with the style area at the start of beat 3
+@keyframes tag {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateX(0.375rem);
+  }
+  26%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  91%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes styleArea {
+  0%,
+  59% {
+    opacity: 1;
+  }
+  60.5%,
+  99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+// Beat 2 typing (41–45%, plus an offset for the second field)
+@keyframes type {
+  0%,
+  41% {
+    transform: none;
+  }
+  45%,
+  98.5% {
+    transform: translateX(101%);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+// Beat 2 Quick Parts block flies in (49–53%), leaves as the cycle restarts
+@keyframes dock {
+  0%,
+  49% {
+    opacity: 0;
+    transform: translateX(10rem);
+  }
+  53%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+  97.5%,
+  100% {
+    opacity: 0;
+    transform: translateX(10rem);
+  }
+}
+
+// Tab gone before beat 3, when the right-hand sheet comes back
+@keyframes pill {
+  0%,
+  58.5% {
+    opacity: 1;
+  }
+  59.5%,
+  99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

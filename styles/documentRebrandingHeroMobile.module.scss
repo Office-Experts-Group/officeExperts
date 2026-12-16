@@ -1,0 +1,697 @@
+// styles/documentRebrandingHeroMobile.module.scss
+// Phone version of the Document Rebranding hero (under 767 px): a CSS-only
+// "paint roller" rebrand. Three pages sit in a messy fan while red problem
+// labels are added one at a time, a roller rolls the new brand down each page,
+// then the pages square up and the deliverables stamp on beside them.
+// One loop (--loop, 24 s) drives every keyframe and the caption rotation:
+//   Beat 1 Off brand  0–33.3%   Beat 2 Rebrand  33.3–66.7%   Beat 3 On brand  66.7–100%
+// Only transform and opacity are animated (captions also switch visibility).
+// Also holds the desktopOnly wrapper, the caption rotation and the pause toggle.
+
+// Sass modules for list access and building the transform strings
+@use "sass:list";
+@use "sass:string";
+// Tokens and breakpoint mixins (same @use as the other hero modules)
+@use "globals" as *;
+
+// ── Timing (percentages of --loop) ──────────────────────────────────────────
+$chip-in: (4.2%, 8.4%, 12.6%, 16.8%); // problem labels, one every 1 s
+$roll-start: (36%, 44%, 52%); // roller starts on each page
+$roll: 5%; // each roll takes 1.2 s
+$label-in: (72.5%, 75.5%, 78.5%); // deliverables stamp on
+$roll-ease: cubic-bezier(0.45, 0, 0.55, 1);
+$move-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+// Page placements as [x in page widths, y in page heights, rotation]
+$messy: ((-0.8, -0.03, -7deg), (0, -0.08, 3deg), (0.8, 0.04, 8deg));
+$neat: ((-0.84, 0.03, -4deg), (-0.77, 0, -1.5deg), (-0.7, -0.03, 1deg));
+
+// A placement from the lists above as a transform
+@function place($p) {
+  @return string.unquote(
+    "translate(calc(var(--w) * #{list.nth($p, 1)}), calc(var(--h) * #{list.nth($p, 2)})) rotate(#{list.nth($p, 3)})"
+  );
+}
+
+// Every animated element runs on the shared loop; --t0 freezes it for reduced motion
+@mixin loop($name) {
+  animation-name: $name;
+  animation-duration: var(--loop);
+  animation-delay: var(--t0);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+// ── Switching between the 3D scene and the phone version ───────────────────
+// display: contents keeps the 3D scene's pieces as the hero's grid items
+.desktopOnly {
+  display: contents;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// ── Stage ───────────────────────────────────────────────────────────────────
+.phone {
+  --loop: 24s;
+  --t0: 0s;
+  --w: clamp(7rem, 30vw, 9.25rem); // page width
+  --h: calc(var(--w) * 1.4125); // A4 proportions
+  position: relative;
+  grid-area: stage;
+  height: clamp(16.5rem, 76vw, 26rem);
+  // Soft lift behind the pages and a faint dot grid
+  background:
+    radial-gradient(
+      ellipse 60% 55% at 50% 52%,
+      rgba($accent-on-dark, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(circle, $white-08 1px, transparent 1.5px) 0 0 / 1.25rem
+      1.25rem;
+
+  @include smallPhone {
+    --w: 6.5rem;
+  }
+
+  @include tabletUp {
+    display: none;
+  }
+}
+
+.deck {
+  position: absolute;
+  inset: 0;
+}
+
+// ── Pages ───────────────────────────────────────────────────────────────────
+.page {
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  top: calc(50% - var(--h) / 2);
+  width: var(--w);
+  height: var(--h);
+  border-radius: 0.4rem;
+  background: $white;
+  box-shadow: 0 0.75rem 1.5rem rgba($black, 0.45);
+  will-change: transform;
+}
+
+// One face of a page; the on-brand face sits in .wipe on top of the off-brand one
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.55rem 0.55rem;
+  overflow: hidden;
+  border-radius: inherit;
+  background: $white;
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.5rem;
+  margin: 0 -0.55rem;
+  padding: 0 0.55rem;
+}
+
+// Brand mark: a circle with a peak inside (the triangle is ::after)
+.mark {
+  position: relative;
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: $white;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(50% 22%, 80% 74%, 20% 74%);
+  }
+}
+
+.name {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.title {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: $ink;
+}
+
+.rule {
+  width: 1.5rem;
+  height: 3px;
+  margin-top: 0.35rem;
+  border-radius: 2px;
+}
+
+// Placeholder text lines
+.lines {
+  flex: 1;
+  margin-top: 0.6rem;
+  background: repeating-linear-gradient(
+    to bottom,
+    $line-strong 0 4px,
+    transparent 4px 0.6rem
+  );
+}
+
+.footer {
+  height: 2px;
+  margin-top: 0.4rem;
+}
+
+// On brand: the same identity on every page
+.fixed {
+  .band {
+    background: $accent;
+    color: $white;
+  }
+
+  .mark::after,
+  .rule,
+  .footer {
+    background: $accent;
+  }
+}
+
+// Client letter: old square green logo, set in the wrong (serif) font
+.oldLogo {
+  .band {
+    color: $success;
+    box-shadow: inset 0 -1px $line;
+  }
+
+  .mark {
+    border-radius: 0.15rem;
+    background: $success;
+
+    &::after {
+      background: $white;
+      clip-path: polygon(50% 25%, 75% 50%, 50% 75%, 25% 50%);
+    }
+  }
+
+  .name,
+  .title {
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .name {
+    font-weight: 400;
+  }
+
+  .rule,
+  .footer {
+    background: $grayText;
+  }
+}
+
+// Annual report: stretched logo on a grey band, headings in the wrong blue
+.stretched {
+  .band {
+    background: $darkGrayText;
+    color: $white;
+  }
+
+  .mark {
+    margin-inline: 0.2rem 0.35rem;
+    transform: scale(1.6, 0.7);
+
+    &::after {
+      background: $darkGrayText;
+    }
+  }
+
+  .name {
+    transform: scaleX(1.2);
+    transform-origin: left;
+  }
+
+  .title {
+    color: $accent-on-dark;
+  }
+
+  .rule,
+  .footer {
+    background: $accent-on-dark;
+  }
+}
+
+// Proposal: wrong-blue band, oversized logo on the right, red headings
+.wrongBlue {
+  .band {
+    background: $accent-on-dark;
+    color: $ink;
+  }
+
+  .mark {
+    order: 1;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-left: auto;
+    background: $ink;
+
+    &::after {
+      background: $accent-on-dark;
+    }
+  }
+
+  .title {
+    color: $error;
+  }
+
+  .rule,
+  .footer {
+    background: $error;
+  }
+}
+
+// ── The roller reveal ───────────────────────────────────────────────────────
+// .wipe slides down from above the page while .reveal slides up by the same
+// amount, so the on-brand face stays put and is uncovered from the top down
+.wipe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.reveal {
+  position: absolute;
+  inset: 0;
+}
+
+// Moves exactly like .wipe; the roller rides its bottom edge
+.track {
+  position: absolute;
+  inset: 0;
+}
+
+.roller {
+  position: absolute;
+  left: -7%;
+  right: -7%;
+  bottom: 0;
+  height: 0.8rem;
+  border-radius: $radius-pill;
+  background: linear-gradient(
+    to bottom,
+    $accent-on-dark,
+    $accent 45%,
+    $accent-dark
+  );
+  box-shadow: 0 0.3rem 0.7rem rgba($black, 0.4);
+  transform: translateY(50%);
+
+  // Handle
+  &::after {
+    content: "";
+    position: absolute;
+    right: 12%;
+    bottom: 100%;
+    width: 0.2rem;
+    height: 1.3rem;
+    border-radius: 0.1rem;
+    background: $white-75;
+    transform: rotate(18deg);
+    transform-origin: bottom;
+  }
+}
+
+// ── Problem labels (beat 1) ─────────────────────────────────────────────────
+.chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem 0.35rem 0.4rem;
+  border-radius: $radius-pill;
+  background: $error;
+  color: $white;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 0.4rem 1rem rgba($black, 0.35);
+
+  // Warning dot
+  &::before {
+    content: "!";
+    display: grid;
+    place-items: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: $white;
+    color: $error;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  // Corners round the fan: top left, top right, bottom left, bottom right.
+  // Kept near the pages on wide phones rather than out at the stage edges.
+  &:nth-of-type(1) {
+    top: 0.5rem;
+    left: max(0.25rem, 50% - var(--w) * 1.55);
+  }
+
+  &:nth-of-type(2) {
+    top: 0.5rem;
+    right: max(0.25rem, 50% - var(--w) * 1.55);
+  }
+
+  &:nth-of-type(3) {
+    bottom: 0.5rem;
+    left: max(0.25rem, 50% - var(--w) * 1.55);
+  }
+
+  &:nth-of-type(4) {
+    bottom: 0.5rem;
+    right: max(0.25rem, 50% - var(--w) * 1.55);
+  }
+}
+
+// ── Deliverables (beat 3), beside the squared-up stack ─────────────────────
+.labels {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - var(--w) * 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  transform: translateY(-50%);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem 0.5rem 0.65rem;
+  border-radius: 0.5rem;
+  background: $accent;
+  color: $white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 0.5rem 1.2rem rgba($black, 0.4);
+  transform-origin: left center;
+
+  // Tick
+  &::before {
+    content: "";
+    width: 0.35rem;
+    height: 0.7rem;
+    margin: 0 0.15rem 0.15rem;
+    border: solid $white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+}
+
+// ── Keyframes, one set per element ──────────────────────────────────────────
+@for $j from 1 through 3 {
+  $go: 66.7% + ($j - 1) * 0.8%;
+  $back: 94% + ($j - 1) * 0.3%;
+  $s: list.nth($roll-start, $j);
+  $e: $s + $roll;
+
+  // Beat 3: the messy fan squares up into a neat stack; rewinds at the loop end
+  @keyframes page#{$j} {
+    0%,
+    #{$go} {
+      transform: place(list.nth($messy, $j));
+      animation-timing-function: $move-ease;
+    }
+    #{$go + 5%},
+    #{$back} {
+      transform: place(list.nth($neat, $j));
+      animation-timing-function: $move-ease;
+    }
+    #{$back + 5%},
+    100% {
+      transform: place(list.nth($messy, $j));
+    }
+  }
+
+  // Beat 2: the reveal window rolls down; rewinds upward at the loop end
+  @keyframes wipe#{$j} {
+    0%,
+    #{$s} {
+      transform: translateY(-100%);
+      animation-timing-function: $roll-ease;
+    }
+    #{$e},
+    94.5% {
+      transform: translateY(0);
+      animation-timing-function: $move-ease;
+    }
+    98.5%,
+    100% {
+      transform: translateY(-100%);
+    }
+  }
+
+  // Equal and opposite to wipe#{$j}, so the on-brand face never moves
+  @keyframes reveal#{$j} {
+    0%,
+    #{$s} {
+      transform: translateY(100%);
+      animation-timing-function: $roll-ease;
+    }
+    #{$e},
+    94.5% {
+      transform: translateY(0);
+      animation-timing-function: $move-ease;
+    }
+    98.5%,
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  // Beat 2: the roller fades in at the top, rolls with the window, fades out
+  @keyframes roll#{$j} {
+    0%,
+    #{$s - 1.5%} {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    #{$s} {
+      opacity: 1;
+      transform: translateY(-100%);
+      animation-timing-function: $roll-ease;
+    }
+    #{$e} {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #{$e + 1.5%},
+    100% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+  }
+
+  .page:nth-child(#{$j}) {
+    @include loop(page#{$j});
+
+    .wipe {
+      @include loop(wipe#{$j});
+    }
+
+    .reveal {
+      @include loop(reveal#{$j});
+    }
+
+    .track {
+      @include loop(roll#{$j});
+    }
+  }
+
+  // Beat 3: each deliverable stamps on, holds and clears before the rewind
+  $in: list.nth($label-in, $j);
+
+  @keyframes label#{$j} {
+    0%,
+    #{$in} {
+      opacity: 0;
+      transform: scale(1.4);
+      animation-timing-function: ease-in;
+    }
+    #{$in + 0.8%} {
+      opacity: 1;
+      transform: scale(0.95);
+      animation-timing-function: ease-out;
+    }
+    #{$in + 1.5%},
+    93% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    95%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  .label:nth-child(#{$j}) {
+    @include loop(label#{$j});
+  }
+}
+
+// Beat 1: each problem label pops in, holds, and all clear just before beat 2
+@for $k from 1 through 4 {
+  $in: list.nth($chip-in, $k);
+
+  @keyframes chip#{$k} {
+    0%,
+    #{$in} {
+      opacity: 0;
+      transform: scale(0.5);
+      animation-timing-function: ease-out;
+    }
+    #{$in + 1%} {
+      opacity: 1;
+      transform: scale(1.08);
+      animation-timing-function: ease-in-out;
+    }
+    #{$in + 1.8%},
+    30.5% {
+      opacity: 1;
+      transform: scale(1);
+      animation-timing-function: ease-in;
+    }
+    32.5%,
+    100% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+
+  .chip:nth-of-type(#{$k}) {
+    @include loop(chip#{$k});
+  }
+}
+
+// ── Captions: one per beat, rotating in step with the loop on phones ───────
+// Visible for its third of the loop; the outgoing one fades before the next arrives
+@keyframes captionCycle {
+  0% {
+    opacity: 0;
+    visibility: visible;
+    transform: none;
+  }
+  2%,
+  31% {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  33.3%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
+  }
+}
+
+.caption {
+  @include mobile {
+    --loop: 24s;
+    --t0: 0s;
+    animation-name: captionCycle;
+    animation-duration: var(--loop);
+    // Caption i starts its third at i/3 of the loop
+    animation-delay: calc((var(--i) / 3 - 1) * var(--loop) + var(--t0));
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+}
+
+// ── Pause without JavaScript (WCAG 2.2.2) ───────────────────────────────────
+// A 44 px toggle at the right-hand end of the CTA row; the checkbox inside it
+// pauses the stage and the captions together so they stay in step
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: auto;
+  border-radius: 50%;
+  background: $white-12;
+  cursor: pointer;
+
+  // Pause bars, or a play triangle once paused
+  &::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.8rem;
+    background: linear-gradient(
+      to right,
+      $white 0 35%,
+      transparent 35% 65%,
+      $white 65%
+    );
+  }
+
+  &:has(.pause:checked)::before {
+    background: $white;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  }
+
+  &:has(.pause:focus-visible) {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+
+  @include tabletUp {
+    display: none;
+  }
+}
+
+.pause,
+.hidden {
+  @include visually-hidden;
+}
+
+section:has(.pause:checked) {
+  .phone *,
+  .caption {
+    animation-play-state: paused;
+  }
+}
+
+// ── Reduced motion: one finished frame (the On brand payoff) and its caption ─
+@media (prefers-reduced-motion: reduce) {
+  .phone,
+  .caption {
+    --t0: calc(var(--loop) * -0.85);
+  }
+
+  .phone *,
+  .caption {
+    animation-play-state: paused;
+  }
+}

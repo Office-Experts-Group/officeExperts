@@ -1,9 +1,10 @@
 "use client";
 // app/services/microsoft-word/corporate-global-template-solution/(components)/GlobalTemplateHeroScene.jsx
-// Client half of the Corporate Global Template hero: the canvas, the empty
-// stage the canvas frames, the step buttons and the pause button. Rendered as
-// a fragment so each is its own grid item in the hero's layout.
-// three.js loads lazily after the page is idle, so it never delays the H1.
+// Client half of the Corporate Global Template hero (tablet and desktop): the
+// canvas, the empty stage the canvas frames, the step buttons and the pause
+// button. Rendered as a fragment so each is its own grid item in the hero's layout.
+// three.js loads lazily after the page is idle, so it never delays the H1, and
+// never at all on phones, which get the CSS-only GlobalTemplateHeroMobile.
 // beat and progress updates write straight to the DOM, so React never
 // re-renders while the animation plays.
 
@@ -12,6 +13,9 @@ import { useEffect, useRef, useState } from "react";
 import styles from "@/styles/globalTemplateHero.module.scss";
 // Step labels only: a plain module with no three.js in it
 import { BEATS } from "../(heroScene)/globalTemplateTimeline";
+
+// Matches the tabletUp mixin: below this the phone animation runs instead
+const WIDE_QUERY = "(min-width: 767px)";
 
 const GlobalTemplateHeroScene = ({ children }) => {
   const canvasRef = useRef(null);
@@ -27,12 +31,11 @@ const GlobalTemplateHeroScene = ({ children }) => {
     const root = canvas?.closest("section");
     if (!canvas || !stage || !root) return undefined;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReduced(reducedMotion);
-    if (reducedMotion) setPlaying(false);
-
+    const wide = window.matchMedia(WIDE_QUERY);
+    const idle = "requestIdleCallback" in window;
     let cancelled = false;
-    let idleId = 0;
+    let started = false;
+    let idleId = null;
 
     // Marks the current step and shows its caption
     const onBeat = (beat) => {
@@ -50,7 +53,8 @@ const GlobalTemplateHeroScene = ({ children }) => {
       });
     };
 
-    const start = async () => {
+    // Builds the scene (three.js arrives as its own lazy chunk here)
+    const build = async (reducedMotion) => {
       try {
         const { createGlobalTemplateScene } = await import(
           "../(heroScene)/createGlobalTemplateScene"
@@ -75,17 +79,31 @@ const GlobalTemplateHeroScene = ({ children }) => {
       }
     };
 
-    // Wait for idle (Safari has no requestIdleCallback)
-    if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(start, { timeout: 2000 });
-    } else {
-      idleId = window.setTimeout(start, 300);
-    }
+    // Starts once, and only on tablet and desktop widths
+    const begin = () => {
+      if (started || !wide.matches) return;
+      started = true;
+      wide.removeEventListener("change", begin);
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setReduced(reducedMotion);
+      if (reducedMotion) setPlaying(false);
+      // Wait for idle (Safari has no requestIdleCallback)
+      idleId = idle
+        ? window.requestIdleCallback(() => build(reducedMotion), { timeout: 2000 })
+        : window.setTimeout(() => build(reducedMotion), 300);
+    };
+
+    // Phones never fetch three.js; if the window is widened later, start then
+    begin();
+    if (!started) wide.addEventListener("change", begin);
 
     return () => {
       cancelled = true;
-      if ("cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
-      window.clearTimeout(idleId);
+      wide.removeEventListener("change", begin);
+      if (idleId !== null) {
+        if (idle) window.cancelIdleCallback(idleId);
+        else window.clearTimeout(idleId);
+      }
       sceneRef.current?.dispose();
       sceneRef.current = null;
       delete root.dataset.ready;

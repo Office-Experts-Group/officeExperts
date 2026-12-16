@@ -5,7 +5,9 @@
 // a pure function of time, which gives pause, seek, loop and reduced-motion
 // stills for free. Edit this file to change the story.
 //
-// Story: one Ridge Group report page arrives full of pasted mess. Translucent
+// Story: one Ridge Group report page arrives full of pasted mess. The camera
+// opens on the full view of the page, and the red problem labels are added one
+// at a time, top to bottom, while it drifts in slowly. Translucent
 // tracing slips from the Global Common template slide over each region in
 // turn (headings, pasted text, table) and the page aligns to them underneath.
 // The payoff fans the sibling entity reports up behind it in their own colour
@@ -16,8 +18,10 @@
 // PACE stretches the whole story in real time: 1 = original speed, 1.5 =
 // half as slow again. Raise it to give viewers longer to read each beat.
 export const PACE = 1.5;
-const STORY_LOOP = 20;
-export const LOOP = STORY_LOOP * PACE; // real seconds
+// 1.2 s longer than before: the opening holds the full view until every label
+// has been on screen for 3 real seconds or more
+const STORY_LOOP = 21.2;
+export const LOOP = STORY_LOOP * PACE; // real seconds (31.8)
 export const FOV = 26; // long-lens feel, shared by every hero
 
 // ── Sizes (world units, 100 design px = 1 unit) ─────────────────────────────
@@ -54,18 +58,25 @@ export const TILES = [
   { name: "Entity masters", glyph: "pages", region: 3 },
 ];
 
-// Problem chips in arrival order. The opening macro shot sits on the pasted
-// text, so its chips land first. Positions: wide and tall arrangements.
+// Problem chips in arrival order: top to bottom down the page (head, pasted
+// text, table), so they read in the same order the fixes happen.
+// Positions: wide and tall arrangements.
 export const CHIPS = [
+  { label: "Which logo?", region: 0, wide: [1.0, 2.25], tall: [1.2, 2.06] },
+  { label: "Off-brand colour", region: 0, wide: [2.15, 1.55], tall: [1.4, 1.62] },
+  { label: "Old styles", region: 0, wide: [2.1, 0.95], tall: [1.5, 0.98] },
   { label: "Foreign font", region: 1, wide: [-2.05, 0.35], tall: [-1.5, 0.42] },
   { label: "Pasted formatting", region: 1, wide: [-2.2, -0.2], tall: [1.35, -0.12] },
   { label: "Font size 13.5", region: 1, wide: [-2.0, -0.75], tall: [-1.45, -0.6] },
-  { label: "Off-brand colour", region: 0, wide: [2.15, 1.55], tall: [1.4, 1.62] },
-  { label: "Which logo?", region: 0, wide: [1.0, 2.25], tall: [1.2, 2.06] },
-  { label: "Old styles", region: 0, wide: [2.1, 0.95], tall: [1.5, 0.98] },
   { label: "Table unstyled", region: 2, wide: [2.15, -1.05], tall: [1.4, -1.12] },
   { label: "Mixed alignment", region: 2, wide: [1.0, -2.25], tall: [-1.25, -2.2] },
 ];
+
+// Labels are added one at a time once the page has landed (0.6 story s). The
+// last arrives at 3.41 and the camera leaves the full view at 5.5, so even it
+// is readable for 3 real seconds.
+const CHIP_START = 0.75;
+const CHIP_GAP = 0.38;
 
 // Sibling entity reports that fan up behind the page in the payoff, each in
 // its own colour theme (the names of palette entries in the textures file)
@@ -80,11 +91,11 @@ export const SIBLINGS = [
 // the scene's clock, step buttons and progress tracks run in real time.
 // `jump` is just after the camera arrives; `still` is the reduced-motion frame.
 export const BEATS = [
-  { label: "Mess", start: 0, end: 4.3, jump: 0.2, still: 3.6 },
-  { label: "Headings", start: 4.3, end: 7.8, jump: 5.1, still: 7.5 },
-  { label: "Pasting", start: 7.8, end: 11.3, jump: 8.6, still: 11.0 },
-  { label: "Tables", start: 11.3, end: 14.8, jump: 12.1, still: 14.7 },
-  { label: "Entities", start: 14.8, end: STORY_LOOP, jump: 15.9, still: 17.8 },
+  { label: "Mess", start: 0, end: 5.5, jump: 0, still: 4.8 },
+  { label: "Headings", start: 5.5, end: 9.0, jump: 6.3, still: 8.7 },
+  { label: "Pasting", start: 9.0, end: 12.5, jump: 9.8, still: 12.2 },
+  { label: "Tables", start: 12.5, end: 16.0, jump: 13.3, still: 15.9 },
+  { label: "Entities", start: 16.0, end: STORY_LOOP, jump: 17.1, still: 19.0 },
 ].map((b) => ({
   ...b,
   start: b.start * PACE,
@@ -104,14 +115,14 @@ export const beatAt = (t) => {
 // region; the slip slides in from `dir` (+1 from the left, -1 from the right),
 // always from the side away from that beat's tiles so they never cross.
 const FIXES = [
-  { region: 0, arrive: 5.1, dir: -1 },
-  { region: 1, arrive: 8.6, dir: 1 },
-  { region: 2, arrive: 12.1, dir: -1 },
+  { region: 0, arrive: 6.3, dir: -1 },
+  { region: 1, arrive: 9.8, dir: 1 },
+  { region: 2, arrive: 13.3, dir: -1 },
 ];
 const HOLD = 2.7; // camera holds every close-up this long (> 2 s real)
-const FREEZE = 3.8; // time stops, colour drains, tremble stops
-const PAYOFF = 14.8; // camera starts its pull back to the wide shot
-const FOLD = 18.7; // CRT-off of everything
+const FREEZE = 5.0; // time stops, colour drains, tremble stops
+const PAYOFF = 16.0; // camera starts its pull back to the wide shot
+const FOLD = 19.9; // CRT-off of everything
 
 // Slip choreography inside each fix, relative to `arrive`
 const SLIP_IN = 0.75; // slide starts
@@ -205,15 +216,16 @@ export const layout = (n) => {
     popY: [popY(0), popY(1), popY(2)],
     payoffScale: lerp(1, s, n),
     shots: {
-      // Extreme close-up on the first pasted errors
-      macro: box(
-        { c: [-1.55, 0.02, 0], w: 2.9, h: 1.6, yaw: 12, pitch: 4 },
-        { c: [-0.85, 0.15, 0], w: 2.5, h: 1.7, yaw: 10, pitch: 4 },
+      // Opening full view: the page shot a touch wider and from the other
+      // side, so the camera drifts slowly into it while the labels arrive
+      open: box(
+        { c: [0, 0.02, 0], w: 6.7, h: 5.4, yaw: -4, pitch: 4 },
+        { c: [0, 0.0, 0], w: 5.05, h: 4.85, yaw: -3, pitch: 4 },
       ),
-      // The whole broken page and its chips
+      // The whole broken page and its chips (with room for the hold's push-in)
       page: box(
-        { c: [0, 0.02, 0], w: 6.1, h: 4.95, yaw: 8, pitch: 3 },
-        { c: [0, 0.0, 0], w: 4.6, h: 4.4, yaw: 6, pitch: 3 },
+        { c: [0, 0.02, 0], w: 6.45, h: 5.2, yaw: 8, pitch: 3 },
+        { c: [0, 0.0, 0], w: 4.85, h: 4.65, yaw: 6, pitch: 3 },
       ),
       // Headings: region and its two tiles on the left, seen from above left
       head: box(
@@ -240,23 +252,23 @@ export const layout = (n) => {
 };
 
 // ── Camera ──────────────────────────────────────────────────────────────────
-// [time, shot]. Two keys with the same shot are a hold (slow push-in);
-// different shots are a travel (eased, pulling back a little in the middle).
+// [time, shot, mode]. Two keys with the same shot are a hold (slow push-in);
+// different shots are a travel (eased, pulling back a little in the middle),
+// except "drift": a slow creep across the opening with no pull-back.
 // The last key matches the first, so the loop is seamless.
 const CAM_KEYS = [
-  [0, "macro"],
-  [1.3, "macro"],
-  [2.6, "page"],
-  [4.3, "page"],
-  [5.1, "head"],
-  [7.8, "head"],
-  [8.6, "body"],
-  [11.3, "body"],
-  [12.1, "table"],
-  [14.8, "table"],
-  [16.0, "wide"],
-  [18.9, "wide"],
-  [STORY_LOOP, "macro"], // arrives exactly on the first frame
+  [0, "open"],
+  [FREEZE, "page", "drift"],
+  [5.5, "page"],
+  [6.3, "head"],
+  [9.0, "head"],
+  [9.8, "body"],
+  [12.5, "body"],
+  [13.3, "table"],
+  [16.0, "table"],
+  [17.2, "wide"],
+  [20.1, "wide"],
+  [STORY_LOOP, "open"], // arrives exactly on the first frame
 ];
 const PUSH = 0.035; // hold push-in
 const TRAVEL_PULL = 0.16; // extra distance at the middle of a travel
@@ -284,13 +296,17 @@ const cameraAt = (t, L, aspect) => {
   let k = 0;
   while (k < CAM_KEYS.length - 2 && t >= CAM_KEYS[k + 1][0]) k++;
   const [t0, s0] = CAM_KEYS[k];
-  const [t1, s1] = CAM_KEYS[k + 1];
+  const [t1, s1, mode] = CAM_KEYS[k + 1];
   const p = seg(t, t0, t1);
   let shot;
   let factor;
   if (s0 === s1) {
     shot = L.shots[s0];
     factor = 1 - PUSH * smooth(p);
+  } else if (mode === "drift") {
+    // Gentle glide at full distance, so the hold after it starts where it ends
+    shot = mixShot(L.shots[s0], L.shots[s1], smooth(p));
+    factor = 1;
   } else {
     const e = easeInOut(p);
     shot = mixShot(L.shots[s0], L.shots[s1], e);
@@ -320,7 +336,7 @@ const focusWeights = (t) => {
   const fix = FIXES.map(({ arrive }) =>
     smooth(seg(t, arrive - 0.6, arrive)) * (1 - smooth(seg(t, arrive + HOLD, arrive + HOLD + 0.6))),
   );
-  const all = Math.max(1 - smooth(seg(t, 4.4, 5.0)), smooth(seg(t, PAYOFF, PAYOFF + 0.6)));
+  const all = Math.max(1 - smooth(seg(t, FREEZE + 0.6, FREEZE + 1.2)), smooth(seg(t, PAYOFF, PAYOFF + 0.6)));
   return { fix, all };
 };
 
@@ -333,7 +349,7 @@ export const storyAt = (tRaw, L, aspect) => {
   const frozen = t >= FREEZE;
 
   // Colour drains to grey while time stops, then returns as the fix begins
-  const grey = smooth(seg(t, FREEZE, FREEZE + 0.25)) * (1 - smooth(seg(t, 4.4, 4.9)));
+  const grey = smooth(seg(t, FREEZE, FREEZE + 0.25)) * (1 - smooth(seg(t, FREEZE + 0.6, FREEZE + 1.1)));
 
   // Everything folds away together at the end
   const fold = crtOff(seg(t, FOLD, FOLD + 0.8));
@@ -413,18 +429,19 @@ export const storyAt = (tRaw, L, aspect) => {
     };
   });
 
-  // Chips: pile up faster and faster (square-root spacing), tremble in steps
-  // until the freeze, pop off with a CRT-off when their region is fixed
-  const N = CHIPS.length;
+  // Chips: added one at a time in the full view, tremble in steps (building
+  // up to the freeze, so each sits still as it lands), pop off with a CRT-off
+  // when their region is fixed
+  const chaos = frozen ? 0 : smooth(seg(t, 0.6, FREEZE));
   const chips = CHIPS.map((chip, i) => {
-    const born = 0.45 + 3.1 * Math.sqrt(i / N);
+    const born = CHIP_START + i * CHIP_GAP;
     const pin = snap(seg(t, born, born + 0.3));
     const k = CHIPS.filter((c) => c.region === chip.region).indexOf(chip);
     const fixAt = FIXES[chip.region].arrive + SLIP_ALIGN + 0.06 * k;
     const off = crtOff(seg(t, fixAt, fixAt + 0.35));
     const [x, y] = L.chips[i];
-    const jx = frozen ? 0 : (hash(step * 1.7 + i * 3.1) - 0.5) * 0.05;
-    const jy = frozen ? 0 : (hash(step * 2.3 + i * 5.7) - 0.5) * 0.04;
+    const jx = (hash(step * 1.7 + i * 3.1) - 0.5) * 0.05 * chaos;
+    const jy = (hash(step * 2.3 + i * 5.7) - 0.5) * 0.04 * chaos;
     return {
       pos: [x + jx, y + jy, 0.3 + i * 0.01],
       sx: pin * off.sx,

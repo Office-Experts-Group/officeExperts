@@ -5,7 +5,9 @@
 // The three.js scene is lazy-loaded after the page is idle (requestIdleCallback
 // plus a dynamic import), so three.js never delays the H1. While it plays, the
 // scene writes data-beat and the progress bars straight to the DOM, so React
-// does not re-render every frame.
+// does not re-render every frame. Phones (under 767 px) never load three.js:
+// they get the CSS-only WordHeroMobile, and the scene only starts if the
+// window is later widened past the breakpoint.
 
 import { useEffect, useRef, useState } from "react";
 
@@ -46,9 +48,12 @@ const WordHeroScene = ({ children }) => {
     const root = canvas.closest("section");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReduced(reducedMotion);
-    showBeat(root, 0);
+
+    // Matches the tabletUp mixin; below it the phone animation shows instead
+    const wide = window.matchMedia("(min-width: 767px)");
 
     let cancelled = false;
+    let idle = null;
     const start = async () => {
       try {
         const { createWordScene } = await import("@/utils/wordScene/createWordScene");
@@ -71,14 +76,30 @@ const WordHeroScene = ({ children }) => {
     };
 
     // Wait until the browser is idle (Safari has no requestIdleCallback)
-    const idle = window.requestIdleCallback
-      ? window.requestIdleCallback(start, { timeout: 2000 })
-      : window.setTimeout(start, 300);
+    const begin = () => {
+      showBeat(root, 0);
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(start, { timeout: 2000 })
+        : window.setTimeout(start, 300);
+    };
+
+    // Phone widths stop here, so the three.js chunk is never requested.
+    // If the window is widened past the breakpoint, start the scene then.
+    const onWiden = (event) => {
+      if (!event.matches) return;
+      wide.removeEventListener("change", onWiden);
+      begin();
+    };
+    if (wide.matches) begin();
+    else wide.addEventListener("change", onWiden);
 
     return () => {
       cancelled = true;
-      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
+      wide.removeEventListener("change", onWiden);
+      if (idle !== null) {
+        if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+        else window.clearTimeout(idle);
+      }
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };

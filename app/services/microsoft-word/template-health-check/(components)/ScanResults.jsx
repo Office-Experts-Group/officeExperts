@@ -6,7 +6,7 @@
 // once a scan finishes.
 
 import { useEffect, useRef, useState } from "react";
-// The Word report builder (../(scanner)/reportDocx) loads only when someone
+// The PDF report builder (../(scanner)/reportPdf) loads only when someone
 // downloads a report, keeping it out of the page's initial JavaScript.
 // Tabbed list of issues and passed checks
 import IssueList from "./IssueList";
@@ -31,43 +31,36 @@ const reportName = (fileName, ext) => {
 // Saves a Blob through a temporary download link
 const saveFile = (blob, name) => {
   const url = URL.createObjectURL(blob);
-  const link = Object.assign(document.createElement("a"), {
-    href: url,
-    download: name,
-  });
+  const link = Object.assign(document.createElement("a"), { href: url, download: name });
   document.body.appendChild(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
-// Downloads the report as a branded Word document. If building it fails for
-// any reason, the visitor still gets the plain-text version.
+// Downloads the report as a branded PDF in the master template's style. A
+// PDF keeps the look without handing over the template's Word styles. If
+// building it fails for any reason, the visitor still gets a text version.
 const downloadReport = async (report) => {
   try {
-    const { reportDocx, loadLogo } = await import("../(scanner)/reportDocx");
-    // /public/logo.png (also the site's social sharing image)
-    const logo = await loadLogo("/logo.png");
-    saveFile(
-      await reportDocx(report, { logo }),
-      reportName(report.fileName, "docx"),
+    const { reportPdf, loadImage } = await import("../(scanner)/reportPdf");
+    // Report artwork in /public/template-checker, loaded together. Any that
+    // fail are left out of the PDF rather than stopping it.
+    const [logoGrey, logo, cover, partner] = await Promise.all(
+      ["report-logo-grey.png", "report-logo.png", "report-cover.jpg", "report-partner.png"].map((file) =>
+        loadImage(`/template-checker/${file}`),
+      ),
     );
+    saveFile(await reportPdf(report, { logoGrey, logo, cover, partner }), reportName(report.fileName, "pdf"));
   } catch (error) {
-    console.error(
-      "Template checker: Word report failed, saving text instead",
-      error,
-    );
+    console.error("Template checker: PDF report failed, saving text instead", error);
     const { reportText } = await import("../(scanner)/reportText");
-    saveFile(
-      new Blob([reportText(report)], { type: "text/plain;charset=utf-8" }),
-      reportName(report.fileName, "txt"),
-    );
+    saveFile(new Blob([reportText(report)], { type: "text/plain;charset=utf-8" }), reportName(report.fileName, "txt"));
   }
 };
 
 // Colour level for a category bar: full marks, fine, or poor
-const areaLevel = (c) =>
-  c.score >= c.weight ? "full" : c.score / c.weight < 0.5 ? "low" : "mid";
+const areaLevel = (c) => (c.score >= c.weight ? "full" : c.score / c.weight < 0.5 ? "low" : "mid");
 
 // Scores show whole numbers where possible (12, not 12.0)
 const formatScore = (n) => (Number.isInteger(n) ? n : n.toFixed(1));
@@ -75,7 +68,7 @@ const formatScore = (n) => (Number.isInteger(n) ? n : n.toFixed(1));
 const ScanResults = ({ report, onReset }) => {
   const [category, setCategory] = useState(null);
   const [ringValue, setRingValue] = useState(0);
-  const [saving, setSaving] = useState(false); // building the Word report
+  const [saving, setSaving] = useState(false); // building the PDF report
   const rootRef = useRef(null);
   const headingRef = useRef(null);
   const issuesRef = useRef(null);
@@ -104,12 +97,7 @@ const ScanResults = ({ report, onReset }) => {
     <div ref={rootRef} className={styles.results}>
       <div className={styles.summary} data-tone={report.band.tone}>
         <div className={styles.scoreBlock}>
-          <svg
-            className={styles.ring}
-            viewBox="0 0 120 120"
-            aria-hidden="true"
-            focusable="false"
-          >
+          <svg className={styles.ring} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
             <circle className={styles.ringTrack} cx="60" cy="60" r="52" />
             <circle
               className={styles.ringFill}
@@ -146,8 +134,7 @@ const ScanResults = ({ report, onReset }) => {
               <strong>{counts.critical}</strong> critical
             </li>
             <li data-severity="warning">
-              <strong>{counts.warning}</strong>{" "}
-              {counts.warning === 1 ? "warning" : "warnings"}
+              <strong>{counts.warning}</strong> {counts.warning === 1 ? "warning" : "warnings"}
             </li>
             <li data-severity="tip">
               <strong>{counts.tip}</strong> {counts.tip === 1 ? "tip" : "tips"}
@@ -177,7 +164,7 @@ const ScanResults = ({ report, onReset }) => {
               setSaving(false);
             }}
           >
-            {saving ? "Preparing report…" : "Download report"}
+            {saving ? "Preparing report…" : "Download PDF report"}
           </button>
           <button type="button" className={styles.textButton} onClick={onReset}>
             Check another file
@@ -188,9 +175,7 @@ const ScanResults = ({ report, onReset }) => {
       <div className={styles.overview}>
         <div className={styles.panel}>
           <h4 className={styles.panelTitle}>Scores by area</h4>
-          <p className={styles.panelHint}>
-            Select an area to see just its issues.
-          </p>
+          <p className={styles.panelHint}>Select an area to see just its issues.</p>
           <ul className={styles.areas}>
             {report.categories.map((c) => (
               <li key={c.id}>
@@ -208,15 +193,10 @@ const ScanResults = ({ report, onReset }) => {
                   </span>
                   {/* --fill drives the bar width (0–1) */}
                   <span className={styles.bar} aria-hidden="true">
-                    <span
-                      className={styles.barFill}
-                      style={{ "--fill": c.score / c.weight }}
-                    />
+                    <span className={styles.barFill} style={{ "--fill": c.score / c.weight }} />
                   </span>
                   <span className={styles.areaIssues}>
-                    {c.issues
-                      ? `${c.issues} ${c.issues === 1 ? "issue" : "issues"}`
-                      : "No issues"}
+                    {c.issues ? `${c.issues} ${c.issues === 1 ? "issue" : "issues"}` : "No issues"}
                   </span>
                 </button>
               </li>
@@ -265,12 +245,8 @@ const ScanResults = ({ report, onReset }) => {
           empty file can't look like a well-built one */}
       {notApplicable.length > 0 && (
         <details className={styles.notes}>
-          <summary className={styles.naToggle}>
-            Checks that don’t apply to this file ({notApplicable.length})
-          </summary>
-          <p className={styles.panelHint}>
-            These aren’t counted in the score, either way.
-          </p>
+          <summary className={styles.naToggle}>Checks that don’t apply to this file ({notApplicable.length})</summary>
+          <p className={styles.panelHint}>These aren’t counted in the score, either way.</p>
           {/* Reuses the file facts layout: the check on the left, why it doesn't apply on the right */}
           <dl className={`${styles.facts} ${styles.naFacts}`}>
             {notApplicable.map((n) => (
@@ -299,13 +275,12 @@ const ScanResults = ({ report, onReset }) => {
         <div>
           <p className={styles.ctaTitle}>Want these issues fixed properly?</p>
           <p className={styles.ctaBody}>
-            Our Word team has been building and repairing templates since 2000.
-            We’ll review your templates, explain what we find, and clean them up
-            or rebuild them so they work the way they should.
+            Our Word team has been building and repairing templates since 2000. We’ll review your templates, explain
+            what we find, and clean them up or rebuild them so they work the way they should.
           </p>
         </div>
         <div className={styles.ctaActions}>
-          <a href="#contact" className={`btn ${styles.ctaBtn}`}>
+          <a href="#contact" className="btn">
             Talk to our Word team
           </a>
           <a href="/services/microsoft-word" className={styles.ctaLink}>
@@ -315,9 +290,8 @@ const ScanResults = ({ report, onReset }) => {
       </div>
 
       <p className={styles.disclaimer}>
-        This automated check gives an indication only. Some checks use rules of
-        thumb, so a few results may not apply to your file. A review by our team
-        covers what an automated check can’t.
+        This automated check gives an indication only. Some checks use rules of thumb, so a few results may not apply to
+        your file. A review by our team covers what an automated check can’t.
       </p>
     </div>
   );

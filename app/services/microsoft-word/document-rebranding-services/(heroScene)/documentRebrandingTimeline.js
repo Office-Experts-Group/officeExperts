@@ -6,26 +6,27 @@
 // and reduced-motion stills for free.
 //
 // Story in three long scenes:
-//   1. Off brand (0–7 s): five documents that should share one brand pop into a
-//      messy pile. Each carries a slightly different logo, and some use the wrong
-//      colours or fonts. The camera starts in macro on a stretched logo and pulls
-//      out as red chips pile up faster and faster. Freeze: colour drains to grey.
-//   2. Rebrand (7–17 s): the pile lines up in a row and the camera trucks along it.
+//   1. Off brand (0–9 s): the camera opens on the full view of the pile. Five
+//      documents that should share one brand pop in, back to front, each with a
+//      slightly different logo and some in the wrong colours or fonts. Once the
+//      pile is in, the red problem labels are added one at a time, clockwise
+//      round the pile, while the camera drifts in slowly. Freeze: colour drains.
+//   2. Rebrand (9–19 s): the pile lines up in a row and the camera trucks along it.
 //      A tracing sheet carrying the new brand slides over each page out of register,
 //      its corner marks line up, it presses down and the page locks to the brand.
 //      Colour returns only where a fix lands. One deliverable tile docks per page.
-//   3. On brand (17–24 s): the rebranded set settles into a 3 + 2 arrangement flat
+//   3. On brand (19–26 s): the rebranded set settles into a 3 + 2 arrangement flat
 //      to camera with every tile readable, then everything switches off (CRT-off)
-//      and the camera returns to the opening macro shot for a seamless loop.
+//      and the camera returns to the opening wide shot for a seamless loop.
 
 // ── Timing (real seconds) ───────────────────────────────────────────────────
-// Longer scenes than the playbook's 16–22 s guide, as requested: three beats with
-// generous holds so each change is readable before the camera moves on.
-export const LOOP = 24;
-const FREEZE = 6.2; // tremble stops, colour drains
-const FIX = 7.0; // pile starts lining up
-const PAYOFF = 17.0; // row settles into the final set
-const FOLD = 22.6; // CRT-off begins
+// The opening is 2 s longer than before so every label gets 3 s or more on
+// screen before the freeze; everything after it is shifted by the same 2 s.
+export const LOOP = 26;
+const FREEZE = 8.2; // tremble stops, colour drains
+const FIX = 9.0; // pile starts lining up
+const PAYOFF = 19.0; // row settles into the final set
+const FOLD = 24.6; // CRT-off begins
 
 export const FOV = 26;
 
@@ -37,35 +38,40 @@ export const TILE_H = 0.74;
 export const DOC_COUNT = 5;
 
 // When the tracing sheet locks onto each page (one every 1.55 s)
-export const LOCKS = [9.2, 10.75, 12.3, 13.85, 15.4];
+export const LOCKS = [11.2, 12.75, 14.3, 15.85, 17.4];
 
-// When each page pops into the pile. Page 1 (the stretched logo) comes first
-// because the opening macro shot sits on it.
-const APPEAR = [0.5, 0.12, 1.0, 0.8, 1.25];
+// When each page pops into the pile: back to front (draw order 0 → 4), so each
+// new page lands on top of the last and the pile builds up in the wide shot
+const APPEAR = [0.15, 0.45, 0.3, 0.75, 0.6];
 
-// Step buttons and captions. `jump` is just after the camera arrives (what a
-// step button seeks to) and `still` is the frame shown with reduced motion.
+// Step buttons and captions. `jump` is what a step button seeks to and `still`
+// is the frame shown with reduced motion (Off brand: every label is in).
 export const BEATS = [
-  { label: "Off brand", start: 0, end: FIX, jump: 0.3, still: 5.9 },
-  { label: "Rebrand", start: FIX, end: PAYOFF, jump: 8.5, still: 11.4 },
-  { label: "On brand", start: PAYOFF, end: LOOP, jump: 18.6, still: 20.5 },
+  { label: "Off brand", start: 0, end: FIX, jump: 0, still: 7.9 },
+  { label: "Rebrand", start: FIX, end: PAYOFF, jump: 10.5, still: 13.4 },
+  { label: "On brand", start: PAYOFF, end: LOOP, jump: 20.6, still: 22.5 },
 ];
 
-// Problem chips: label, anchor in the pile, and which page it trembles with.
-// Anchors sit in gaps around the pile, clear of the logos they describe.
+// Problem chips: label and anchor in the pile. Listed clockwise from the top
+// left, which is also the order they're added in. Anchors sit in gaps around
+// the pile, clear of the logos they describe.
 export const CHIPS = [
-  { label: "Logo stretched", x: -0.45, y: 1.93 },
   { label: "Old logo", x: -2.35, y: 1.86 },
+  { label: "Logo stretched", x: -0.45, y: 1.93 },
   { label: "Wrong blue", x: 1.6, y: 1.62 },
   { label: "Off-brand colours", x: 2.95, y: 0.2 },
-  { label: "Pixelated logo", x: -2.6, y: -0.2 },
-  { label: "Wrong font", x: -1.0, y: -2.0 },
-  { label: "Footer out of date", x: 1.05, y: -2.0 },
   { label: "Which version?", x: 2.8, y: -0.95 },
+  { label: "Footer out of date", x: 1.05, y: -2.0 },
+  { label: "Wrong font", x: -1.0, y: -2.0 },
+  { label: "Pixelated logo", x: -2.6, y: -0.2 },
 ];
 
-// Square-root spacing: chips arrive faster and faster ("generated accumulation")
-const CHIP_TIMES = CHIPS.map((_, k) => 1.0 + 4.7 * Math.sqrt(k / CHIPS.length));
+// Labels are added one at a time once the whole pile is in (last page lands at
+// 1.2 s). The last one arrives at 5.6 s and stays until the pile lines up at
+// 8.9 s, so even it is readable for over 3 s.
+const CHIP_START = 1.4;
+const CHIP_GAP = 0.6;
+const CHIP_TIMES = CHIPS.map((_, k) => CHIP_START + k * CHIP_GAP);
 
 // Messy pile: centre, rotation and draw order (0 = back). Back pages show their
 // tops above the front pages, so every logo stays visible.
@@ -109,6 +115,9 @@ export const crtOff = (x) => {
   return { sx, sy, flash: bump(seg(x, 0.4, 0.8)) * 0.8, alpha: x >= 1 ? 0 : 1 };
 };
 
+// How unsettled the pile is: builds from the first page to the freeze, then stops
+const chaosAt = (t) => (t < FREEZE ? smooth(seg(t, 0.6, FREEZE)) : 0);
+
 // ── Beats ───────────────────────────────────────────────────────────────────
 export const beatAt = (t) => {
   for (let i = BEATS.length - 1; i >= 0; i -= 1) {
@@ -118,9 +127,9 @@ export const beatAt = (t) => {
 };
 
 // ── Layout ──────────────────────────────────────────────────────────────────
-// n blends from 0 (roomy stage) to 1 (narrow phone stage). Narrow stages pull
-// the pile and chips in, and shrink the pages in the final set so the tiles
-// stay readable.
+// n blends from 0 (roomy stage) to 1 (narrow stage). Narrow stages pull the
+// pile and chips in, and shrink the pages in the final set so the tiles stay
+// readable.
 export const layout = (n) => {
   const pileScale = lerp(1, 0.86, n);
   const pile = PILE.map((p) => ({
@@ -156,12 +165,15 @@ export const layout = (n) => {
     docY: uy + unitH / 2 - TILE_H - 0.2 - (DOC_H * finalScale) / 2,
   }));
 
+  // The whole pile with every chip
+  const pileShot = { c: [0.25 * pileScale, 0, 0], w: 7.65 * lerp(1, 0.9, n), h: 4.5, yaw: -0.06, pitch: 0.08 };
+
   // Camera shots: boxes framed from a direction, so one list works at every width
   const shots = {
-    // Extreme close-up on page 1's stretched logo and its chip
-    macro: { c: [pile[1].x - 0.2, pile[1].y + 0.9, 0], w: 2.7, h: 1.85, yaw: 0.1, pitch: 0.04 },
-    // The whole pile with every chip
-    pile: { c: [0.25 * pileScale, 0, 0], w: 7.2 * lerp(1, 0.9, n), h: 4.5, yaw: -0.06, pitch: 0.08 },
+    // Opening full view: the pile shot a touch wider and from the other side,
+    // so the camera can drift slowly into the pile shot while the labels arrive
+    open: { ...pileShot, w: pileShot.w * 1.04, h: pileShot.h * 1.04, yaw: 0.05, pitch: 0.06 },
+    pile: pileShot,
     // Two units at a time while trucking along the row
     rowA: { c: [row[0].x + rowGap / 2, 0, 0], w: 3.8, h: rowUnitH + 0.25, yaw: 0.16, pitch: 0.03 },
     rowB: { c: [row[3].x + rowGap / 2, 0, 0], w: 3.8, h: rowUnitH + 0.25, yaw: -0.14, pitch: 0.03 },
@@ -174,19 +186,19 @@ export const layout = (n) => {
 
 // ── Camera ──────────────────────────────────────────────────────────────────
 // [time, shot, mode]. Two keys with the same shot are a hold (slow push-in).
-// Different shots are a travel with a slight pull-back mid-way, except "truck",
-// which glides sideways without pulling back. The last key matches the first.
+// Different shots are a travel with a slight pull-back mid-way, except "truck"
+// (glides sideways) and "drift" (a slow creep across the opening), which never
+// pull back. The last key matches the first.
 const CAM = [
-  [0, "macro"],
-  [2.4, "macro"],
-  [4.2, "pile"],
+  [0, "open"],
+  [FREEZE, "pile", "drift"],
   [FIX, "pile"],
-  [8.4, "rowA"],
-  [15.6, "rowB", "truck"],
+  [FIX + 1.4, "rowA"],
+  [LOCKS[4] + 0.2, "rowB", "truck"],
   [PAYOFF, "rowB"],
-  [18.4, "final"],
+  [PAYOFF + 1.4, "final"],
   [FOLD, "final"],
-  [LOOP, "macro"],
+  [LOOP, "open"],
 ];
 
 // Push factor at each key: a hold ends 3.5% closer than it started
@@ -213,12 +225,13 @@ export const cameraAt = (t, L, aspect) => {
   const [t1, s1, mode] = CAM[i + 1];
   const raw = seg(t, t0, t1);
   const hold = s0 === s1;
+  const glide = mode === "truck" || mode === "drift";
 
-  // Holds push in linearly; travels ease; trucks ease gently with no pull-back
-  const k = hold ? raw : mode === "truck" ? smooth(raw) : easeInOut(raw);
+  // Holds push in linearly; travels ease; glides ease gently with no pull-back
+  const k = hold ? raw : glide ? smooth(raw) : easeInOut(raw);
   const shot = lerpShot(L.shots[s0], L.shots[s1], k);
   const push = lerp(PUSH[i], PUSH[i + 1], k);
-  const pull = hold || mode === "truck" ? 1 : 1 + 0.16 * bump(raw);
+  const pull = hold || glide ? 1 : 1 + 0.16 * bump(raw);
   const dist = fitShot(shot, aspect) * push * pull;
 
   // Disorder tilt during the problem: eases in from the loop start (so the grid
@@ -257,8 +270,8 @@ const docState = (i, t, L, camX) => {
   let z = p.z;
 
   // Stepped tremble that grows with the chaos and stops dead at the freeze
-  if (t < FREEZE) {
-    const chaos = smooth(seg(t, 0.6, FREEZE));
+  const chaos = chaosAt(t);
+  if (chaos > 0) {
     const step = Math.floor(t * 14);
     x += (hash(i * 31 + step) - 0.5) * 0.06 * chaos;
     y += (hash(i * 17 + step + 3) - 0.5) * 0.06 * chaos;
@@ -354,10 +367,12 @@ const chipState = (k, t, L) => {
   if (a <= 0) return { visible: false };
   const crt = crtOff(seg(t, FIX - 0.1 + k * 0.05, FIX + 0.35 + k * 0.05));
   let { x, y } = L.chips[k];
-  if (t < FREEZE) {
+  // Labels sit still when they arrive and pick up the pile's tremble as it builds
+  const chaos = chaosAt(t);
+  if (chaos > 0) {
     const step = Math.floor(t * 14);
-    x += (hash(k * 53 + step) - 0.5) * 0.05;
-    y += (hash(k * 29 + step + 5) - 0.5) * 0.05;
+    x += (hash(k * 53 + step) - 0.5) * 0.05 * chaos;
+    y += (hash(k * 29 + step + 5) - 0.5) * 0.05 * chaos;
   }
   const pop = snap(a);
   return {
@@ -368,7 +383,8 @@ const chipState = (k, t, L) => {
     sx: pop * crt.sx,
     sy: pop * crt.sy,
     alpha: smooth(seg(a, 0, 0.4)),
-    flash: crt.flash,
+    // A quick flash as each label lands, so the eye follows them one by one
+    flash: bump(seg(t, born, born + 0.4)) * 0.3 + crt.flash,
   };
 };
 
