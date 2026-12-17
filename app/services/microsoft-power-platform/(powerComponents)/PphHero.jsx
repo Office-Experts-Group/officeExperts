@@ -7,12 +7,15 @@
 // HTML response, so Google and AI crawlers can read all of it. Each frame is split
 // into its copy and its links so the tabs and pause button can sit between them.
 // PphHeroScene (client) adds the canvas, tabs and pause button and switches frames.
+// On phones the 3D never loads: PphHeroMobile (CSS only) plays in its place.
 
 import Link from "next/link";
 
 import styles from "@/styles/pphHero.module.scss";
 // Client: canvas, stage, tabs, pause, frame switching and the lazy-loaded 3D scene
 import PphHeroScene from "./PphHeroScene";
+// CSS-only phone animation (server component), shown in place of the 3D under 767 px
+import PphHeroMobile from "./PphHeroMobile";
 import {
   PphArrowIcon,
   PphYearsIcon,
@@ -78,6 +81,7 @@ const PphHero = () => {
         labels={["Build apps", "Automate work", "See results"]}
         label="Microsoft Power Platform services"
         idPrefix="pph-hero"
+        mobile={<PphHeroMobile />}
         intro={
           <>
             <h1 id="pph-hero-heading" className={styles.heading}>

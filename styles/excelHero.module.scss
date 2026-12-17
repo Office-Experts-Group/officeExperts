@@ -1,6 +1,7 @@
 // /styles/excelHero.module.scss
 // Excel hub hero: copy on the left, 3D stage on the right on desktop; H1,
-// stage, captions and CTAs stacked below desktop. Holds the CSS fallback
+// lede, stage, captions and CTAs stacked below desktop (on phones the stage
+// is ExcelHeroMobile's CSS version). Holds the CSS fallback
 // stage (shown before WebGL loads), the caption crossfades driven by
 // [data-beat], the step and pause controls and the --xl-* palette the
 // three.js scene reads.
@@ -44,9 +45,11 @@
     grid-template-areas: "eyebrow" "title" "lede" "stage" "captions" "controls" "actions";
   }
 
+  // Phones: one column. The 3D controls aren't rendered here, and the CSS
+  // stage and pause toggle from excelHeroMobile.module.scss fill "stage"
+  // and the end of "actions"
   @include mobile {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "title title" "stage stage" "captions captions" "actions controls";
+    grid-template-areas: "title" "lede" "stage" "captions" "actions";
     padding: 7.5rem 1.25rem 4rem;
   }
 }
@@ -88,10 +91,6 @@
   grid-area: lede;
   max-width: 34rem;
   @include lede($white-75);
-
-  @include mobile {
-    display: none;
-  }
 }
 
 // ── Stage: the box the camera frames ───────────────────────────────────────
@@ -119,12 +118,6 @@
     min-height: auto;
     height: clamp(360px, 58vw, 520px);
     margin-right: 0;
-  }
-
-  @include mobile {
-    height: min(118vw, 480px);
-    margin-inline: -1.25rem;
-    border-radius: 0;
   }
 }
 
@@ -175,10 +168,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.55rem;
-
-  @include mobile {
-    display: none;
-  }
 }
 
 .step {

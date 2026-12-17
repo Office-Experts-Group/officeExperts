@@ -1,0 +1,935 @@
+// styles/accessHeroMobile.module.scss
+// Phone version of the Microsoft Access hub hero (AccessHeroMobile.jsx), plus
+// the classes AccessHero.jsx uses to switch between the two animations.
+// CSS only: one shared --loop drives every keyframe and the caption rotation,
+// so the board and the captions stay in step without JavaScript.
+//
+// Beats (25 s loop, 5 s each):
+//   0–20%    Legacy   file fills towards 2 GB, problem chips arrive one by one
+//   20–40%   Upgrade  .mdb rolls to .accdb, 32-bit VBA rolls to 64-bit
+//   40–60%   Migrate  tables slide out to Azure SQL, file size counts down
+//   60–80%   Connect  lock, Entra ID chip, then Excel, Power BI and Teams wire in
+//   80–96%   Ready    backup ticks over, calm hold
+//   96–100%  Rewind   everything runs back to the first frame
+//
+// The board is a fixed 18rem × 16.5rem design (wire coordinates in the JSX
+// match it 1 px to 1 unit), centred in the stage and scaled up on wide phones.
+
+// List helpers for the app pill positions
+@use "sass:list";
+// Tokens, breakpoints and the visually-hidden mixin
+@use "globals" as *;
+
+// Every keyframe segment uses this: precise, mechanical moves
+$ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+// App pills: left edge and width, so each sits under its line in the JSX
+$apps: (0.5rem 4rem, 5.625rem 5.5rem, 12.25rem 4.25rem);
+
+// File size as a whole-number percentage. Registered so it animates; the
+// counter text and both meter fills read it.
+@property --ahm-pct {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 85;
+}
+
+// Runs a keyframe on the shared loop. $offset moves its start along the loop,
+// --shift sets the reduced-motion still and --play comes from the pause toggle.
+@mixin on-loop($name, $offset: 0s) {
+  animation: $name var(--loop) $ease infinite both;
+  animation-delay: calc(#{$offset} - var(--shift, 0s));
+  animation-play-state: var(--play, running);
+}
+
+// ── Switching between the two animations ────────────────────────────────────
+
+// Wraps the 3D scene in AccessHero.jsx. display: contents keeps the canvas,
+// stage and controls as grid items of the hero; phones never show them.
+.desktopOnly {
+  display: contents;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// One loop length for the board and the captions
+.scene,
+.caption {
+  --loop: 25s;
+}
+
+// Added to each caption in AccessHero.jsx. On phones each caption takes its
+// 5 s turn: --i (set inline) moves its start along by one beat.
+.caption {
+  @include mobile {
+    @include on-loop(captionTurn, calc((var(--i) * 0.2 - 1) * var(--loop)));
+  }
+}
+
+// Pause toggle checked: freeze the board and the captions together
+[data-access-hero]:has(.pause:checked) .scene,
+[data-access-hero]:has(.pause:checked) .caption {
+  --play: paused;
+}
+
+// ── Stage ───────────────────────────────────────────────────────────────────
+
+.scene {
+  grid-area: stage;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(16.5rem, 76vw, 26rem);
+
+  // Soft light behind the board (static)
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, rgba($accent-on-dark, 0.1), transparent);
+  }
+
+  @include tabletUp {
+    display: none;
+  }
+}
+
+.board {
+  position: relative;
+  width: 18rem;
+  height: 16.5rem;
+  color: $white-88;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+
+  @include phoneLandscape {
+    transform: scale(1.25);
+  }
+}
+
+.glyph {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// ── Lines ───────────────────────────────────────────────────────────────────
+
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.link {
+  stroke: $accent-on-dark;
+  stroke-width: 2;
+  stroke-dasharray: 1 1;
+  @include on-loop(linkDraw);
+}
+
+.wire {
+  stroke: $white-35;
+  stroke-width: 1.5;
+  stroke-dasharray: 1 1;
+}
+
+// The link path is child 1, so the app lines are children 2 to 4
+@for $n from 1 through 3 {
+  .wire:nth-child(#{$n + 1}) {
+    @include on-loop(wire#{$n});
+  }
+}
+
+// ── The Access file ─────────────────────────────────────────────────────────
+
+.card {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 8.25rem;
+  padding: 0.625rem;
+  border: 1px solid $white-12;
+  border-radius: 0.875rem;
+  background: $white-08;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.badge,
+.badgeOn {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 0.375rem;
+  font-weight: 700;
+}
+
+.badge {
+  position: relative;
+  background: $white-12;
+  color: $white-65;
+}
+
+// Accent badge laid over the grey one when the file is upgraded
+.badgeOn {
+  position: absolute;
+  inset: 0;
+  background: $accent;
+  color: $white;
+  @include on-loop(badgeOn);
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  color: $white;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+// Old and new extensions share one cell and roll past each other
+.ext {
+  display: inline-grid;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.extOld,
+.extNew {
+  grid-area: 1 / 1;
+}
+
+.extOld {
+  color: $white-55;
+  @include on-loop(extOld);
+}
+
+.extNew {
+  color: $accent-on-dark;
+  @include on-loop(extNew);
+}
+
+.forms {
+  display: grid;
+  gap: 0.3125rem;
+  color: $white-55;
+}
+
+.bar {
+  height: 0.375rem;
+  border-radius: 0.1875rem;
+  background: $white-18;
+
+  &:last-child {
+    width: 62%;
+  }
+}
+
+// Holds the tables and, once they've gone, the linked tables
+.slot {
+  position: relative;
+  height: 3.5rem;
+}
+
+.tables,
+.linked {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.tables {
+  align-content: start;
+  gap: 0.3125rem;
+  padding: 0.375rem 0.5rem;
+  background: $white-12;
+  will-change: transform, opacity;
+  @include on-loop(tablesMove);
+
+  .bar {
+    background: $white-35;
+  }
+}
+
+.linked {
+  align-content: center;
+  gap: 0.25rem;
+  padding-inline: 0.5rem;
+  background: rgba($accent-on-dark, 0.12);
+  color: $white;
+  @include on-loop(linkedIn);
+
+  .glyph {
+    color: $accent-on-dark;
+  }
+}
+
+.meter {
+  display: grid;
+  gap: 0.25rem;
+  @include on-loop(fileSize);
+}
+
+.sizeRow {
+  display: flex;
+  justify-content: space-between;
+  color: $white-55;
+}
+
+.size {
+  counter-reset: ahmPct var(--ahm-pct);
+  color: $white;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  &::after {
+    content: counter(ahmPct) "%";
+  }
+}
+
+.track {
+  position: relative;
+  height: 0.375rem;
+  border-radius: 0.1875rem;
+  background: $white-12;
+}
+
+// Both fills follow the percentage; CSS crossfades red to accent on migration
+.fill,
+.fillOk {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: scaleX(calc(var(--ahm-pct) / 100));
+  transform-origin: left;
+}
+
+.fill {
+  background: $error;
+  @include on-loop(fillWarn);
+}
+
+.fillOk {
+  background: $accent-on-dark;
+  @include on-loop(fillOk);
+}
+
+// ── Problem chips ───────────────────────────────────────────────────────────
+
+.chips {
+  position: absolute;
+  top: 2.5rem;
+  left: 9.25rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.875rem;
+}
+
+// Faces share one cell, so the VBA chip can roll from problem to fixed
+.chip {
+  display: grid;
+  overflow: hidden;
+  border-radius: $radius-pill;
+}
+
+@for $n from 1 through 3 {
+  .chip:nth-child(#{$n}) {
+    @include on-loop(chip#{$n});
+  }
+}
+
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  height: 1.875rem;
+  padding-inline: 0.75rem;
+  background: rgba($error, 0.16);
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background: $error;
+  }
+}
+
+.faceOld {
+  @include on-loop(faceOld);
+}
+
+.faceNew {
+  background: rgba($accent-on-dark, 0.14);
+  @include on-loop(faceNew);
+
+  &::before {
+    background: $accent-on-dark;
+  }
+}
+
+// ── Azure SQL and the connections ───────────────────────────────────────────
+
+.glow {
+  position: absolute;
+  top: 2.125rem;
+  left: 8.875rem;
+  width: 11rem;
+  height: 11rem;
+  background: radial-gradient(closest-side, rgba($accent-on-dark, 0.3), transparent);
+  @include on-loop(glowIn);
+}
+
+.server {
+  position: absolute;
+  top: 4rem;
+  left: 10.75rem;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.125rem;
+  box-sizing: border-box;
+  width: 7.25rem;
+  height: 7.25rem;
+  border: 1px solid $white-18;
+  border-radius: 0.875rem;
+  background: linear-gradient(160deg, $accent, $accent-dark);
+  color: $white-75;
+  will-change: transform, opacity;
+  @include on-loop(serverIn);
+}
+
+.serverName {
+  color: $white;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.backup {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  color: $white;
+  font-weight: 600;
+  @include on-loop(backupIn);
+}
+
+.lock {
+  position: absolute;
+  top: 6.9375rem;
+  left: 8.75rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: $accent;
+  color: $white;
+  @include on-loop(lockIn);
+}
+
+.entra {
+  position: absolute;
+  top: 1.25rem;
+  left: 9.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.875rem;
+  padding-inline: 0.75rem;
+  border-radius: $radius-pill;
+  background: $accent-dim;
+  color: $white;
+  font-weight: 600;
+  white-space: nowrap;
+  @include on-loop(entraIn);
+}
+
+.app {
+  position: absolute;
+  top: 13.5rem;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 1.875rem;
+  border: 1px solid $white-18;
+  border-radius: $radius-pill;
+  background: $white-08;
+  color: $white;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@for $n from 1 through 3 {
+  .app:nth-child(#{$n}) {
+    left: list.nth(list.nth($apps, $n), 1);
+    width: list.nth(list.nth($apps, $n), 2);
+    @include on-loop(app#{$n});
+  }
+}
+
+// ── Pause toggle (end of the CTA row) ───────────────────────────────────────
+
+.toggle {
+  grid-area: actions;
+  justify-self: end;
+  align-self: end;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid $white-18;
+  border-radius: 50%;
+  background: $white-08;
+  cursor: pointer;
+
+  // Pause glyph: two bars drawn by the side borders
+  &::before {
+    content: "";
+    box-sizing: border-box;
+    width: 0.75rem;
+    height: 0.875rem;
+    border-inline: 0.25rem solid $white;
+  }
+
+  // Play glyph once paused
+  &:has(.pause:checked)::before {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0.4375rem 0 0.4375rem 0.75rem;
+    border-color: transparent transparent transparent $white;
+    translate: 0.125rem 0;
+  }
+
+  &:has(.pause:focus-visible) {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+
+  @include tabletUp {
+    display: none;
+  }
+}
+
+.pause,
+.hidden {
+  @include visually-hidden;
+}
+
+// ── Reduced motion: one finished frame (Ready) and its caption ──────────────
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .caption {
+    --shift: calc(var(--loop) * 0.88);
+    --play: paused;
+  }
+
+  .toggle {
+    display: none;
+  }
+}
+
+// ── Keyframes (percentages of the loop) ─────────────────────────────────────
+
+// Captions: shown from the start of their beat (so the first caption is there
+// on first paint), out at 4.5 s, and the next fades in over the last 0.25 s
+// of the beat, after this one has gone. visibility is set so the desktop
+// rules that hide inactive captions can't.
+@keyframes captionTurn {
+  0%,
+  18% {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+  19% {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+    visibility: visible;
+  }
+  99% {
+    opacity: 0;
+    transform: translateY(0.375rem);
+    visibility: visible;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+}
+
+// Legacy: chips arrive at 0.5 s, 1.5 s and 2.5 s; Migrate: all leave at 10 s
+@for $n from 1 through 3 {
+  $in: 2% + ($n - 1) * 4%;
+
+  @keyframes chip#{$n} {
+    0%,
+    #{$in} {
+      opacity: 0;
+      transform: translateX(0.75rem);
+    }
+    #{$in + 2%},
+    40% {
+      opacity: 1;
+      transform: none;
+    }
+    42%,
+    100% {
+      opacity: 0;
+      transform: translateX(0.75rem);
+    }
+  }
+}
+
+// Legacy → Migrate: the file grows to 97%, then drops to 2% as the tables
+// leave; the rewind counts it back up
+@keyframes fileSize {
+  0% {
+    --ahm-pct: 85;
+  }
+  12%,
+  42% {
+    --ahm-pct: 97;
+  }
+  50%,
+  97% {
+    --ahm-pct: 2;
+  }
+  99.5%,
+  100% {
+    --ahm-pct: 85;
+  }
+}
+
+@keyframes fillWarn {
+  0%,
+  44% {
+    opacity: 1;
+  }
+  48%,
+  97% {
+    opacity: 0;
+  }
+  99%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fillOk {
+  0%,
+  44% {
+    opacity: 0;
+  }
+  48%,
+  97% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+
+// Upgrade: badge turns accent and the extension rolls at 5.25 s
+@keyframes badgeOn {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  23%,
+  97% {
+    opacity: 1;
+  }
+  98.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes extOld {
+  0%,
+  21% {
+    opacity: 1;
+    transform: none;
+  }
+  23%,
+  97% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  98.5%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes extNew {
+  0%,
+  21% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  23%,
+  97% {
+    opacity: 1;
+    transform: none;
+  }
+  98.5%,
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+// Upgrade: the VBA chip rolls to 64-bit at 6 s (resets while hidden)
+@keyframes faceOld {
+  0%,
+  24% {
+    opacity: 1;
+    transform: none;
+  }
+  26%,
+  98% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  99%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes faceNew {
+  0%,
+  24% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  26%,
+  98% {
+    opacity: 1;
+    transform: none;
+  }
+  99%,
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+// Migrate: the tables travel across to the server spot and hand over to it;
+// the rewind brings them back into the file
+@keyframes tablesMove {
+  0%,
+  42% {
+    opacity: 1;
+    transform: none;
+  }
+  46.5% {
+    opacity: 1;
+  }
+  48%,
+  97.5% {
+    opacity: 0;
+    transform: translateX(10.25rem);
+  }
+  98% {
+    opacity: 1;
+    transform: translateX(10.25rem);
+  }
+  99.5%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes serverIn {
+  0%,
+  46% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  49%,
+  97% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes linkedIn {
+  0%,
+  47% {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  50%,
+  97% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}
+
+@keyframes linkDraw {
+  0%,
+  48% {
+    stroke-dashoffset: 1;
+  }
+  52%,
+  96% {
+    stroke-dashoffset: 0;
+  }
+  97%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+// Connect: lock at 15.25 s, Entra ID at 15.5 s, then each app line draws and
+// its app arrives, a quarter-second apart
+@keyframes lockIn {
+  0%,
+  61% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  63%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes entraIn {
+  0%,
+  62% {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  64%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+@for $n from 1 through 3 {
+  @keyframes wire#{$n} {
+    0%,
+    #{63% + $n} {
+      stroke-dashoffset: 1;
+    }
+    #{66% + $n},
+    96% {
+      stroke-dashoffset: 0;
+    }
+    97%,
+    100% {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes app#{$n} {
+    0%,
+    #{66% + $n} {
+      opacity: 0;
+      transform: translateY(0.375rem);
+    }
+    #{68% + $n},
+    96% {
+      opacity: 1;
+      transform: none;
+    }
+    97%,
+    100% {
+      opacity: 0;
+      transform: translateY(0.375rem);
+    }
+  }
+}
+
+// Ready: backup ticks over at 20.25 s and the server glows; calm until 24 s
+@keyframes backupIn {
+  0%,
+  81% {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  83%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}
+
+@keyframes glowIn {
+  0%,
+  82% {
+    opacity: 0;
+  }
+  86%,
+  96% {
+    opacity: 1;
+  }
+  97.5%,
+  100% {
+    opacity: 0;
+  }
+}

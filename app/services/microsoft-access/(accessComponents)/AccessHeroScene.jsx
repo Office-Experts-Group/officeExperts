@@ -3,8 +3,10 @@
 // Client half of the Access hero: the full-bleed <canvas>, the empty .stage
 // box the camera frames, the step buttons and the pause button.
 //
-// three.js is lazy-loaded after the page is idle (requestIdleCallback plus a
-// dynamic import), so it never delays the H1. While it plays, the scene writes
+// Tablet and desktop only: on phones (under 767 px) nothing is imported, so
+// three.js is never downloaded and AccessHeroMobile plays instead. From
+// 767 px, three.js is lazy-loaded after the page is idle (requestIdleCallback
+// plus a dynamic import), so it never delays the H1. While it plays, the scene writes
 // data-beat and the progress bars straight to the DOM, so React does not
 // re-render every frame. Renders as a fragment: every piece is its own grid
 // item in the hero's layout.
@@ -24,11 +26,14 @@ const AccessHeroScene = ({ steps }) => {
   useEffect(() => {
     const canvas = canvasRef.current;
     const root = canvas.closest("[data-access-hero]");
+    // Matches the tabletUp mixin; below it the CSS phone animation is shown
+    const tabletUp = window.matchMedia("(min-width: 767px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) setPlaying(false);
 
     let cancelled = false;
     let observer = null;
+    let handle = null;
 
     // Active step: caption crossfade (via data-beat) and button state
     const onStep = (step) => {
@@ -77,11 +82,20 @@ const AccessHeroScene = ({ steps }) => {
 
     const idle = window.requestIdleCallback || ((cb) => window.setTimeout(cb, 200));
     const cancelIdle = window.cancelIdleCallback || window.clearTimeout;
-    const handle = idle(start, { timeout: 2000 });
+    // Queue the scene once the viewport is tablet width or wider: now, or later
+    // if a phone-sized window is widened past the breakpoint
+    const queueScene = () => {
+      if (handle !== null || !tabletUp.matches) return;
+      tabletUp.removeEventListener("change", queueScene);
+      handle = idle(start, { timeout: 2000 });
+    };
+    queueScene();
+    if (handle === null) tabletUp.addEventListener("change", queueScene);
 
     return () => {
       cancelled = true;
-      cancelIdle(handle);
+      tabletUp.removeEventListener("change", queueScene);
+      if (handle !== null) cancelIdle(handle);
       observer?.disconnect();
       sceneRef.current?.dispose();
       sceneRef.current = null;

@@ -1,0 +1,973 @@
+// styles/pphHeroMobile.module.scss
+// Phone version of the Power Platform hub hero (PphHeroMobile.jsx), plus the hooks
+// PphHeroScene adds so phones never show the 3D canvas.
+//
+// Every animation lasts its whole act (var(--len)) and is keyed off the hero root's
+// data-act, so changing tab restarts that act, and the pause button, a held frame
+// and the reduced-motion still each come from one rule. Keyframe percentages are
+// of the act. Only transform, opacity, one small SVG stroke and one registered
+// integer (the job counter) are animated.
+
+@use "sass:list";
+@use "globals" as *;
+
+// Job counter in the Power BI card: registered so it counts up instead of jumping
+@property --pph-jobs {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+// Plays $name while act $i is showing, over that act's length
+@mixin during($i, $name, $ease: ease-in-out) {
+  [data-act="#{$i}"] & {
+    animation: $name var(--len) $ease both;
+  }
+}
+
+// ── Hooks PphHeroScene adds ─────────────────────────────────────────────────
+
+// On the hero root: one length per act; the loop is their sum (31 s)
+.clock {
+  --len-0: 10s;
+  --len-1: 10s;
+  --len-2: 11s;
+
+  @for $i from 0 through 2 {
+    &[data-act="#{$i}"] {
+      --len: var(--len-#{$i});
+    }
+  }
+}
+
+// Canvas and 3D stage: hidden on phones, where three.js never loads
+.desktopOnly {
+  @include mobile {
+    display: none;
+  }
+}
+
+// Tab progress: on phones CSS fills the current tab over its act, and PphHeroScene
+// moves to the next act when the fill ends. A held frame stops it at that point.
+.fill {
+  @include mobile {
+    [aria-selected="true"] & {
+      transform-origin: left;
+      animation: fillBar var(--len) linear both;
+    }
+    [data-playing="false"] &,
+    [data-hold="true"] & {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [aria-selected="true"] & {
+        animation: none;
+      }
+    }
+  }
+}
+
+// Pause button: nothing plays with reduced motion on, so there's nothing to pause
+.pause {
+  @include mobile {
+    @media (prefers-reduced-motion: reduce) {
+      .clock & {
+        display: none;
+      }
+    }
+  }
+}
+
+// ── Stage ───────────────────────────────────────────────────────────────────
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 26rem;
+  height: clamp(16.5rem, 76vw, 26rem);
+  margin-inline: auto;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: $white;
+
+  @include tabletUp {
+    display: none;
+  }
+
+  // Pause button: freeze whatever is moving where it is. !important because the
+  // act rules below are more specific and their shorthand resets the play state.
+  [data-playing="false"] & * {
+    animation-play-state: paused !important;
+  }
+}
+
+// The three acts share one grid cell, so the stage never changes height
+.acts {
+  flex: 1;
+  display: grid;
+}
+
+.act {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0;
+
+  @for $i from 0 through 2 {
+    &:nth-child(#{$i + 1}) {
+      @include during($i, rise, ease-out);
+
+      [data-act="#{$i}"] & {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// Product name, the deliverable the act is about
+.name {
+  font-size: 1rem;
+  font-weight: 700;
+
+  span {
+    margin-left: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: $white-55;
+  }
+}
+
+.muted {
+  color: $white-55;
+}
+
+.tick {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// ── Act 1: Power Apps ───────────────────────────────────────────────────────
+
+.app {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.625rem;
+  background: $dark-surface;
+  border: 1px solid $white-08;
+  border-radius: 1rem;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fieldLabel {
+  color: $white-55;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  height: 2rem;
+  padding-inline: 0.625rem;
+  background: $dark-mid;
+  border-radius: 0.5rem;
+}
+
+.value {
+  position: relative;
+  overflow: hidden;
+}
+
+// A block the colour of the field steps right off the value, a letter at a time
+.cover {
+  position: absolute;
+  inset: 0;
+  background: $dark-mid;
+
+  @for $n from 1 through 2 {
+    .field:nth-child(#{$n}) & {
+      @include during(0, type#{$n}, steps(13));
+    }
+  }
+}
+
+.submitRow {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.5rem;
+  height: 2.75rem;
+}
+
+.photo {
+  display: grid;
+  overflow: hidden;
+  background: $dark-mid;
+  border-radius: 0.5rem;
+
+  svg {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.camera {
+  fill: none;
+  stroke: $white-35;
+  stroke-width: 1.6;
+}
+
+.shot {
+  @include during(0, shot);
+}
+
+.shotBg {
+  fill: $dark-mid;
+}
+
+.wall {
+  stroke: $white-18;
+  stroke-width: 1;
+}
+
+// The pipe draws itself across the photo
+.pipe {
+  fill: none;
+  stroke: $grayText;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+
+  @include during(0, draw);
+}
+
+.valve {
+  fill: $line-strong;
+}
+
+.handle {
+  fill: none;
+  stroke: $line-strong;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.puddle {
+  fill: rgba($accent-on-dark, 0.45);
+}
+
+.drip {
+  fill: $accent-on-dark;
+  transform-box: fill-box;
+
+  @include during(0, drip, ease-in);
+}
+
+.submit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-weight: 700;
+  background: $accent;
+  border-radius: 0.5rem;
+}
+
+// Where the thumb taps Submit
+.ripple {
+  position: absolute;
+  inset: 0;
+  width: 3rem;
+  height: 3rem;
+  margin: auto;
+  background: $white-35;
+  border-radius: 50%;
+  opacity: 0;
+
+  @include during(0, ripple, ease-out);
+}
+
+.saved {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: $accent-dark;
+
+  @include during(0, saved);
+}
+
+// ── Act 2: Power Automate + AI ──────────────────────────────────────────────
+
+.flow {
+  position: relative;
+}
+
+// From the first status dot's centre to the last (two rows of 2.75rem + 0.5rem gaps)
+.rail {
+  position: absolute;
+  top: 1.375rem;
+  left: 0.75rem;
+  width: 2px;
+  height: 6.5rem;
+  margin-left: -1px;
+  background: $white-18;
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  background: $accent-on-dark;
+  transform-origin: top;
+
+  @include during(1, railFill);
+}
+
+// Hidden behind each dot while it waits, seen only travelling between them
+.token {
+  position: absolute;
+  top: -0.375rem;
+  left: -5px;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: $accent-on-dark;
+  border-radius: 50%;
+
+  @include during(1, token);
+}
+
+.steps {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 2.75rem;
+}
+
+// Waiting steps are dimmed; the dot stays solid so the token hides behind it
+.stepCopy {
+  opacity: 0.5;
+
+  @for $k from 1 through 3 {
+    .step:nth-child(#{$k}) & {
+      @include during(1, lit#{$k});
+    }
+  }
+}
+
+// Positioned so it paints over the rail
+.status {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: $dark-bg;
+  border: 1.5px dashed $white-35;
+  border-radius: 50%;
+}
+
+.done {
+  position: absolute;
+  inset: -1.5px;
+  display: grid;
+  place-items: center;
+  background: $accent;
+  border-radius: 50%;
+
+  @for $k from 1 through 3 {
+    .step:nth-child(#{$k}) & {
+      @include during(1, done#{$k});
+    }
+  }
+}
+
+.stepTitle {
+  display: block;
+  font-weight: 700;
+}
+
+.result {
+  display: block;
+  font-weight: 700;
+  color: $accent-on-dark;
+
+  @for $k from 1 through 3 {
+    .step:nth-child(#{$k}) & {
+      @include during(1, result#{$k}, ease-out);
+    }
+  }
+}
+
+// ── Act 3: Power BI and Power Pages ─────────────────────────────────────────
+
+.results {
+  flex-direction: row;
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.75rem;
+  background: $dark-surface;
+  border: 1px solid $white-08;
+  border-radius: 1rem;
+
+  &:first-child {
+    flex: 1.25;
+  }
+}
+
+.metric {
+  counter-reset: jobs var(--pph-jobs);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  transform-origin: left;
+
+  @include during(2, jobs, ease-out);
+
+  &::after {
+    content: counter(jobs);
+  }
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  gap: 0.375rem;
+  margin-top: auto;
+}
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.barFill,
+.added {
+  width: 100%;
+  max-width: 1.125rem;
+  border-radius: 0.25rem;
+  transform-origin: bottom;
+}
+
+.barFill {
+  height: calc(var(--v) * 0.28rem);
+  background: $accent;
+
+  @for $k from 1 through 5 {
+    .bar:nth-child(#{$k}) & {
+      @include during(2, grow#{$k}, ease-out);
+    }
+  }
+}
+
+// The Penrith job arriving on Friday
+.added {
+  height: 0.5rem;
+  margin-bottom: 2px;
+  background: $accent-on-dark;
+
+  @include during(2, added, ease-out);
+}
+
+.day {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: $white-55;
+}
+
+.track {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.trackItem {
+  display: grid;
+  grid-template-columns: 1.125rem 1fr;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
+.pin {
+  position: relative;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1.5px solid $white-35;
+  border-radius: 50%;
+}
+
+.pinLit {
+  position: absolute;
+  inset: -1.5px;
+  display: grid;
+  place-items: center;
+  background: $accent;
+  border-radius: 50%;
+
+  .tick {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  @for $k from 1 through 3 {
+    .trackItem:nth-child(#{$k}) & {
+      @include during(2, pin#{$k});
+    }
+  }
+
+  .trackItem:nth-child(3) & {
+    background: $accent-on-dark;
+  }
+}
+
+// One pulse when the booking lands
+.ring {
+  position: absolute;
+  inset: -1.5px;
+  background: rgba($accent-on-dark, 0.35);
+  border-radius: 50%;
+
+  @include during(2, ring, ease-out);
+}
+
+.when {
+  grid-column: 2;
+  font-weight: 700;
+  color: $accent-on-dark;
+
+  @include during(2, when);
+}
+
+// ── The job card ────────────────────────────────────────────────────────────
+
+.ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  color: $ink;
+  background: $offWhite;
+  border-radius: 0.75rem;
+
+  @include during(0, ticket);
+}
+
+.ticketTitle {
+  display: block;
+  font-weight: 700;
+}
+
+.ticketText {
+  display: block;
+  font-size: 0.8125rem;
+  color: $text-secondary;
+}
+
+// Stamps share one cell; each new one presses on over the last (same size and tilt)
+.stamps {
+  display: grid;
+}
+
+.stamp {
+  grid-area: 1 / 1;
+  width: 5.75rem;
+  padding-block: 0.3rem;
+  font-weight: 700;
+  text-align: center;
+  border-radius: $radius-pill;
+  opacity: 0;
+  transform: rotate(-4deg);
+
+  &:nth-child(1) {
+    color: $ink;
+    background: $line;
+
+    @include during(0, stampNew, ease-out);
+
+    [data-act="1"] &,
+    [data-act="2"] & {
+      opacity: 1;
+    }
+  }
+
+  &:nth-child(2) {
+    color: $white;
+    background: $accent;
+
+    @include during(1, stampApproved, ease-out);
+
+    [data-act="2"] & {
+      opacity: 1;
+    }
+  }
+
+  &:nth-child(3) {
+    color: $white;
+    background: $accent-dark;
+
+    @include during(2, stampBooked, ease-out);
+  }
+}
+
+// ── Keyframes (percentages of the act) ──────────────────────────────────────
+
+@keyframes fillBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+// Every act: the panel settles in as its tab starts
+@keyframes rise {
+  0% {
+    transform: translateY(0.75rem);
+  }
+  5%,
+  100% {
+    transform: none;
+  }
+}
+
+// Status stamp: drops onto the card at $at with one overshoot
+@mixin stamp-at($at) {
+  0%,
+  #{$at} {
+    opacity: 0;
+    transform: scale(1.7) rotate(-12deg);
+  }
+  #{$at + 3%} {
+    opacity: 1;
+    transform: scale(0.92) rotate(-4deg);
+  }
+  #{$at + 5%},
+  100% {
+    opacity: 1;
+    transform: rotate(-4deg);
+  }
+}
+
+// Act 1 (10 s): type the site 8–20%, the issue 24–36%, photo 40–54%,
+// tap Submit 54%, saved 57%, the job card lights 60% and is stamped New 63%.
+// Hold from 68% (3.2 s).
+@keyframes type1 {
+  0%,
+  8% {
+    transform: none;
+  }
+  20%,
+  100% {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes type2 {
+  0%,
+  24% {
+    transform: none;
+  }
+  36%,
+  100% {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes shot {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  43%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes draw {
+  0%,
+  40% {
+    stroke-dashoffset: 1;
+  }
+  48%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drip {
+  0%,
+  48% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  50% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ripple {
+  0%,
+  54% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  55% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes saved {
+  0%,
+  57% {
+    opacity: 0;
+  }
+  59%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ticket {
+  0%,
+  60% {
+    opacity: 0.4;
+  }
+  63%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes stampNew {
+  @include stamp-at(63%);
+}
+
+// Act 2 (10 s): steps start at 6%, 28% and 50% and finish 10% later; the token
+// travels between them, Approved is stamped at 40%. Hold from 64% (3.6 s).
+$flow-at: (6%, 28%, 50%);
+
+@keyframes token {
+  0%,
+  16% {
+    transform: none;
+  }
+  28%,
+  38% {
+    transform: translateY(3.25rem);
+  }
+  50%,
+  100% {
+    transform: translateY(6.5rem);
+  }
+}
+
+@keyframes railFill {
+  0%,
+  16% {
+    transform: scaleY(0);
+  }
+  28%,
+  38% {
+    transform: scaleY(0.5);
+  }
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@for $k from 1 through 3 {
+  $at: list.nth($flow-at, $k);
+
+  @keyframes lit#{$k} {
+    0%,
+    #{$at} {
+      opacity: 0.5;
+    }
+    #{$at + 3%},
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes done#{$k} {
+    0%,
+    #{$at + 10%} {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    #{$at + 12%} {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+    #{$at + 14%},
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes result#{$k} {
+    0%,
+    #{$at + 11%} {
+      opacity: 0;
+      transform: translateX(-0.375rem);
+    }
+    #{$at + 14%},
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@keyframes stampApproved {
+  @include stamp-at(40%);
+}
+
+// Act 3 (11 s): bars grow and the count reaches 42 by 24%, the portal ticks
+// Logged and Approved, the Penrith job lands at 48% (43 jobs, Friday +1),
+// Booked is stamped at 55% and Thu 10am shows at 60%. Hold from 64% (4 s).
+@for $k from 1 through 5 {
+  $at: 4% + ($k - 1) * 3%;
+
+  @keyframes grow#{$k} {
+    0%,
+    #{$at} {
+      transform: scaleY(0);
+    }
+    #{$at + 10%},
+    100% {
+      transform: none;
+    }
+  }
+}
+
+@keyframes jobs {
+  0%,
+  6% {
+    --pph-jobs: 0;
+  }
+  24%,
+  48% {
+    --pph-jobs: 42;
+    transform: none;
+  }
+  52% {
+    --pph-jobs: 43;
+    transform: scale(1.18);
+  }
+  56%,
+  100% {
+    --pph-jobs: 43;
+    transform: none;
+  }
+}
+
+@keyframes added {
+  0%,
+  48% {
+    transform: scaleY(0);
+  }
+  54%,
+  100% {
+    transform: none;
+  }
+}
+
+$pin-at: (10%, 20%, 58%);
+
+@for $k from 1 through 3 {
+  $at: list.nth($pin-at, $k);
+
+  @keyframes pin#{$k} {
+    0%,
+    #{$at} {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    #{$at + 3%},
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@keyframes when {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  63%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ring {
+  0%,
+  60% {
+    opacity: 0;
+    transform: none;
+  }
+  61% {
+    opacity: 1;
+  }
+  74%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes stampBooked {
+  @include stamp-at(55%);
+}
+
+// Reduced motion: each act rests on its finished frame (96% through), and the
+// tabs still switch between them. !important beats the more specific act rules.
+@media (prefers-reduced-motion: reduce) {
+  .phone * {
+    animation-delay: calc(var(--len) * -0.96) !important;
+    animation-play-state: paused !important;
+  }
+}

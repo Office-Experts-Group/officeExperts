@@ -1,14 +1,18 @@
 // /app/services/microsoft-access/(components)/AccessHero.jsx
 // Microsoft Access hub hero. Server component: the eyebrow, H1, lede, every
 // caption and both CTAs are plain JSX, so Google and AI crawlers read all of
-// it in the first HTML response. The 3D animation (AccessHeroScene) is a
-// client component that loads after the page is idle and never touches this
-// text; it only sets data-beat on the section to switch captions.
+// it in the first HTML response. On tablet and desktop the 3D animation
+// (AccessHeroScene) loads after the page is idle and only sets data-beat on
+// the section to switch captions. Phones never load three.js: they get the
+// CSS-only AccessHeroMobile instead, and CSS rotates the captions in step.
 
 // Layout, captions, controls and the --ah-* palette for the scene
 import styles from "@/styles/accessHero.module.scss";
 // Client: canvas, stage box, step buttons and pause
 import AccessHeroScene from "./AccessHeroScene";
+// Phone version of the illustration (CSS only), and the classes that switch to it
+import AccessHeroMobile from "./AccessHeroMobile";
+import mobileStyles from "@/styles/accessHeroMobile.module.scss";
 // Existing arrow used by the old hero's secondary link
 import { ArrowIcon } from "../(svgs)/AccessIcons";
 
@@ -64,10 +68,15 @@ const AccessHero = () => {
         </p>
       </div>
 
-      {/* All captions are in the HTML; CSS shows the one matching data-beat */}
+      {/* All captions are in the HTML; CSS shows the one matching data-beat,
+          or on phones rotates them on the phone animation's loop (--i) */}
       <ol className={styles.captions}>
-        {captions.map((caption) => (
-          <li key={caption.step} className={styles.caption}>
+        {captions.map((caption, index) => (
+          <li
+            key={caption.step}
+            className={`${styles.caption} ${mobileStyles.caption}`}
+            style={{ "--i": index }}
+          >
             <strong>{caption.lead}</strong> {caption.text}
           </li>
         ))}
@@ -75,14 +84,20 @@ const AccessHero = () => {
 
       <div className={styles.actions}>
         <a href="#contact" className="btn">
-          Plan your Access upgrade
+          Get A Free Consultation
         </a>
         <a href="#access-services" className={styles.link}>
           See our Access services <ArrowIcon />
         </a>
       </div>
 
-      <AccessHeroScene steps={captions.map((caption) => caption.step)} />
+      <div className={mobileStyles.desktopOnly}>
+        <AccessHeroScene steps={captions.map((caption) => caption.step)} />
+      </div>
+
+      {/* After the CTAs so the pause toggle comes last in tab order; CSS places
+          the board in the stage area and the toggle at the end of the CTA row */}
+      <AccessHeroMobile />
     </section>
   );
 };
