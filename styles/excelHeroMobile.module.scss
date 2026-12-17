@@ -1,0 +1,892 @@
+// styles/excelHeroMobile.module.scss
+// Phone version of the Excel hub hero (ExcelHeroMobile.jsx), plus the switch
+// between it and the 3D scene. One 30 second loop, six 5 second beats that
+// line up with the six captions:
+//   0 Scattered   0–16.67%     emailed copies pile up behind a broken .xls
+//   1 Upgrade     16.67–33.33% #REF! cells roll to values, the file becomes .xlsx
+//   2 Share       33.33–50%    the copies merge into the sheet, co-authors join
+//   3 Connect     50–66.67%    Azure SQL appears below and fills the data bars
+//   4 Secure      66.67–83.33% a "Confidential" label stamps onto the title bar
+//   5 Since 2000  83.33–100%   "25+ years" counts up, then the finished workbook
+//                              slides off and a fresh broken one slides in
+// The formula bar types each beat's deliverable (the signature effect).
+// Only transform, opacity and one registered integer are animated.
+
+// Tokens and breakpoint mixins (same @use as excelHero.module.scss)
+@use "globals" as *;
+
+// Workbook measurements reused by the rolls and the keyframes
+$fx-h: 2.125rem;
+$row-h: 2rem;
+
+// Easing: moves between holds, and arrivals
+$ease: cubic-bezier(0.45, 0, 0.2, 1);
+$ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+// Registered so the "25+" counter tweens as a whole number
+@property --xlm-years {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+// The shared clock: loop length, one beat, a seek time and the play state.
+// --xlm-t is 0 normally and the payoff frame under reduced motion.
+@mixin clock {
+  --xlm-loop: 30s;
+  --xlm-beat: calc(var(--xlm-loop) / 6);
+  --xlm-t: 0s;
+  --xlm-state: running;
+}
+
+// Runs one keyframe set on the shared clock. Longhands, so CSS Modules
+// rewrites the local keyframe name reliably.
+@mixin loop($name, $delay: calc(-1 * var(--xlm-t))) {
+  animation-name: $name;
+  animation-duration: var(--xlm-loop);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-delay: $delay;
+  animation-play-state: var(--xlm-state);
+}
+
+// ── Switching between the two versions ──────────────────────────────────────
+
+// Wraps ExcelHeroScene. display: contents keeps the canvas, stage and controls
+// as grid items of the hero on tablet and desktop.
+.desktopOnly {
+  display: contents;
+  @include mobile {
+    display: none;
+  }
+}
+
+// The phone version's own children (stage and pause toggle) become grid items
+.phone {
+  display: contents;
+  @include clock;
+  @include tabletUp {
+    display: none;
+  }
+}
+
+// ── Stage ───────────────────────────────────────────────────────────────────
+
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(16.5rem, 76vw, 26rem);
+  grid-area: stage;
+  overflow: hidden;
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba($accent-on-dark, 0.14), transparent 70%);
+}
+
+// Fixed design box, centred; overflow on the smallest phones is empty space
+.scene {
+  position: relative;
+  flex: none;
+  width: 20rem;
+  height: 16.5rem;
+  @include phoneLandscape {
+    scale: 1.25;
+  }
+}
+
+// ── Workbook ────────────────────────────────────────────────────────────────
+
+// Everything that leaves and re-enters at the loop seam
+.book {
+  position: absolute;
+  top: 2.25rem;
+  left: 2.125rem;
+  width: 15.75rem;
+  will-change: transform;
+  @include loop(xlmBook);
+}
+
+// Emailed copies peeking out above the sheet (beat 0), merging in (beat 2)
+.copy {
+  position: absolute;
+  top: -1.75rem;
+  width: 9.5rem;
+  height: 6rem;
+  padding: 0.3rem 0.625rem;
+  border-radius: 0.5rem;
+  background: $light-bg;
+  color: $text-secondary;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  @include loop(xlmCopyA);
+}
+
+.copyA {
+  left: -0.25rem;
+}
+
+.copyB {
+  right: -0.25rem;
+  animation-name: xlmCopyB;
+}
+
+// The paper workbook itself (positioned so it paints over the copies)
+.sheet {
+  position: relative;
+  border-radius: $radius * 0.5;
+  overflow: hidden;
+  background: $white;
+  box-shadow: 0 1.25rem 2.5rem rgba($dark-bg, 0.55);
+}
+
+.titleBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.875rem;
+  padding: 0 0.375rem 0 0.625rem;
+  background: $accent;
+  color: $white;
+}
+
+.glyph {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+// File name roll: Budget_FINAL_v3.xls → Budget.xlsx
+.nameSlot {
+  height: 1.875rem;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.875rem;
+}
+
+.nameRoll {
+  display: block;
+  @include loop(xlmName);
+
+  span {
+    display: block;
+  }
+}
+
+// Cloud (beats 2–3) and the sensitivity label (beats 4–5) share one spot,
+// out of the flow so the long file name in beat 0 isn't squeezed
+.badges {
+  position: absolute;
+  top: 50%;
+  right: 0.375rem;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: end;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.cloud {
+  width: 1.25rem;
+  height: 1.25rem;
+  @include loop(xlmCloud);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: $radius-pill;
+  background: $white;
+  color: $ink;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  @include loop(xlmLabel);
+
+  svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    color: $accent;
+  }
+}
+
+// ── Formula bar: one line per beat, typed in ────────────────────────────────
+
+.fxBar {
+  display: flex;
+  align-items: center;
+  height: $fx-h;
+  border-bottom: 1px solid $line;
+}
+
+.fx {
+  width: 2.25rem;
+  color: $text-muted;
+  font-size: 0.8125rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.fxSlot {
+  position: relative;
+  flex: 1;
+  height: $fx-h;
+  margin-right: 0.5rem;
+  overflow: hidden;
+}
+
+.fxRoll {
+  display: block;
+  color: $ink;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  @include loop(xlmFormula);
+
+  span {
+    display: block;
+    line-height: $fx-h;
+  }
+}
+
+// The fragile external link that opens the story
+.fxError {
+  color: $error;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.fxAccent {
+  color: $accent;
+}
+
+// White cover that steps away to the right, like typing
+.cover {
+  position: absolute;
+  inset: 0;
+  background: $white;
+  transform-origin: right;
+  @include loop(xlmType);
+}
+
+// ── Grid ────────────────────────────────────────────────────────────────────
+
+.grid {
+  position: relative;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 7.25rem 5rem 1fr;
+  height: $row-h;
+  color: $ink;
+  font-size: 0.8125rem;
+
+  & + & {
+    border-top: 1px solid $line;
+  }
+
+  &:last-child {
+    font-weight: 700;
+  }
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+
+  & + & {
+    border-left: 1px solid $line;
+  }
+}
+
+.num {
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+// #REF! rolls up to the repaired value (beat 1)
+.fixSlot {
+  height: $row-h;
+  overflow: hidden;
+  text-align: right;
+}
+
+.fixRoll {
+  display: block;
+  @include loop(xlmFixRow);
+
+  span {
+    display: block;
+    line-height: $row-h;
+  }
+}
+
+.row:last-child .fixRoll {
+  animation-name: xlmFixTotal;
+}
+
+.ref {
+  color: $error;
+  font-weight: 700;
+}
+
+// In-cell data bars that fill once Azure SQL is connected (beat 3)
+.bar {
+  width: 100%;
+  height: 0.625rem;
+  border-radius: 0.125rem;
+  background: $accent;
+  transform-origin: left;
+  @include loop(xlmBar1);
+}
+
+.row:nth-child(2) .bar {
+  animation-name: xlmBar2;
+}
+
+.row:nth-child(3) .bar {
+  animation-name: xlmBar3;
+}
+
+// Co-authors on the live workbook (beat 2): a tinted cell and initials
+.avatar {
+  position: absolute;
+  top: 0;
+  left: 12.25rem;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: $row-h;
+  background: rgba($accent-on-dark, 0.28);
+  @include loop(xlmAvatarA);
+}
+
+.avatarB {
+  top: $row-h * 2;
+  animation-name: xlmAvatarB;
+
+  .initials {
+    background: $accent-dark;
+  }
+}
+
+.initials {
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background: $accent;
+  color: $white;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+// Payoff panel covering the whole grid (beat 5)
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: $accent;
+  color: $white-88;
+  font-size: 0.8125rem;
+  @include loop(xlmPanel);
+}
+
+.count {
+  counter-reset: years var(--xlm-years);
+  color: $white;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  @include loop(xlmCount);
+
+  &::before {
+    content: counter(years) "+";
+  }
+}
+
+// ── Azure SQL source under the workbook (beat 3) ────────────────────────────
+
+.db {
+  position: absolute;
+  top: 14.75rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: $white-75;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  @include loop(xlmDb);
+}
+
+.dbIcon {
+  position: relative;
+  display: grid;
+  color: $accent-on-dark;
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+// Data rising from the database into the sheet
+.pulse {
+  position: absolute;
+  top: -0.25rem;
+  left: calc(50% - 0.1875rem);
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: $accent-on-dark;
+  @include loop(xlmPulseA);
+}
+
+.pulseB {
+  animation-name: xlmPulseB;
+}
+
+// ── Captions rotate on the same clock (phones only) ─────────────────────────
+
+.caption {
+  @include mobile {
+    @include clock;
+    @include loop(xlmCaption, calc(var(--i) * var(--xlm-beat) - var(--xlm-loop) - var(--xlm-t)));
+  }
+}
+
+// ── Pause toggle (WCAG 2.2.2) at the right-hand end of the CTA row ──────────
+
+.toggle {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  grid-area: actions;
+  justify-self: end;
+  // Bottom row, so it sits beside the text link when the CTAs wrap
+  align-self: end;
+  border: 1px solid $white-18;
+  border-radius: 50%;
+  cursor: pointer;
+
+  // Pause glyph: two white bars
+  &::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.875rem;
+    border-inline: 0.25rem solid $white;
+  }
+
+  // Play glyph once paused
+  &:has(.pause:checked)::before {
+    border: 0;
+    background: $white;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  }
+
+  &:has(.pause:focus-visible) {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+}
+
+.pause,
+.hidden {
+  @include visually-hidden;
+}
+
+// Pausing stops the scene and the captions together
+section:has(.pause:checked) .phone,
+section:has(.pause:checked) .caption {
+  --xlm-state: paused;
+}
+
+// Reduced motion: hold the finished frame (27 s) and its caption, no toggle
+@media (prefers-reduced-motion: reduce) {
+  .phone,
+  .caption {
+    --xlm-t: 27s;
+    --xlm-state: paused;
+  }
+
+  .toggle {
+    display: none;
+  }
+}
+
+// ── Keyframes (percentages of the 30 s loop) ────────────────────────────────
+
+// Loop seam: hold, slide off left (28.65 s), re-enter from the right as new
+@keyframes xlmBook {
+  0%,
+  95.5% {
+    opacity: 1;
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  97.5% {
+    opacity: 0;
+    transform: translateX(-115%);
+  }
+  97.6% {
+    opacity: 0;
+    transform: translateX(115%);
+    animation-timing-function: $ease-out;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Beat 0 arrival one by one, beat 2 merge down into the sheet
+@mixin copyKeyframes($name, $in, $out, $tilt) {
+  @keyframes #{$name} {
+    0%,
+    #{$in} {
+      opacity: 0;
+      transform: translateY(-0.5rem) rotate($tilt);
+      animation-timing-function: $ease-out;
+    }
+    #{$in + 1.5%},
+    #{$out} {
+      opacity: 1;
+      transform: translateY(0) rotate($tilt);
+      animation-timing-function: $ease;
+    }
+    #{$out + 3%},
+    100% {
+      opacity: 0;
+      transform: translateY(2.5rem) rotate(0deg) scale(0.9);
+    }
+  }
+}
+
+@include copyKeyframes(xlmCopyA, 1.5%, 35%, -5deg);
+@include copyKeyframes(xlmCopyB, 5%, 35.5%, 4deg);
+
+// Beat 1: file name rolls to .xlsx; resets while the book is off-stage
+@keyframes xlmName {
+  0%,
+  18% {
+    transform: translateY(0);
+    animation-timing-function: $ease;
+  }
+  19.5%,
+  97.5% {
+    transform: translateY(-1.875rem);
+  }
+  97.6%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+// Beat 1: #REF! rolls to the repaired value (the total follows the row)
+@mixin fixKeyframes($name, $at) {
+  @keyframes #{$name} {
+    0%,
+    #{$at} {
+      transform: translateY(0);
+      animation-timing-function: $ease;
+    }
+    #{$at + 1.5%},
+    97.5% {
+      transform: translateY(-$row-h);
+    }
+    97.6%,
+    100% {
+      transform: translateY(0);
+    }
+  }
+}
+
+@include fixKeyframes(xlmFixRow, 18.5%);
+@include fixKeyframes(xlmFixTotal, 20.5%);
+
+// Formula bar: steps to the next line at the start of every beat
+@keyframes xlmFormula {
+  0%,
+  16.66% {
+    transform: translateY(0);
+  }
+  16.67%,
+  33.32% {
+    transform: translateY(-$fx-h);
+  }
+  33.33%,
+  49.99% {
+    transform: translateY($fx-h * -2);
+  }
+  50%,
+  66.66% {
+    transform: translateY($fx-h * -3);
+  }
+  66.67%,
+  83.32% {
+    transform: translateY($fx-h * -4);
+  }
+  83.33%,
+  97.5% {
+    transform: translateY($fx-h * -5);
+  }
+  97.6%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+// Typing: the cover snaps back over each new line, then steps away
+@keyframes xlmType {
+  0%,
+  100% {
+    transform: scaleX(0);
+  }
+  @each $start, $span in (16.667%: 2.667%, 33.333%: 2.667%, 50%: 2.667%, 66.667%: 2.667%, 83.333%: 2%) {
+    #{$start - 0.01%} {
+      transform: scaleX(0);
+    }
+    #{$start} {
+      transform: scaleX(1);
+      animation-timing-function: steps(18, start);
+    }
+    #{$start + $span} {
+      transform: scaleX(0);
+    }
+  }
+}
+
+// Beats 2–3: OneDrive cloud on the title bar
+@keyframes xlmCloud {
+  0%,
+  36.5% {
+    opacity: 0;
+    transform: scale(0.6);
+    animation-timing-function: $ease-out;
+  }
+  38.5%,
+  67% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  68.5%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+// Beat 4: sensitivity label stamps on
+@keyframes xlmLabel {
+  0%,
+  68.5% {
+    opacity: 0;
+    transform: scale(1.35);
+    animation-timing-function: $ease-out;
+  }
+  70%,
+  97.5% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97.6%,
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+// Beat 2: first co-author joins
+@keyframes xlmAvatarA {
+  0%,
+  38% {
+    opacity: 0;
+    transform: scale(0.5);
+    animation-timing-function: $ease-out;
+  }
+  39.5%,
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  51.5%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+// Beat 2: second co-author joins, then moves down to the total
+@keyframes xlmAvatarB {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+    animation-timing-function: $ease-out;
+  }
+  41.5%,
+  44% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation-timing-function: $ease;
+  }
+  45.5%,
+  50% {
+    opacity: 1;
+    transform: translateY($row-h) scale(1);
+  }
+  51.5%,
+  100% {
+    opacity: 0;
+    transform: translateY($row-h) scale(0.5);
+  }
+}
+
+// Beat 3: data bars fill one after another, to each bar's --w
+@mixin barKeyframes($name, $at) {
+  @keyframes #{$name} {
+    0%,
+    #{$at} {
+      transform: scaleX(0);
+      animation-timing-function: $ease-out;
+    }
+    #{$at + 2.5%},
+    97.5% {
+      transform: scaleX(var(--w));
+    }
+    97.6%,
+    100% {
+      transform: scaleX(0);
+    }
+  }
+}
+
+@include barKeyframes(xlmBar1, 53%);
+@include barKeyframes(xlmBar2, 54%);
+@include barKeyframes(xlmBar3, 55%);
+
+// Beat 3: Azure SQL rises in; leaves with the book at the seam
+@keyframes xlmDb {
+  0%,
+  50.5% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+    animation-timing-function: $ease-out;
+  }
+  52.5%,
+  95.5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97.5%,
+  100% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+// Beat 3: two dots take turns rising into the sheet
+@mixin pulseKeyframes($name, $starts...) {
+  @keyframes #{$name} {
+    0%,
+    100% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+    @each $s in $starts {
+      #{$s} {
+        opacity: 0;
+        transform: translateY(0);
+      }
+      #{$s + 0.6%} {
+        opacity: 1;
+      }
+      #{$s + 2.4%} {
+        opacity: 1;
+      }
+      #{$s + 3%} {
+        opacity: 0;
+        transform: translateY(-1.125rem);
+      }
+    }
+  }
+}
+
+@include pulseKeyframes(xlmPulseA, 53%, 59%);
+@include pulseKeyframes(xlmPulseB, 56%, 62%);
+
+// Beat 5: payoff panel
+@keyframes xlmPanel {
+  0%,
+  83.6% {
+    opacity: 0;
+    transform: scale(0.9);
+    animation-timing-function: $ease-out;
+  }
+  85%,
+  97.5% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97.6%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+// Beat 5: 0 → 25 years
+@keyframes xlmCount {
+  0%,
+  84.5% {
+    --xlm-years: 0;
+    animation-timing-function: $ease-out;
+  }
+  88%,
+  97.5% {
+    --xlm-years: 25;
+  }
+  97.6%,
+  100% {
+    --xlm-years: 0;
+  }
+}
+
+// Captions: each shows for one beat; the outgoing one fades before the next
+// arrives. transform: none overrides any offset the 3D caption styles set.
+@keyframes xlmCaption {
+  0%,
+  15.6% {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  16.2%,
+  99.5% {
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
