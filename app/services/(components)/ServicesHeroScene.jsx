@@ -1,14 +1,19 @@
 "use client";
 // app/services/(components)/ServicesHeroScene.jsx
-// Client half of the services hub hero: the canvas, the stage, the step
-// buttons and the pause button. three.js loads only after the page is idle,
-// and the server-rendered copy in ServicesHero.jsx carries all the meaning.
+// Client half of the services hub hero (tablet and desktop): the canvas, the
+// stage, the step buttons and the pause button. three.js loads only after the
+// page is idle, and never on phones (767 px and under get the CSS-only
+// ServicesHeroMobile instead). The server-rendered copy in ServicesHero.jsx
+// carries all the meaning.
 
 import { useEffect, useRef, useState } from "react";
 // Same module as the server half, so class names match
 import styles from "@/styles/servicesHero.module.scss";
 // Beat labels and times only (plain module, no three.js)
 import { BEATS } from "../(heroScene)/servicesTimeline";
+
+// Matches the tabletUp mixin: below this the 3D scene is never downloaded
+const WIDE_QUERY = "(min-width: 767px)";
 
 // Wait for an idle moment (Safari has no requestIdleCallback)
 const whenIdle = (fn) => {
@@ -32,9 +37,10 @@ const ServicesHeroScene = ({ children }) => {
     const canvas = canvasRef.current;
     const stage = stageRef.current;
     const root = canvas.closest("section");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReduced(reducedMotion);
+    const wide = window.matchMedia(WIDE_QUERY);
     let cancelled = false;
+    let started = false;
+    let cancelIdle = () => {};
 
     // Writes straight to the DOM, so React never re-renders mid-animation
     const onBeat = (beat) => {
@@ -50,9 +56,9 @@ const ServicesHeroScene = ({ children }) => {
       });
     };
 
-    const cancelIdle = whenIdle(async () => {
+    // Lazy chunk: three.js and the scene code, fetched once the page is idle
+    const loadScene = async (reducedMotion) => {
       try {
-        // Lazy chunk: three.js and the scene code
         const { createServicesScene } = await import("../(heroScene)/createServicesScene");
         if (cancelled) return;
         const scene = await createServicesScene({ canvas, stage, root, reducedMotion, onBeat, onProgress });
@@ -67,10 +73,25 @@ const ServicesHeroScene = ({ children }) => {
       } catch {
         // No WebGL: the CSS fallback stage stays and the steps still work
       }
-    });
+    };
+
+    // Starts the 3D scene once the viewport is tablet width or wider. On
+    // phones it waits, so a window widened past 767 px still gets the scene.
+    const start = () => {
+      if (started || !wide.matches) return;
+      started = true;
+      wide.removeEventListener("change", start);
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setReduced(reducedMotion);
+      cancelIdle = whenIdle(() => loadScene(reducedMotion));
+    };
+
+    start();
+    if (!started) wide.addEventListener("change", start);
 
     return () => {
       cancelled = true;
+      wide.removeEventListener("change", start);
       cancelIdle();
       sceneRef.current?.dispose();
       sceneRef.current = null;

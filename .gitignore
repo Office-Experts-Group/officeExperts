@@ -76,4 +76,6 @@ live-redirect-results.csv
 /playwright/.cache/
 /playwright/.auth/
 
+config.yaml
+
 

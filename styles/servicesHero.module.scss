@@ -52,7 +52,13 @@
     );
   }
 
-  > * {
+  // The scene's pieces sit inside .desktopOnly (display: contents), so they are
+  // not direct children and need naming to stay above the scrim
+  > *,
+  .stage,
+  .steps,
+  .pause,
+  .demo {
     position: relative;
     z-index: 2;
   }
@@ -73,7 +79,9 @@
   }
 }
 
-.hero > .canvas {
+// Out of the flow, or three.js sizing it would stretch the hero every frame.
+// Descendant selectors, because .desktopOnly wraps the canvas
+.hero .canvas {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -83,7 +91,7 @@
   transition: opacity 0.8s ease;
 }
 
-.hero[data-ready="true"] > .canvas {
+.hero[data-ready="true"] .canvas {
   opacity: 1;
 }
 
@@ -316,7 +324,7 @@
 @media (prefers-reduced-motion: reduce) {
   .caption,
   .hero[data-beat] .caption,
-  .hero > .canvas,
+  .hero .canvas,
   .stage::before {
     transition: none;
   }

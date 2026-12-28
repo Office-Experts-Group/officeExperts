@@ -24,6 +24,8 @@ window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });`}
   );
 }
 
+// ChatGpt conversion tracking is now connected to the tag
+
 // Must sit directly after the opening <body> tag (GTM's noscript fallback).
 export function GoogleTagManagerNoScript() {
   return (

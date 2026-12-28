@@ -1,0 +1,538 @@
+// styles/servicesHeroMobile.module.scss
+// Phone animation for the services hub hero (under 767 px), used by
+// ServicesHeroMobile.jsx and the captions in ServicesHero.jsx. CSS only:
+// transform and opacity, plus one registered integer for the counter. One
+// loop ($loop) drives the scene and the caption rotation, so they stay in
+// step without JavaScript. It also shows the lede on phones, just below the H1.
+//
+// The plain styles are the finished frame (the payoff). Animations are added
+// only when the visitor allows motion, so reduced motion shows that frame.
+//
+// Beats, each a sixth of the loop (5.75 s), in caption order:
+//   0 Tangled · 1 Office · 2 Power Platform · 3 Cloud · 4 AI and code · 5 One team
+
+// Fractions to keyframe percentages, the askew poses and the caption delay
+@use "sass:math";
+@use "sass:list";
+@use "sass:string";
+// Colour tokens and breakpoint mixins
+@use "globals" as *;
+
+// ── Timing ──────────────────────────────────────────────────────────────────
+$loop: 34.5s; // same length as the 3D scene's loop
+$beat: math.div(1, 6); // one beat, as a fraction of the loop
+$fade: 0.012; // each half of a panel or caption swap (about 0.4 s)
+$stagger: 0.012; // gap between tiles dropping in (about 0.4 s)
+$snap: cubic-bezier(0.34, 1.56, 0.64, 1); // ease out with one small overshoot
+
+// Fraction of the loop → keyframe percentage
+@function at($f) {
+  @return math.percentage($f);
+}
+
+// Fraction of the loop where beat $b starts
+@function start($b) {
+  @return $b * $beat;
+}
+
+// Each layer slab's pose while the stack is tangled
+$askew: (
+  translateX(0.4rem) rotate(-6deg),
+  translateX(-0.3rem) rotate(5deg),
+  translateX(0.5rem) rotate(-3deg),
+  translateX(-0.2rem) rotate(7deg)
+);
+
+// Runs keyframes $name on the shared loop, starting $f of the way in, only
+// when motion is allowed. --sv-state (set by the pause toggle) stops
+// everything at once, whatever the specificity of the rule that started it.
+@mixin run($name, $f: 0) {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: $name $loop linear infinite both;
+    animation-delay: calc(#{$f} * #{$loop});
+    animation-play-state: var(--sv-state, running);
+  }
+}
+
+// Integer the counter animates (a plain custom property can't interpolate)
+@property --sv-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+// ── Switching between the 3D scene and this one ─────────────────────────────
+// Holds ServicesHeroScene: a box-less wrapper from tablet up, so the canvas,
+// stage, steps and pause stay grid items of the hero
+.desktopOnly {
+  display: none;
+  @include tabletUp {
+    display: contents;
+  }
+}
+
+// The stage, with the pause toggle underneath it
+.phone {
+  display: grid;
+  gap: 0.75rem;
+  grid-area: stage;
+  @include tabletUp {
+    display: none;
+  }
+}
+
+// ── Lede: the SEO copy stays visible on phones, just below the H1 ───────────
+.lede {
+  @include mobile {
+    display: block;
+  }
+}
+
+// ── Captions: rotate in step with the panels ────────────────────────────────
+// The keyframes set visibility as well as opacity, so they win over any
+// data-beat rules in servicesHero.module.scss that hide the other captions
+.caption {
+  @include mobile {
+    opacity: 0;
+    visibility: hidden;
+    &:last-child {
+      opacity: 1;
+      visibility: visible;
+    }
+    // --i (set inline) moves each caption's window to its own beat
+    @include run(captionShow, string.unquote("(var(--i) / 6 - 1)"));
+  }
+}
+
+// ── Stage ───────────────────────────────────────────────────────────────────
+.scene {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  max-width: 30rem;
+  height: clamp(16.5rem, 76vw, 26rem);
+  margin-inline: auto;
+  // Soft lift behind the index and a faint cool glow, painted once
+  background:
+    radial-gradient(30% 45% at 30% 50%, rgba($dark-mid, 0.95), rgba($dark-mid, 0)),
+    radial-gradient(20% 30% at 80% 30%, rgba($accent-on-dark, 0.08), rgba($accent-on-dark, 0));
+}
+
+// ── Layer index ─────────────────────────────────────────────────────────────
+.stack {
+  position: relative;
+  isolation: isolate; // keeps the slabs' z-index inside the stack
+  display: grid;
+  gap: 0.625rem;
+}
+
+// One slab per layer: a dashed blueprint outline with a red problem dot,
+// filled with the accent once that layer is done
+.slab {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  border: 1px dashed $white-35;
+  border-radius: 0.625rem;
+  background: $dark-surface;
+  color: $white;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) {
+      @include run(slab#{$i});
+    }
+  }
+}
+
+.dot {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: $error;
+}
+
+// Covers the dashed outline and the dot when the layer is done
+.fill {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: $accent;
+  @for $i from 1 through 4 {
+    .slab:nth-child(#{$i}) & {
+      @include run(fill#{$i});
+    }
+  }
+}
+
+.num {
+  position: relative;
+}
+
+// Threads down through every layer in the last beat (visible in the gaps)
+.spine {
+  position: absolute;
+  inset: -0.75rem auto -0.75rem calc(50% - 1.5px);
+  width: 3px;
+  border-radius: 3px;
+  background: $accent-on-dark;
+  transform-origin: top;
+  @include run(spineDraw);
+}
+
+// ── Reading panels ──────────────────────────────────────────────────────────
+.panels {
+  display: grid;
+  min-width: 0;
+}
+
+.panel {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: center;
+  gap: 0.625rem;
+  opacity: 0;
+  &:last-child {
+    opacity: 1;
+  }
+  // Each panel's delay moves the shared window to its own beat
+  @for $p from 1 through 6 {
+    &:nth-child(#{$p}) {
+      @include run(panelShow, math.div($p - 1, 6) - 1);
+    }
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: $white-55;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.headNum {
+  color: $accent-on-dark;
+}
+
+.layer {
+  color: $white;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+
+// Beat 0: red problem chips in a loose pile
+.chips {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: $radius-pill;
+  background: $error;
+  color: $white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transform: translateX(var(--shift)) rotate(var(--tilt));
+  // The first is already there on the first frame; the rest follow quickly
+  $offsets: (0.25rem -2deg, 1rem 1.5deg, 0rem -1deg, 0.6rem 2.5deg);
+  $times: (-0.02, 0.01, 0.022, 0.034);
+  @for $c from 1 through 4 {
+    &:nth-child(#{$c}) {
+      --shift: #{list.nth(list.nth($offsets, $c), 1)};
+      --tilt: #{list.nth(list.nth($offsets, $c), 2)};
+      @include run(dropIn, list.nth($times, $c));
+    }
+  }
+}
+
+.chipNum {
+  color: $white-75;
+}
+
+// Beats 1 to 4: deliverables as light tiles, accent used as the ink
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.125rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.5rem;
+  background: $white;
+  color: $ink;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  &::before {
+    content: "";
+    flex: none;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 1px;
+    background: $accent;
+  }
+  // Panel p is child p + 1 (the tangled panel comes first). Tiles start just
+  // before their panel finishes sliding in, one every $stagger.
+  @for $p from 1 through 4 {
+    $count: 4;
+    @if $p == 4 {
+      $count: 2;
+    }
+    @for $k from 1 through $count {
+      .panel:nth-child(#{$p + 1}) &:nth-child(#{$k}) {
+        @include run(dropIn, start($p) - 0.006 + ($k - 1) * $stagger);
+      }
+    }
+  }
+}
+
+// AI and code: the languages land together after the two tiles
+.tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  @include run(dropIn, start(4) + 0.018);
+}
+
+.token {
+  padding: 0.3rem 0.6rem;
+  border-radius: $radius-pill;
+  background: $white-12;
+  color: $white;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+// Beat 5: the counter (COUNTER.value in servicesTimeline.js, written here as 25)
+.count {
+  --sv-n: 25;
+  counter-reset: sv-count var(--sv-n);
+  color: $white;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  &::after {
+    content: counter(sv-count) "+";
+  }
+  @include run(countUp);
+}
+
+.line1,
+.line2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.line1 {
+  color: $white-88;
+}
+
+.line2 {
+  color: $accent-on-dark;
+}
+
+// ── Pause toggle ────────────────────────────────────────────────────────────
+// Sits below the stage, at its right-hand end
+.toggle {
+  position: relative;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: $white-12;
+  color: $white;
+  cursor: pointer;
+  // Pause icon (two bars), swapped for a play triangle when paused
+  &::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.875rem;
+    border-inline: 0.25rem solid currentColor;
+  }
+  &:has(.pause:checked)::before {
+    border: 0;
+    background: currentColor;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  }
+  &:has(.pause:focus-visible) {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+  // Nothing moves with reduced motion, so there's nothing to pause
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+.pause,
+.hidden {
+  @include visually-hidden;
+}
+
+// Paused: the scene and the captions stop together (see the run mixin)
+:global(section):has(.pause:checked) {
+  --sv-state: paused;
+}
+
+// ── Keyframes ───────────────────────────────────────────────────────────────
+// Panels and captions use local time: a delay moves the window to the beat.
+// Visible from 0 until just before the beat ends, then the next one comes in.
+@keyframes panelShow {
+  0%,
+  #{at($beat - 2 * $fade)} {
+    opacity: 1;
+    transform: none;
+  }
+  #{at($beat - $fade)},
+  #{at(1 - $fade)} {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes captionShow {
+  0%,
+  #{at($beat - 2 * $fade)} {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  #{at($beat - $fade)},
+  #{at(1 - $fade)} {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.375rem);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+// Tiles, chips and tokens (local time): drop in with a small overshoot, stay
+// until their panel has gone, then reset before their next turn
+@keyframes dropIn {
+  0% {
+    opacity: 0;
+    transform: translate(var(--shift, 0), -0.6rem) rotate(var(--tilt, 0deg));
+    animation-timing-function: $snap;
+  }
+  1.8%,
+  88% {
+    opacity: 1;
+    transform: translate(var(--shift, 0), 0) rotate(var(--tilt, 0deg));
+  }
+  88.5%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--shift, 0), -0.6rem) rotate(var(--tilt, 0deg));
+  }
+}
+
+// Beats 1 to 4 (loop time): slab i snaps straight and slides out towards its
+// panel, then settles in line for the rest of the loop. It drifts back askew
+// in the last second, ready for the next run.
+@for $i from 1 through 4 {
+  $s: start($i);
+  $pose: list.nth($askew, $i);
+
+  @keyframes slab#{$i} {
+    0%,
+    #{at($s)} {
+      transform: $pose;
+      animation-timing-function: $snap;
+    }
+    #{at($s + 0.02)},
+    #{at($s + $beat - 2 * $fade)} {
+      transform: translateX(0.5rem);
+      animation-timing-function: ease-in-out;
+    }
+    #{at($s + $beat)},
+    #{at(1 - 2 * $fade)} {
+      transform: none;
+      animation-timing-function: ease-in-out;
+    }
+    100% {
+      transform: $pose;
+    }
+  }
+
+  @keyframes fill#{$i} {
+    0%,
+    #{at($s + 0.006)} {
+      opacity: 0;
+    }
+    #{at($s + 0.024)},
+    #{at(1 - 2 * $fade)} {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+// Beat 5 (loop time): the spine threads down, then fades before the loop ends
+@keyframes spineDraw {
+  0%,
+  #{at(start(5) + 0.006)} {
+    opacity: 1;
+    transform: scaleY(0);
+    animation-timing-function: ease-in-out;
+  }
+  #{at(start(5) + 0.045)},
+  #{at(1 - 2 * $fade)} {
+    opacity: 1;
+    transform: none;
+  }
+  #{at(1 - $fade)} {
+    opacity: 0;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+
+// Beat 5 (loop time): 0 → 25 while the spine draws
+@keyframes countUp {
+  0%,
+  #{at(start(5) + 0.006)} {
+    --sv-n: 0;
+    animation-timing-function: ease-out;
+  }
+  #{at(start(5) + 0.04)},
+  100% {
+    --sv-n: 25;
+  }
+}

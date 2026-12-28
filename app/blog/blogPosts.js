@@ -259,7 +259,7 @@ export const blogPosts = [
     author: "Scott Robinson",
     readingTime: "7 min",
     category: "Access",
-    featured: true,
+    featured: false,
     youtubeId: null,
     imagePath: "/blog/dropbox/access-to-dropbox.webp",
   },
@@ -345,7 +345,7 @@ export const blogPosts = [
     author: "Rochelle Robinson",
     readingTime: "15 min",
     category: "Comparison",
-    featured: true,
+    featured: false,
     youtubeId: null,
     imagePath: "/blog/desktop/desktop-or-web.webp",
   },
@@ -378,5 +378,20 @@ export const blogPosts = [
     featured: false,
     youtubeId: null,
     imagePath: "/blog/alternatives/access-alternatives.webp",
+  },
+  {
+    id: 28,
+    title:
+      "There's an Excel World Championship, and an Australian Just Came Second",
+    description:
+      "Sydney's Andrew Ngai came second at the 2026 Excel World Championship. See how competitive Excel works, try a puzzle and find out how to enter for free.",
+    slug: "/blog/excel-world-championship",
+    date: "December 28, 2026",
+    author: "Scott Robinson",
+    readingTime: "8 min",
+    category: "Excel",
+    featured: true,
+    youtubeId: null,
+    imagePath: "/blog/excel-world-championship.webp",
   },
 ];

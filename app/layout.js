@@ -45,25 +45,28 @@ const garamond = EB_Garamond({
   variable: "--font-garamond",
 });
 
+const PAGE_URL = "https://www.officeexperts.com.au";
+const title = "Microsoft Consultants and Developers | Office Experts";
+const description =
+  "Leading Microsoft Office consulting and solutions provider in Australia. Specialising in comprehensive Office solutions, integration, and business automation.";
+
 export const metadata = {
   // Basic metadata
-  title: "Microsoft Consultants and Developers | Office Experts",
-  description:
-    "Leading Microsoft Office consulting and solutions provider in Australia. Specialising in comprehensive Office solutions, integration, and business automation.",
+  title: title,
+  description: description,
   alternates: {
-    canonical: "https://www.officeexperts.com.au",
+    canonical: PAGE_URL,
     languages: {
-      "en-AU": "https://www.officeexperts.com.au",
-      "x-default": "https://www.officeexperts.com.au",
+      "en-AU": PAGE_URL,
+      "x-default": PAGE_URL,
     },
   },
 
   // OpenGraph
   openGraph: {
-    title: "Microsoft Office Consulting & Solutions",
-    description:
-      "Leading Microsoft Office consulting and solutions provider in Australia. Specialising in comprehensive Office solutions, integration, and business automation.",
-    url: "https://www.officeexperts.com.au",
+    title: title,
+    description: description,
+    url: PAGE_URL,
     siteName: "Office Experts Group",
     images: [
       {
@@ -91,9 +94,8 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@OfficeExpertsG1",
-    title: "Microsoft Office Consulting & Solutions",
-    description:
-      "Leading Microsoft Office consulting and solutions provider in Australia. Specialising in comprehensive Office solutions, integration, and business automation.",
+    title: title,
+    description: description,
     images: ["/logo.png"],
   },
 
@@ -113,9 +115,7 @@ export const metadata = {
   },
 
   metadataBase: new URL(
-    process.env.NODE_ENV === "production"
-      ? "https://www.officeexperts.com.au"
-      : "http://localhost:3000",
+    process.env.NODE_ENV === "production" ? PAGE_URL : "http://localhost:3000",
   ),
 };
 
