@@ -1,0 +1,287 @@
+// styles/copilotHeroMobile.module.scss
+// Phone version of the Copilot hero (under 767 px), the desktopOnly wrapper for
+// the 3D scene and the phone caption rotation. CSS only: transform and opacity
+// are animated, all on one 32 s loop.
+//
+// Each of the five chats owns a fifth of the loop. Inside that fifth:
+//   0-3%    the request slides in
+//   3-6%    Copilot's dots bounce
+//   6-10%   the answer deals out line by line
+//   -20%    holds, then everything lifts away
+@use "globals" as *;
+
+$loop: 32s;
+// Starts part way into the first chat, so the first paint shows an answer
+$offset: 2.6s;
+
+// Every part of one chat shares its --i delay. --still freezes it
+@mixin run($name) {
+  animation: $name $loop ease-out
+    calc((var(--i) / 5 - 1) * #{$loop} - var(--still, #{$offset})) infinite both;
+}
+
+// ── Switching between the 3D scene and this one ─────────────────────────────
+// display: contents keeps the 3D scene's pieces as grid items of the hero
+.desktopOnly {
+  display: contents;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.phone {
+  grid-area: stage;
+
+  @include tabletUp {
+    display: none;
+  }
+}
+
+// ── Chat ────────────────────────────────────────────────────────────────────
+.scene {
+  display: grid;
+  height: 18.5rem;
+  margin-top: 1rem;
+}
+
+// The five chats share one cell and take turns
+.chat {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.app {
+  align-self: center;
+  padding: 0.25rem 0.9rem;
+  border-radius: $radius-pill;
+  background: $accent;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  @include run(fade);
+}
+
+.ask {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 0.6rem 1rem;
+  border-radius: 1.1rem 1.1rem 0.25rem;
+  background: $white-12;
+  font-size: 0.9375rem;
+  @include run(ask);
+}
+
+// Sits where the answer's first line will land
+.dots {
+  display: flex;
+  gap: 0.35rem;
+  height: 0;
+  padding-left: 1rem;
+  @include run(dots);
+
+  i {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.9rem;
+    border-radius: 50%;
+    background: $accent-on-dark;
+    animation: bounce 0.9s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+  }
+}
+
+.answer {
+  display: grid;
+  gap: 0.4rem;
+
+  span {
+    padding: 0.55rem 1rem;
+    border-radius: 0.6rem;
+    background: $dark-surface;
+    border: 1px solid $white-12;
+    font-size: 0.9375rem;
+    @include run(line);
+  }
+
+  > :first-child {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: $accent-on-dark;
+  }
+
+  // Each line lands a moment after the one above
+  @for $n from 2 through 4 {
+    > :nth-child(#{$n}) {
+      animation-delay: calc(
+        (var(--i) / 5 - 1) * #{$loop} - var(--still, #{$offset}) + #{($n - 1) * 0.18s}
+      );
+    }
+  }
+}
+
+// ── Keyframes ───────────────────────────────────────────────────────────────
+@keyframes fade {
+  0%,
+  20%,
+  100% {
+    opacity: 0;
+  }
+
+  1%,
+  18.5% {
+    opacity: 1;
+  }
+}
+
+@keyframes ask {
+  0% {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+
+  2%,
+  18.5% {
+    opacity: 1;
+    transform: none;
+  }
+
+  20%,
+  100% {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+@keyframes dots {
+  0%,
+  2.5%,
+  6%,
+  100% {
+    opacity: 0;
+  }
+
+  3%,
+  5.5% {
+    opacity: 1;
+  }
+}
+
+@keyframes line {
+  0%,
+  6% {
+    opacity: 0;
+    transform: translateY(1.2rem) scale(0.96);
+  }
+
+  8%,
+  18% {
+    opacity: 1;
+    transform: none;
+  }
+
+  19.5%,
+  100% {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-0.35rem);
+  }
+}
+
+// ── Captions: rotate in step with the chats on phones ───────────────────────
+@keyframes caption {
+  0% {
+    opacity: 0;
+    visibility: visible;
+  }
+
+  1.2%,
+  18.8% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  20%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.caption {
+  @include mobile {
+    animation: caption $loop linear
+      calc((var(--i) / 5 - 1) * #{$loop} - var(--still, #{$offset})) infinite both;
+  }
+}
+
+// ── Pause without JavaScript (WCAG 2.2.2) ───────────────────────────────────
+// Sits at the right-hand end of the CTA row
+.toggle {
+  position: absolute;
+  z-index: 3;
+  right: 1.25rem;
+  bottom: 4rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $white-12;
+  cursor: pointer;
+
+  // Pause bars, or a play triangle once paused
+  &::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.8rem;
+    background: linear-gradient(90deg, $white 35%, transparent 35% 65%, $white 65%);
+  }
+
+  &:has(.pause:checked)::before {
+    background: $white;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  }
+
+  &:has(.pause:focus-visible) {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+.pause,
+.hidden {
+  @include visually-hidden;
+}
+
+section:has(.pause:checked) {
+  .scene *,
+  .caption {
+    animation-play-state: paused;
+  }
+}
+
+// ── Reduced motion: hold on the first finished answer ───────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .caption {
+    animation-play-state: paused;
+  }
+}

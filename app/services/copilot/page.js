@@ -3,7 +3,8 @@ import React from "react";
 import dynamic from "next/dynamic";
 
 // Static imports — above the fold
-import CopilotIntro from "./(components)/CopilotIntro";
+// Hero: server-rendered copy, three.js on tablet and desktop, CSS on phones
+import CopilotHero from "./(components)/CopilotHero";
 
 import {
   generateOrganizationSchema,
@@ -147,7 +148,7 @@ const Page = () => {
       />
 
       <main>
-        <CopilotIntro />
+        <CopilotHero />
         <CopilotApps />
         <CopilotValue />
         <CopilotDelivery />

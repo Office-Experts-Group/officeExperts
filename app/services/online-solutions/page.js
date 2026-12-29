@@ -1,12 +1,14 @@
+// app/services/online-solutions/page.js
 import React from "react";
 import dynamic from "next/dynamic";
 
-import PageSegmentIntro from "./(components)/PageSegmentIntro";
+// Animated hero: 3D on tablet and desktop, CSS only on phones
+import OnlineSolutionsHero from "./(components)/OnlineSolutionsHero";
 
 const MicrosoftSolutions = dynamic(
   () => import("./(components)/MicrosoftSolutions"),
 );
-const WebCapabilities = dynamic(() => import("./(components)/Webcapabilities"));
+const WebDevelopment = dynamic(() => import("./(components)/WebDevelopment"));
 const HowWeWork = dynamic(() => import("./(components)/Howwework"));
 const RelatedLinks = dynamic(() => import("@/components/RelatedLinks"));
 const Contact = dynamic(() => import("@/components/Contact"));
@@ -32,9 +34,9 @@ const schema = {
         "@id": "https://www.officeexperts.com.au#website",
       },
       datePublished: "2024-10-26T00:00:00+00:00",
-      dateModified: "2026-10-22T00:00:00+00:00",
+      dateModified: "2026-12-29T00:00:00+00:00",
       description:
-        "Custom online solutions using Microsoft 365, SharePoint, Power Platform and modern Web Development Frameworks to streamline your business.",
+        "Custom online solutions: JavaScript websites, web portals and online payments, plus Microsoft 365, SharePoint and Power Platform.",
       breadcrumb: {
         "@id":
           "https://www.officeexperts.com.au/services/online-solutions#breadcrumb",
@@ -85,7 +87,8 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <PageSegmentIntro />
+      <OnlineSolutionsHero />
+      <WebDevelopment />
       <MicrosoftSolutions />
       <RelatedLinks
         theme="dark"
@@ -117,7 +120,6 @@ const Page = () => {
           },
         ]}
       />
-      <WebCapabilities />
       <HowWeWork />
       <Contact />
     </>

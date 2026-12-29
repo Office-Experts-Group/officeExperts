@@ -81,7 +81,7 @@ const CopilotLicensing = () => (
               noreferrer
               href="https://www.microsoft.com/en-au/microsoft-365/business/with-copilot-plans-and-pricing"
             >
-              Microsoft's official pricing page
+              Microsoft&apos;s official pricing page
             </Link>{" "}
             for up to date information, or speak with one of our consultants for
             help deciding on the best plan for your business.

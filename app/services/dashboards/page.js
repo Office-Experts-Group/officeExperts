@@ -2,6 +2,8 @@
 import React from "react";
 import dynamic from "next/dynamic";
 
+// Hero: server-rendered copy, three.js on tablet and desktop, CSS on phones
+import DashboardsHero from "./(components)/DashboardsHero";
 import DashboardsIntro from "./(components)/DashboardsIntro";
 
 import {
@@ -165,6 +167,7 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <DashboardsHero />
       <DashboardsIntro />
       <DashboardsPlatforms />
       <DashboardsDataSources />

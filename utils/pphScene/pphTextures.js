@@ -1054,7 +1054,7 @@ export const drawPop = {
   chat: (c, P, F, ui) => {
     card(c, P, 0, 0, 250, 150, 18);
     avatar(c, P, F, 36, 38, "P", P.bright, P.bg);
-    text(c, F, "Priya", 64, 34, { size: 17, weight: 700 });
+    text(c, F, "Dan", 64, 34, { size: 17, weight: 700 });
     text(c, F, "now", 232, 34, { size: 15, alpha: 0.5, align: "right" });
     text(c, F, "On-call tech", 64, 55, { size: 15, alpha: 0.6 });
     if (ui.typing > 0) {

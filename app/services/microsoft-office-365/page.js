@@ -1,7 +1,8 @@
 // app/services/microsoft-office-365/page.js
 import dynamic from "next/dynamic";
 
-import PageSegmentMain from "./(components)/PageSegmentMain";
+// Animated hero: 3D iceberg on tablet and desktop, CSS-only version on phones
+import Microsoft365Hero from "./(components)/Microsoft365Hero";
 
 // Dynamically imported below the fold
 const PageSegment4 = dynamic(() => import("./(components)/PageSegment4"));
@@ -95,7 +96,7 @@ const Page = () => {
       />
 
       <main>
-        <PageSegmentMain />
+        <Microsoft365Hero />
         <PageSegment4 />
         <Quote />
         <Ms365 />

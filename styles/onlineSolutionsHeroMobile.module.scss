@@ -1,0 +1,288 @@
+// styles/onlineSolutionsHeroMobile.module.scss
+// Phone version of the online solutions hero (under 767 px), the desktopOnly
+// wrapper for the 3D scene and the phone caption rotation. CSS only:
+// transforms, opacity and clip-path, all on one loop.
+//
+// Beats (25 s loop, a fifth each):
+//   0-20%    the website appears
+//   20-40%   the portal shows an invoice
+//   40-60%   the pay button arrives and is pressed
+//   60-80%   the receipt goes out
+//   80-100%  holds, then resets for the next loop
+
+@use "globals" as *;
+
+$loop: 25s;
+
+// Every animated element shares the loop. --still freezes it for reduced motion
+@mixin run($name, $delay: 0s) {
+  animation: $name $loop linear calc(var(--still, 0s) + #{$delay}) infinite both;
+}
+
+// ── Switching between the 3D scene and this one ─────────────────────────────
+// display: contents keeps the 3D scene's pieces as grid items of the hero
+.desktopOnly {
+  display: contents;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.phone {
+  grid-area: stage;
+
+  @include tabletUp {
+    display: none;
+  }
+}
+
+// ── Code editor ─────────────────────────────────────────────────────────────
+.scene {
+  margin-top: 1rem;
+}
+
+.code {
+  padding: 0.75rem 1rem;
+  border-radius: 1rem 1rem 0 0;
+  background: $dark-surface;
+  border: 1px solid $white-12;
+  border-bottom: 0;
+  margin-bottom: 0;
+  list-style: none;
+  font-family: monospace;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: $accent-on-dark;
+
+  li {
+    white-space: nowrap;
+  }
+}
+
+// ── The screen the code builds ──────────────────────────────────────────────
+.screen {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border-radius: 0 0 1rem 1rem;
+  background: $light-bg;
+  color: $ink;
+  font-family: var(--font-aptos), sans-serif;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.part {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.6rem;
+}
+
+.site {
+  display: grid;
+  background: $accent-dark;
+  color: $white;
+
+  strong {
+    font-size: 1.15rem;
+  }
+}
+
+.invoice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: $white;
+
+  strong {
+    font-size: 1.4rem;
+    color: $accent;
+  }
+}
+
+.pay {
+  position: relative;
+  background: $accent;
+  color: $white;
+  font-weight: 700;
+
+  // A tap ripple just before the receipt
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: $white-35;
+    opacity: 0;
+    @include run(tap);
+  }
+}
+
+.receipt {
+  background: $success;
+  color: $white;
+  font-weight: 700;
+}
+
+// ── Keyframes ───────────────────────────────────────────────────────────────
+// Line n types on at the start of its beat and builds its part of the screen.
+// Everything stays until the end of the loop, so they all reset together.
+@for $n from 0 through 3 {
+  $at: $n * 20%;
+
+  .code li:nth-child(#{$n + 1}) {
+    @include run(type-#{$n});
+  }
+
+  // .screen's children are in the same order as the lines
+  .screen > :nth-child(#{$n + 1}) {
+    @include run(build-#{$n});
+  }
+
+  @keyframes type-#{$n} {
+    0%,
+    #{$at + 0.1%} {
+      clip-path: inset(0 100% 0 0);
+      animation-timing-function: steps(20);
+    }
+
+    #{$at + 5%},
+    97% {
+      clip-path: inset(0);
+    }
+
+    100% {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  @keyframes build-#{$n} {
+    0%,
+    #{$at + 4%} {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+
+    #{$at + 8%},
+    95% {
+      opacity: 1;
+      transform: none;
+    }
+
+    98%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes tap {
+  0%,
+  54% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  56% {
+    opacity: 1;
+  }
+
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+// ── Captions: rotate in step with the screen on phones ────────────────────────
+@keyframes caption {
+  0% {
+    opacity: 0;
+    visibility: visible;
+  }
+
+  1.2%,
+  18.8% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  20%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.caption {
+  @include mobile {
+    // Caption --i takes its own fifth of the loop
+    animation: caption $loop linear calc((var(--i) / 5 - 1) * #{$loop} + var(--still, 0s)) infinite both;
+  }
+}
+
+// ── Pause without JavaScript (WCAG 2.2.2) ───────────────────────────────────
+// Sits at the right-hand end of the CTA row
+.toggle {
+  position: absolute;
+  z-index: 3;
+  right: 1.25rem;
+  bottom: 4rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $white-12;
+  cursor: pointer;
+
+  // Pause bars, or a play triangle once paused
+  &::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.8rem;
+    background: linear-gradient(90deg, $white 35%, transparent 35% 65%, $white 65%);
+  }
+
+  &:has(.pause:checked)::before {
+    background: $white;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  }
+
+  &:has(.pause:focus-visible) {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+.pause,
+.hidden {
+  @include visually-hidden;
+}
+
+section:has(.pause:checked) {
+  .scene *,
+  .caption {
+    animation-play-state: paused;
+  }
+}
+
+// ── Reduced motion: hold on the finished, paid screen ────────────────
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .caption {
+    --still: calc(#{$loop} * -0.8);
+  }
+
+  .scene *,
+  .caption {
+    animation-play-state: paused;
+  }
+}

@@ -434,3 +434,9 @@
     flex-direction: column;
   }
 }
+
+#office-365-logo {
+  @include mobile {
+    display: none;
+  }
+}

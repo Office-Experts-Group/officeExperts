@@ -1,132 +1,318 @@
 // styles/emailTriageHero.module.scss
-@use "./globals.scss" as *;
+// AI email triage hero: copy on the left, the 3D prism on the right. Below
+// desktop it stacks to intro, stage, captions, steps and CTAs. On phones the
+// stage is filled by emailTriageHeroMobile.module.scss instead.
+@use "globals" as *;
 
-.section {
-  background: $light-bg;
-  margin-top: -2rem;
-  @include heroPaddingWhite;
-}
-
-.lightHeroBlock {
-  @include lightHeroBlock;
-}
-
-.inner {
+.hero {
+  // Palette for the canvas, read by createEmailTriageScene.js
+  --et-mid: #{$dark-mid};
+  --et-surface: #{$dark-surface};
+  --et-edge: #{$white-18};
+  --et-white: #{$white};
+  --et-soft: #{$accent-on-dark};
+  --et-muted: #{$text-muted};
+  --et-ink: #{$ink};
+  --et-line: #{$line};
+  --et-lineStrong: #{$line-strong};
+  --et-accent: #{$accent};
+  --et-error: #{$error};
+  --et-success: #{$success};
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  gap: 4rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: repeat(3, auto) 1fr;
+  grid-template-areas:
+    "intro stage"
+    "captions stage"
+    "controls stage"
+    "actions stage";
+  column-gap: 3rem;
+  background: $dark-bg;
+  color: $white;
+  @include heroPadding;
 
-  @include container;
+  // Scrim keeps the copy readable over the canvas
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba($dark-bg, 0.92) 0%,
+      rgba($dark-bg, 0.8) 32%,
+      transparent 56%
+    );
+  }
 
   @include belowDesktop {
-    grid-template-columns: 1fr;
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "intro" "stage" "captions" "controls" "actions";
+
+    &::before {
+      content: none;
+    }
+  }
+
+  @include mobile {
+    grid-template-areas: "intro" "stage" "captions" "actions";
+    padding: 7.5rem 1.25rem 4rem;
   }
 }
 
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+// Named one by one because .desktopOnly wraps the scene's pieces, so they are
+// not direct children of the hero
+.intro,
+.captions,
+.stage,
+.steps,
+.pause,
+.actions {
+  position: relative;
+  z-index: 2;
+}
+
+// Out of the flow, or three.js sizing it would stretch the hero
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+
+  .hero[data-ready="true"] & {
+    opacity: 1;
+  }
+}
+
+// ── Copy ────────────────────────────────────────────────────────────────────
+.intro {
+  grid-area: intro;
+  align-self: end;
 }
 
 .eyebrow {
-  @include eyebrow;
+  margin-bottom: 1rem;
+  @include eyebrow-on-dark;
 }
 
-.heading {
-  @include heading-main;
+.title {
+  text-wrap: balance;
+  @include heading-main($white);
 }
 
 .accent {
-  color: $accent;
+  color: $accent-on-dark;
 }
 
-.lead {
-  font-size: 1.05rem;
-  color: $text-secondary;
-  line-height: 1.8;
-  max-width: 38rem;
-}
+.lede {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  @include lede($white-75);
 
-// ── Buttons ─────────────────────────────────────
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.primary {
-  @include btn-on-accent;
-
-  display: flex;
-  align-items: center;
-}
-
-.secondary {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: $accent;
-  padding: 0.85rem 1.75rem;
-  border: 1px solid $accent-border;
-  border-radius: 0.1rem;
-  text-decoration: none;
-  transition: background 0.2s ease;
-
-  &:hover {
-    background: $accent-light;
+  @include mobile {
+    margin-top: 0.75rem;
+    line-height: 1.6;
   }
+}
+
+// Captions share one grid cell, so the height never jumps
+.captions {
+  grid-area: captions;
+  display: grid;
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  @include mobile {
+    margin-top: 0.5rem;
+  }
+}
+
+.caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+  @include body-text($white-88);
+  @include inline-link($accent-on-dark);
+}
+
+// The outgoing caption fades first, then the new one fades in
+@for $i from 0 through 4 {
+  .hero[data-beat="#{$i}"] .caption:nth-child(#{$i + 1}) {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s ease 0.3s;
+  }
+}
+
+// ── Stage: the box the camera frames ────────────────────────────────────────
+.stage {
+  grid-area: stage;
+  align-self: center;
+  height: clamp(32rem, 70vh, 46rem);
+  margin-right: calc(-0.6 * #{$gutter});
+  pointer-events: none;
+
+  // Fallback until (or unless) WebGL is ready: light splitting into lanes
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(
+      from 70deg at 45% 50%,
+      rgba($error, 0.5),
+      rgba($accent-on-dark, 0.5),
+      rgba($success, 0.4),
+      rgba($white, 0.25) 40deg,
+      transparent 40deg
+    );
+    mask-image: radial-gradient(circle at 45% 50%, #000, transparent 55%);
+    transition: opacity 0.8s ease;
+  }
+
+  .hero[data-ready="true"] &::before {
+    opacity: 0;
+  }
+
+  @include belowDesktop {
+    height: clamp(30rem, 74vw, 40rem);
+    margin: 1.5rem calc(-0.6 * #{$gutter}) 0;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// ── Steps and pause ─────────────────────────────────────────────────────────
+.steps {
+  grid-area: controls;
+  display: flex;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  padding: 0 3.75rem 0 0;
+  list-style: none;
+
+  li {
+    flex: 1;
+  }
+}
+
+.step {
+  display: grid;
+  gap: 0.45rem;
+  align-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: $white-55;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &[aria-current="step"] {
+    color: $white;
+  }
+
   &:focus-visible {
-    outline: 2px solid $accent;
+    outline: 2px solid $white;
     outline-offset: 3px;
   }
 }
 
-// ── Trust line: dot separators between items ────
-.trust {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.75rem;
-  list-style: none;
+.stepLabel {
   font-size: 0.8rem;
   font-weight: 700;
-  color: $darkGrayText;
+  white-space: nowrap;
+}
 
-  li::before {
-    content: "-";
-    margin-right: 0.75rem;
+.track {
+  display: block;
+  height: 2px;
+  background: $white-18;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: $accent-on-dark;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pause {
+  grid-area: controls;
+  align-self: end;
+  // Lines up with the end of the steps, which stop at 34rem
+  margin-left: min(100% - 44px, 34rem - 44px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: $white-08;
+  border: 1px solid $white-12;
+  border-radius: 50%;
+  color: $white;
+  cursor: pointer;
+
+  &:hover {
+    background: $white-18;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 3px;
   }
 }
 
-// ── Illustration + flow animation ───────────────
-.visual {
-  svg {
-    width: 100%;
-    height: auto;
-  }
-
-  @include belowDesktop {
-    max-width: 560px;
-  }
-  @include phone {
+.steps,
+.pause {
+  @include mobile {
     display: none;
   }
+}
 
-  // .et-flow is a plain class on SVG paths, so it's reached with :global
-  :global(.et-flow) {
-    stroke-dasharray: 4 6;
-    animation: flow 1.6s linear infinite;
+// ── CTAs ────────────────────────────────────────────────────────────────────
+.actions {
+  grid-area: actions;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2rem;
 
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-    }
+  @include mobile {
+    margin-top: 1.5rem;
+    padding-right: 3.5rem; // room for the pause toggle
   }
 }
 
-@keyframes flow {
-  to {
-    stroke-dashoffset: -20;
+.link {
+  @include arrow-link($accent-on-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .hero[data-beat] .caption,
+  .canvas,
+  .stage::before {
+    transition: none;
   }
 }

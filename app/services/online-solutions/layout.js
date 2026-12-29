@@ -1,10 +1,11 @@
+// app/services/online-solutions/layout.js
 import React from "react";
 
 export const metadata = {
   // Basic metadata
   title: "Microsoft Cloud & Online Solutions | Office Experts Group",
   description:
-    "Custom online solutions using Microsoft 365, SharePoint, Power Platform and modern Web Development Frameworks to streamline your business.",
+    "Custom online solutions: JavaScript websites, web portals and online payments, plus Microsoft 365, SharePoint and Power Platform.",
 
   keywords: [
     // Core online services
@@ -19,7 +20,7 @@ export const metadata = {
   openGraph: {
     title: "Microsoft Cloud & Online Solutions | Office Experts Group",
     description:
-      "Custom online solutions using Microsoft 365, SharePoint, Power Platform and modern Web Development Frameworks to streamline your business.",
+      "Custom online solutions: JavaScript websites, web portals and online payments, plus Microsoft 365, SharePoint and Power Platform.",
     url: "https://www.officeexperts.com.au/services/online-solutions",
     siteName: "Office Experts Group",
     images: [
@@ -40,7 +41,7 @@ export const metadata = {
     site: "@OfficeExpertsG1",
     title: "Microsoft Cloud & Online Solutions | Office Experts Group",
     description:
-      "Custom online solutions using Microsoft 365, SharePoint, Power Platform and modern Web Development Frameworks to streamline your business.",
+      "Custom online solutions: JavaScript websites, web portals and online payments, plus Microsoft 365, SharePoint and Power Platform.",
     images: ["/logo.png"],
   },
 };

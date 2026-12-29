@@ -1,14 +1,12 @@
 // app/services/dashboards/(components)/DashboardsIntro.jsx
-// Opening section under the ServiceHero: positioning copy, CTAs, proof points and the
-// dashboard illustration. Server component, no client JavaScript required.
+// Positioning copy and proof points under the DashboardsHero.
+// Server component, no client JavaScript required.
 import Link from "next/link";
 
-// Compiled CSS module from the shared styles directory (source: styles/dashboardsIntro.module.scss)
+// Section layout (source: styles/dashboardsIntro.module.scss)
 import styles from "@/styles/dashboardsIntro.module.scss";
-// Decorative illustration stored with the route
-import { DashboardSvg } from "../(svgs)/DashboardSvg";
 
-// Proof points shown beneath the CTAs
+// Proof points shown beneath the copy
 const stats = [
   { num: "2000", label: "Building reports since" },
   { num: "25+", label: "Developers Australia-wide" },
@@ -17,56 +15,49 @@ const stats = [
 
 const DashboardsIntro = () => {
   return (
-    <>
-      <div className={styles.lightHeroBlock}></div>
-      <section className={styles.section}>
-        <div className={styles.inner}>
-          <div className={styles.content}>
-            <span className={styles.eyebrow}>
-              A Picture can paint 1000 words
-            </span>
-            <h1 className={styles.heading}>
-              Your numbers in one place,{" "}
-              <span className={styles.accent}>always up to date.</span>
-            </h1>
+    <section className={styles.section} aria-labelledby="intro-heading">
+      <div className={styles.inner}>
+        <header className={styles.header}>
+          <span className={styles.eyebrow}>A picture can paint 1000 words</span>
+          <h2 id="intro-heading" className={styles.heading}>
+            Your numbers in{" "}
+            <span className={styles.accent}>one place.</span>
+          </h2>
+        </header>
 
-            <div className={styles.body}>
-              <p>
-                Most businesses already have the data they need. It's often
-                spread across accounting software, a CRM, spreadsheets and
-                Microsoft 365, and requires someone to spends hour each month
-                exporting and pasting it all together. We build dashboards that
-                do that work automatically, by creating a solid foundation and
-                connectivity between all your data sources, the important
-                decisions are made with live, up-to-date figures.
-              </p>
-              <p>
-                Our developers build reporting dashboards in Power BI, Excel and
-                custom web applications, and we can now add{" "}
-                <Link href="#ai-dashboards">
-                  AI that can further automate data manipulation, watch for
-                  problems and answer questions in plain English
-                </Link>
-                .
-              </p>
-            </div>
-
-            <div className={styles.ctaRow}>
-              <Link href="#contact" className="btn">
-                Book a free consultation
+        <div>
+          <div className={styles.body}>
+            <p>
+              Most businesses already have the data they need. It's often spread
+              across accounting software, a CRM, spreadsheets and Microsoft 365,
+              and requires someone to spend hours each month exporting and
+              pasting it all together. We build dashboards that do that work
+              automatically, by creating a solid foundation and connectivity
+              between all your data sources, the important decisions are made
+              with live, up-to-date figures.
+            </p>
+            <p>
+              Our developers build reporting dashboards in Power BI, Excel and
+              custom web applications, and we can now add{" "}
+              <Link href="#ai-dashboards">
+                AI that can further automate data manipulation, watch for
+                problems and answer questions in plain English
               </Link>
-              <Link href="#dashboard-demos" className={styles.ctaSecondary}>
-                Watch the demos
-              </Link>
-            </div>
+              .
+            </p>
           </div>
 
-          <div className={styles.visual} aria-hidden="true">
-            <DashboardSvg />
-          </div>
+          <ul className={styles.stats}>
+            {stats.map(({ num, label }) => (
+              <li key={label}>
+                <span className={styles.statNum}>{num}</span>
+                <span className={styles.statLabel}>{label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

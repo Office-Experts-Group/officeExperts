@@ -1,32 +1,32 @@
 // styles/dashboardsIntro.module.scss
-@use "./globals.scss" as *;
+@use "globals" as *;
 
 .section {
   background: $white;
-  @include heroPaddingWhite;
-}
+  padding: 6rem $gutter;
 
-.lightHeroBlock {
-  @include lightHeroBlock;
+  @include mobile {
+    padding: 4rem 1.25rem;
+  }
 }
 
 .inner {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  align-items: center;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: start;
   gap: 4rem;
   @include container;
 
   @include belowDesktop {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2rem;
   }
 }
 
-.content {
+.header {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .eyebrow {
@@ -34,7 +34,7 @@
 }
 
 .heading {
-  @include heading-main;
+  @include heading-section;
 }
 
 .accent {
@@ -50,27 +50,26 @@
   @include inline-link;
 }
 
-.ctaRow {
+.stats {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem;
-  margin-top: 0.5rem;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
 }
 
-.ctaSecondary {
-  font-size: 0.9rem;
+.statNum,
+.statLabel {
+  display: block;
+}
+
+.statNum {
+  font-size: 2rem;
   font-weight: 700;
   color: $accent;
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
-.visual svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.statLabel {
+  @include small-text;
 }

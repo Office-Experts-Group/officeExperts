@@ -28,7 +28,13 @@ const roundRect = (ctx, x, y, w, h, r) => {
   ctx.roundRect(x, y, w, h, r);
 };
 
-const text = (ctx, str, x, y, { size = 15, weight = 400, color, align = "left", family }) => {
+const text = (
+  ctx,
+  str,
+  x,
+  y,
+  { size = 15, weight = 400, color, align = "left", family },
+) => {
   ctx.font = family || font(ctx.F, size, weight);
   ctx.fillStyle = color;
   ctx.textAlign = align;
@@ -218,7 +224,11 @@ const rows = (ctx, P, list, valueColor, top = 116, gap = 26) => {
 
 const red = (P) => ({ bg: P.error, fg: P.white });
 const good = (P) => ({ bg: P.accent, fg: P.white });
-const goodLine = (P) => ({ bg: P.accentOnDark, fg: P.accentOnDark, line: true });
+const goodLine = (P) => ({
+  bg: P.accentOnDark,
+  fg: P.accentOnDark,
+  line: true,
+});
 
 // One drawing function per workbook, each with a broken and fixed state
 const CARD_ART = [
@@ -227,7 +237,9 @@ const CARD_ART = [
     const mono = (str, y, color = "rgba(255,255,255,0.88)") =>
       text(ctx, str, 32, y, { family: `400 15px ${MONO}`, color });
     if (!fixed) {
-      header(ctx, P, "Pricing_Model.xls", false, [{ text: "Compatibility Mode", ...red(P) }]);
+      header(ctx, P, "Pricing_Model.xls", false, [
+        { text: "Compatibility Mode", ...red(P) },
+      ]);
       panel(ctx, P);
       const w = mono("Declare Function GetTickCount _", 118);
       // Wavy red underline under the failing line
@@ -249,9 +261,18 @@ const CARD_ART = [
         { text: "Compiled", ...goodLine(P), icon: "tick" },
       ]);
       panel(ctx, P);
-      const w = text(ctx, "Declare ", 32, 116, { family: `400 15px ${MONO}`, color: "rgba(255,255,255,0.88)" });
-      const w2 = text(ctx, "PtrSafe", 32 + w, 116, { family: `700 15px ${MONO}`, color: P.accentOnDark });
-      text(ctx, " Function _", 32 + w + w2, 116, { family: `400 15px ${MONO}`, color: "rgba(255,255,255,0.88)" });
+      const w = text(ctx, "Declare ", 32, 116, {
+        family: `400 15px ${MONO}`,
+        color: "rgba(255,255,255,0.88)",
+      });
+      const w2 = text(ctx, "PtrSafe", 32 + w, 116, {
+        family: `700 15px ${MONO}`,
+        color: P.accentOnDark,
+      });
+      text(ctx, " Function _", 32 + w + w2, 116, {
+        family: `400 15px ${MONO}`,
+        color: "rgba(255,255,255,0.88)",
+      });
       mono("  GetTickCount64 _", 138);
       mono('  Lib "kernel32" () As LongLong', 160);
       mono("' Runs on 32 and 64-bit Office", 184, "rgba(255,255,255,0.5)");
@@ -263,7 +284,12 @@ const CARD_ART = [
   (ctx, P, fixed) => {
     if (!fixed) {
       header(ctx, P, "Budget_FINAL_v6.xlsx", false, [
-        { text: "S:\\Finance", bg: "rgba(255,255,255,0.35)", fg: "rgba(255,255,255,0.8)", line: true },
+        {
+          text: "S:\\Finance",
+          bg: "rgba(255,255,255,0.35)",
+          fg: "rgba(255,255,255,0.8)",
+          line: true,
+        },
         { text: "Read-only", ...red(P) },
       ]);
       panel(ctx, P);
@@ -277,8 +303,15 @@ const CARD_ART = [
         roundRect(ctx, 30, y + 2, 14, 18, 2);
         ctx.fillStyle = "rgba(255,255,255,0.3)";
         ctx.fill();
-        text(ctx, name, 54, y + 16, { size: 15, color: "rgba(255,255,255,0.88)" });
-        text(ctx, when, 330, y + 16, { size: 15, color: "rgba(255,255,255,0.55)", align: "right" });
+        text(ctx, name, 54, y + 16, {
+          size: 15,
+          color: "rgba(255,255,255,0.88)",
+        });
+        text(ctx, when, 330, y + 16, {
+          size: 15,
+          color: "rgba(255,255,255,0.55)",
+          align: "right",
+        });
       });
       footer(ctx, "Locked for editing by another user", P.errorBorder);
     } else {
@@ -306,7 +339,14 @@ const CARD_ART = [
       ctx.stroke();
       for (let r = 0; r < 3; r += 1) {
         for (let c = 0; c < 5; c += 1) {
-          roundRect(ctx, gx + c * cw + 10, gy + r * rh + 12, 24 + ((r + c) % 3) * 8, 6, 3);
+          roundRect(
+            ctx,
+            gx + c * cw + 10,
+            gy + r * rh + 12,
+            24 + ((r + c) % 3) * 8,
+            6,
+            3,
+          );
           ctx.fillStyle = "rgba(255,255,255,0.16)";
           ctx.fill();
         }
@@ -314,7 +354,7 @@ const CARD_ART = [
       const people = [
         { name: "Jo", c: 1, r: 0, col: P.accentOnDark, ink: P.bg },
         { name: "Sam", c: 3, r: 1, col: P.white, ink: P.bg },
-        { name: "Priya", c: 0, r: 2, col: P.accent, ink: P.white },
+        { name: "Dan", c: 0, r: 2, col: P.accent, ink: P.white },
       ];
       people.forEach((p) => {
         const x = gx + p.c * cw;
@@ -326,7 +366,11 @@ const CARD_ART = [
         const fw = ctx.measureText(p.name).width + 12;
         ctx.fillStyle = p.col;
         ctx.fillRect(x, y - 20, fw, 20);
-        text(ctx, p.name, x + 6, y - 5, { size: 15, weight: 700, color: p.ink });
+        text(ctx, p.name, x + 6, y - 5, {
+          size: 15,
+          weight: 700,
+          color: p.ink,
+        });
       });
       footer(ctx, "3 editing now · version history on", P.accentOnDark);
     }
@@ -335,10 +379,20 @@ const CARD_ART = [
   // 2 · Connect: fragile links to a secure Power Query source
   (ctx, P, fixed) => {
     if (!fixed) {
-      header(ctx, P, "Sales_Report.xlsx", false, [{ text: "2 links broken", ...red(P) }]);
+      header(ctx, P, "Sales_Report.xlsx", false, [
+        { text: "2 links broken", ...red(P) },
+      ]);
       panel(ctx, P);
-      text(ctx, "fx", 32, 117, { size: 15, weight: 400, color: "rgba(255,255,255,0.5)", family: `italic 400 15px Georgia, serif` });
-      text(ctx, "=[Q3_Sales.xlsx]Data!C4", 56, 117, { family: `400 15px ${MONO}`, color: "rgba(255,255,255,0.88)" });
+      text(ctx, "fx", 32, 117, {
+        size: 15,
+        weight: 400,
+        color: "rgba(255,255,255,0.5)",
+        family: `italic 400 15px Georgia, serif`,
+      });
+      text(ctx, "=[Q3_Sales.xlsx]Data!C4", 56, 117, {
+        family: `400 15px ${MONO}`,
+        color: "rgba(255,255,255,0.88)",
+      });
       const cells = [
         [30, 90, "#REF!", true],
         [126, 90, "#REF!", true],
@@ -362,8 +416,14 @@ const CARD_ART = [
           align: "center",
         });
       });
-      const lw = text(ctx, "Connection:", 32, 186, { size: 15, color: "rgba(255,255,255,0.6)" });
-      text(ctx, "Pwd=Summer2019", 40 + lw, 186, { family: `700 15px ${MONO}`, color: P.errorBorder });
+      const lw = text(ctx, "Connection:", 32, 186, {
+        size: 15,
+        color: "rgba(255,255,255,0.6)",
+      });
+      text(ctx, "Pwd=Summer2019", 40 + lw, 186, {
+        family: `700 15px ${MONO}`,
+        color: P.errorBorder,
+      });
       footer(ctx, "Update links? Source not found", P.errorBorder);
     } else {
       header(ctx, P, "Sales_Report.xlsx", true, [
@@ -390,7 +450,9 @@ const CARD_ART = [
   // 3 · Secure: open file on a laptop to labelled, signed-in access
   (ctx, P, fixed) => {
     if (!fixed) {
-      header(ctx, P, "Payroll_2026.xlsx", false, [{ text: "Anyone with the link can edit", ...red(P) }]);
+      header(ctx, P, "Payroll_2026.xlsx", false, [
+        { text: "Anyone with the link can edit", ...red(P) },
+      ]);
       panel(ctx, P);
       rows(
         ctx,
@@ -454,7 +516,8 @@ const fitName = (ctx, F, name, maxW) => {
       }
     });
     lines.push(line);
-    const fits = lines.length <= 2 && lines.every((l) => ctx.measureText(l).width <= maxW);
+    const fits =
+      lines.length <= 2 && lines.every((l) => ctx.measureText(l).width <= maxW);
     if (fits) return { size, lines };
   }
   return { size: 17, lines: [name] };
@@ -472,11 +535,20 @@ export const drawTile = (tile, P, F, scale) => {
   ctx.fillStyle = "rgba(255,255,255,0.35)";
   ctx.fillRect(14, 1, TW - 28, 1);
   glyph(ctx, tile.glyph, 14, 14, 30, P.white, 2.2);
-  text(ctx, GROUPS[tile.card], TW - 14, 30, { size: 15, weight: 700, color: "rgba(255,255,255,0.75)", align: "right" });
+  text(ctx, GROUPS[tile.card], TW - 14, 30, {
+    size: 15,
+    weight: 700,
+    color: "rgba(255,255,255,0.75)",
+    align: "right",
+  });
   const { size, lines } = fitName(ctx, F, tile.name, TW - 28);
   const lh = size + 3;
   lines.forEach((line, i) => {
-    text(ctx, line, 14, TH - 16 - (lines.length - 1 - i) * lh, { size, weight: 700, color: P.white });
+    text(ctx, line, 14, TH - 16 - (lines.length - 1 - i) * lh, {
+      size,
+      weight: 700,
+      color: P.white,
+    });
   });
   return canvas;
 };
@@ -498,7 +570,12 @@ export const drawChipAtlas = (P, F, scale) => {
       roundRect(ctx, x, y, w, AH - 6, (AH - 6) / 2);
       ctx.fillStyle = P.error;
       ctx.fill();
-      text(ctx, label, c * AW + AW / 2, y + 19.5, { size: 15, weight: 700, color: P.white, align: "center" });
+      text(ctx, label, c * AW + AW / 2, y + 19.5, {
+        size: 15,
+        weight: 700,
+        color: P.white,
+        align: "center",
+      });
     });
   });
   return canvas;
@@ -523,6 +600,9 @@ export const drawHub = (P, F, scale) => {
   ctx.fill();
   glyph(ctx, "cloud", 23, HH / 2 - 12, 24, P.white, 2.2);
   text(ctx, "Microsoft 365", 68, 31, { size: 18, weight: 700, color: P.white });
-  text(ctx, "One secure source", 68, 52, { size: 15, color: "rgba(255,255,255,0.7)" });
+  text(ctx, "One secure source", 68, 52, {
+    size: 15,
+    color: "rgba(255,255,255,0.7)",
+  });
   return canvas;
 };

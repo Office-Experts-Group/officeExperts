@@ -1,0 +1,437 @@
+// styles/dashboardsHero.module.scss
+// Dashboards hero: copy on the left, the 3D block dashboard on the right. Below
+// desktop it stacks to intro, stage, captions, steps and CTAs. On phones the
+// stage is filled by dashboardsHeroMobile.module.scss instead.
+@use "globals" as *;
+
+.hero {
+  // Palette for the canvas, read by createDashboardsScene.js
+  --db-soft: #{$accent-on-dark};
+  --db-white: #{$white};
+  --db-accent: #{$accent};
+  --db-muted: #{$text-muted};
+  --db-error: #{$error};
+  --db-plate: #{$dark-mid};
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-rows: repeat(3, auto) 1fr;
+  grid-template-areas:
+    "intro stage"
+    "captions stage"
+    "controls stage"
+    "actions stage";
+  column-gap: 3rem;
+  background: $dark-bg;
+  color: $white;
+  @include heroPadding;
+
+  // Scrim keeps the copy readable over the canvas
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba($dark-bg, 0.92) 0%,
+      rgba($dark-bg, 0.8) 32%,
+      transparent 56%
+    );
+  }
+
+  @include belowDesktop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "intro" "stage" "captions" "controls" "actions";
+
+    &::before {
+      content: none;
+    }
+  }
+
+  @include mobile {
+    grid-template-areas: "intro" "stage" "captions" "actions";
+    padding: 7.5rem 1.25rem 4rem;
+  }
+}
+
+// Named one by one because .desktopOnly wraps the scene's pieces, so they are
+// not direct children of the hero
+.intro,
+.captions,
+.stage,
+.steps,
+.pause,
+.actions {
+  position: relative;
+  z-index: 2;
+}
+
+// Out of the flow, or three.js sizing it would stretch the hero
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+
+  .hero[data-ready="true"] & {
+    opacity: 1;
+  }
+}
+
+// ── Copy ────────────────────────────────────────────────────────────────────
+.intro {
+  grid-area: intro;
+  align-self: end;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow-on-dark;
+}
+
+.title {
+  text-wrap: balance;
+  @include heading-main($white);
+}
+
+.accent {
+  color: $accent-on-dark;
+}
+
+.lede {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  @include lede($white-75);
+
+  @include mobile {
+    margin-top: 0.75rem;
+    line-height: 1.6;
+  }
+}
+
+// Captions share one grid cell, so the height never jumps
+.captions {
+  grid-area: captions;
+  display: grid;
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  @include mobile {
+    margin-top: 0.5rem;
+  }
+}
+
+.caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+  @include body-text($white-88);
+  @include inline-link($accent-on-dark);
+}
+
+// The outgoing caption fades first, then the new one fades in
+@for $i from 0 through 4 {
+  .hero[data-beat="#{$i}"] .caption:nth-child(#{$i + 1}) {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s ease 0.3s;
+  }
+}
+
+// ── Stage: KPI cards, the box the camera frames, then messages ──────────────
+.stage {
+  grid-area: stage;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  height: clamp(34rem, 74vh, 46rem);
+  margin-right: calc(-0.7 * #{$gutter});
+  pointer-events: none;
+
+  // Fallback until (or unless) WebGL is ready: a faint chart
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 30% 10% 25%;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba($accent-on-dark, 0.35) 0 9%,
+      transparent 9% 16%
+    );
+    clip-path: polygon(0 10%, 25% 25%, 41% 45%, 57% 30%, 75% 60%, 100% 70%, 100% 100%, 0 100%);
+    transition: opacity 0.8s ease;
+  }
+
+  // Labels stay hidden until the scene places them
+  > * {
+    visibility: hidden;
+  }
+
+  .hero[data-ready="true"] & {
+    &::before {
+      opacity: 0;
+    }
+
+    > * {
+      visibility: visible;
+    }
+  }
+
+  @include belowDesktop {
+    height: clamp(32rem, 82vw, 44rem);
+    margin: 1.5rem calc(-0.6 * #{$gutter}) 0;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.view {
+  flex: 1;
+  min-height: 0;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.kpi {
+  display: grid;
+  grid-template-areas: "name" "value";
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.75rem;
+  background: rgba($dark-surface, 0.9);
+  border: 1px solid $white-12;
+  opacity: 0;
+}
+
+.kpiName {
+  grid-area: name;
+  font-size: 0.85rem;
+  color: $white-65;
+}
+
+.kpiBuilt,
+.kpiFresh {
+  grid-area: value;
+  font-size: 1.4rem;
+  font-weight: 700;
+  transition: opacity 0.3s ease;
+}
+
+.kpiFresh,
+.kpi[data-fresh="true"] .kpiBuilt {
+  opacity: 0;
+}
+
+.kpi[data-fresh="true"] .kpiFresh {
+  opacity: 1;
+}
+
+// Every message shares one cell, so nothing shifts
+.messages {
+  display: grid;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  gap: 0.5rem;
+  min-height: 5.5rem;
+
+  > * {
+    grid-area: 1 / 1 / 3;
+    align-self: center;
+    padding: 0.55rem 1rem;
+    border-radius: $radius-pill;
+    font-size: 0.95rem;
+    font-weight: 700;
+    opacity: 0;
+  }
+
+  .question {
+    grid-area: 1 / 1;
+    justify-self: start;
+    background: $white;
+    color: $ink;
+  }
+
+  .answer {
+    grid-area: 2 / 1;
+    justify-self: end;
+    background: $accent;
+    color: $white;
+  }
+}
+
+.platforms {
+  display: flex;
+  gap: 0.75rem;
+  list-style: none;
+
+  li {
+    padding: 0.4rem 1rem;
+    border-radius: $radius-pill;
+    background: $white;
+    color: $ink;
+  }
+}
+
+// Pinned to a point in the scene by createDashboardsScene.js
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.1rem 0.5rem;
+  border-radius: $radius-pill;
+  background: rgba($dark-bg, 0.82);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+
+  &[data-problem="true"],
+  &.alert {
+    background: $error;
+    color: $white;
+  }
+}
+
+.alert {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.875rem;
+}
+
+// ── Steps and pause ─────────────────────────────────────────────────────────
+.steps {
+  grid-area: controls;
+  display: flex;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  padding: 0 3.75rem 0 0;
+  list-style: none;
+
+  li {
+    flex: 1;
+  }
+}
+
+.step {
+  display: grid;
+  gap: 0.45rem;
+  align-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: $white-55;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &[aria-current="step"] {
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+}
+
+.stepLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.track {
+  display: block;
+  height: 2px;
+  background: $white-18;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: $accent-on-dark;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pause {
+  grid-area: controls;
+  align-self: end;
+  // Lines up with the end of the steps, which stop at 34rem
+  margin-left: min(100% - 44px, 34rem - 44px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: $white-08;
+  border: 1px solid $white-12;
+  border-radius: 50%;
+  color: $white;
+  cursor: pointer;
+
+  &:hover {
+    background: $white-18;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+}
+
+.steps,
+.pause {
+  @include mobile {
+    display: none;
+  }
+}
+
+// ── CTAs ────────────────────────────────────────────────────────────────────
+.actions {
+  grid-area: actions;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2rem;
+
+  @include mobile {
+    margin-top: 1.5rem;
+    padding-right: 3.5rem; // room for the pause toggle
+  }
+}
+
+.link {
+  @include arrow-link($accent-on-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .hero[data-beat] .caption,
+  .canvas,
+  .stage::before {
+    transition: none;
+  }
+}

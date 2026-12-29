@@ -6,12 +6,12 @@ const Quote = () => {
     <section>
       <blockquote className={styles.quote}>
         <p style={{ margin: "3rem auto 0 auto", lineHeight: "1.8" }}>
-          "With Microsoft 365 at the centre, organisations can bring together
-          “collaborative apps, Microsoft Teams, Dynamics 365, and Power
+          &quot;With Microsoft 365 at the centre, organisations can bring
+          together “collaborative apps, Microsoft Teams, Dynamics 365, and Power
           Platform… plus security and identity” into a single environment
           accessible from anywhere. This unified approach allows users to access
           their tools, data, and workflows consistently across devices and
-          locations without fragmentation."
+          locations without fragmentation.&quot;
         </p>
         <cite style={{ fontSize: "0.9rem", color: "#777" }}>
           —{" "}

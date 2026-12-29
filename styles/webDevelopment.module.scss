@@ -1,0 +1,135 @@
+// styles/webDevelopment.module.scss
+// Online solutions: what we build on the web, as a tile grid with a language list.
+@use "globals" as *;
+
+.section {
+  padding: 7rem $gutter;
+  background: $white;
+
+  @include mobile {
+    padding: 4rem 1.25rem;
+  }
+}
+
+.intro {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  @include eyebrow;
+}
+
+.title {
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+  @include heading-section;
+}
+
+.accent {
+  color: $accent;
+}
+
+.lede {
+  @include lede;
+  @include inline-link;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+
+  @include belowDesktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 2rem;
+  border-radius: $radius;
+  background: $light-bg;
+
+  h3 {
+    @include card-title;
+  }
+
+  p {
+    @include small-text;
+  }
+
+  // Websites and payments lead, as wide coloured tiles
+  &:nth-child(-n + 2) {
+    grid-column: span 2;
+    background: $dark-bg;
+
+    h3 {
+      @include card-title(lg, $white);
+    }
+
+    p {
+      @include body-text($white-75);
+    }
+
+    .link {
+      color: $accent-on-dark;
+    }
+  }
+
+  &:nth-child(2) {
+    background: $accent;
+
+    p,
+    .link {
+      color: $white;
+    }
+  }
+
+  @include mobile {
+    padding: 1.5rem;
+
+    &:nth-child(-n + 2) {
+      grid-column: auto;
+    }
+  }
+}
+
+.link {
+  margin-top: auto;
+  @include arrow-link;
+}
+
+.languages {
+  margin-top: 3rem;
+
+  h3 {
+    margin-bottom: 1rem;
+    @include card-title(sm);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+  }
+
+  li {
+    padding: 0.45rem 1.1rem;
+    border-radius: $radius-pill;
+    border: 1px solid $line-strong;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: $ink;
+  }
+}

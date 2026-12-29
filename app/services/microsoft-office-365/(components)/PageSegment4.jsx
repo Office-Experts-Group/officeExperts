@@ -48,7 +48,11 @@ const WhatIs365 = () => {
         </AnimateOnScroll>
 
         <AnimateOnScroll animation="scale-up" duration={1} delay={0.2}>
-          <div className="image-wrapper" style={{ marginTop: "2rem" }}>
+          <div
+            className="image-wrapper"
+            style={{ marginTop: "2rem" }}
+            id="office-365-logo"
+          >
             <Image
               src={office365}
               alt="Microsoft Office 365 logo with question marks"

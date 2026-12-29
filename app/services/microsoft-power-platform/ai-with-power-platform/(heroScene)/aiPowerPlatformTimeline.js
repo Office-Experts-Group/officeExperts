@@ -35,7 +35,7 @@ export const PROMPTS = [
   {
     tab: "Process an invoice",
     glyph: "flow",
-    head: "$18,742.50 to Priya",
+    head: "$18,742.50 to Dan",
     source: "Saved to Dataverse · approval sent",
   },
   {
@@ -116,7 +116,8 @@ export const snap = (x) => {
 };
 const TAU = Math.PI * 2;
 
-export const promptAt = (t) => Math.floor((((t % LOOP) + LOOP) % LOOP) / PROMPT_LEN);
+export const promptAt = (t) =>
+  Math.floor((((t % LOOP) + LOOP) % LOOP) / PROMPT_LEN);
 
 // ── Paths ───────────────────────────────────────────────────────────────────
 // A beam arcs from the agent up and over to a station's target point
@@ -161,7 +162,10 @@ export const cameraAt = (t, aspect, nudge = [0, 0], zoom = 0.9) => {
   const next = (i + 1) % 3;
   // Turn towards the next question's side over the last second
   const k = easeInOut(seg(u, PROMPT_LEN - 1.1, PROMPT_LEN + 0.0001));
-  const az = lerp(CAM[i].az, CAM[next].az, k) + 4 * Math.sin((TAU * time) / LOOP) + nudge[0];
+  const az =
+    lerp(CAM[i].az, CAM[next].az, k) +
+    4 * Math.sin((TAU * time) / LOOP) +
+    nudge[0];
   const el = lerp(CAM[i].el, CAM[next].el, k) + nudge[1];
 
   // Fit a sphere round the dome into the narrower field of view
@@ -195,8 +199,11 @@ export const sceneAt = (time) => {
   const think = bump(seg(u, THINK[0], THINK[1]));
   const core = {
     pulse: think,
-    glow: 0.35 + 0.65 * Math.max(think, bump(seg(u, ANSWER[0] - 0.4, ANSWER[0] + 0.8))),
-    spin: (TAU * t) / LOOP * 6 + 2.5 * TAU * smooth(seg(u, THINK[0], ANSWER[0])),
+    glow:
+      0.35 +
+      0.65 * Math.max(think, bump(seg(u, ANSWER[0] - 0.4, ANSWER[0] + 0.8))),
+    spin:
+      ((TAU * t) / LOOP) * 6 + 2.5 * TAU * smooth(seg(u, THINK[0], ANSWER[0])),
   };
 
   // Beams: draw on, carry data back to the agent, fade out
@@ -222,7 +229,10 @@ export const sceneAt = (time) => {
       c: [st.pos[0] * 0.45, 2.2, st.pos[2] * 0.45],
       b: [0, CORE.y, 0],
     };
-    mote = { p: bezier(curve, mu), a: bump(seg(u, ASK[0] - 0.1, ASK[1] + 0.1)) };
+    mote = {
+      p: bezier(curve, mu),
+      a: bump(seg(u, ASK[0] - 0.1, ASK[1] + 0.1)),
+    };
   }
 
   // Invoice (question 2): flies in through the dome, lands, then is read
@@ -255,13 +265,19 @@ export const sceneAt = (time) => {
     },
     bi: {
       heights: BI_IDLE.map((h, b) =>
-        lerp(h, BI_PEAK[b], i === 2 ? snap(seg(u, 3.0 + b * 0.12, 3.7 + b * 0.12)) * out : 0),
+        lerp(
+          h,
+          BI_PEAK[b],
+          i === 2 ? snap(seg(u, 3.0 + b * 0.12, 3.7 + b * 0.12)) * out : 0,
+        ),
       ),
       glow: i === 2 ? smooth(seg(u, 3.5, 3.9)) * out : 0,
     },
     automate: {
       // Idle lap plus two extra laps while the invoice runs (whole turns, so seamless)
-      angle: (TAU * t) / LOOP * 3 + (i === 1 ? 2 * TAU * easeInOut(seg(u, 2.2, 4.4)) : 0),
+      angle:
+        ((TAU * t) / LOOP) * 3 +
+        (i === 1 ? 2 * TAU * easeInOut(seg(u, 2.2, 4.4)) : 0),
       glow: i === 1 ? bump(seg(u, 2.0, 5.0)) : 0,
     },
     asker: { glow: i !== 1 ? bump(seg(u, 0, 1.4)) : 0 },
@@ -276,14 +292,35 @@ export const sceneAt = (time) => {
   if (i !== 1) active.add("asker");
   const inPlay = smooth(seg(u, 0.2, 0.8)) * out;
   const labels = {};
-  STATION_KEYS.forEach((k) => (labels[k] = active.has(k) ? lerp(0.55, 1, inPlay) : 0.55));
+  STATION_KEYS.forEach(
+    (k) => (labels[k] = active.has(k) ? lerp(0.55, 1, inPlay) : 0.55),
+  );
 
   // Answer card
-  const ca = smooth(seg(u, ANSWER[0], ANSWER[0] + 0.5)) * (1 - smooth(seg(u, ANSWER[1], ANSWER[1] + 0.5)));
-  const card = { i, a: ca, y: 2.35 + 0.18 * (1 - easeOut(seg(u, ANSWER[0], ANSWER[0] + 0.7))) };
+  const ca =
+    smooth(seg(u, ANSWER[0], ANSWER[0] + 0.5)) *
+    (1 - smooth(seg(u, ANSWER[1], ANSWER[1] + 0.5)));
+  const card = {
+    i,
+    a: ca,
+    y: 2.35 + 0.18 * (1 - easeOut(seg(u, ANSWER[0], ANSWER[0] + 0.7))),
+  };
 
   // The agent's own label steps aside while the answer card is up
   labels.core = 1 - card.a * 0.9;
 
-  return { t, prompt: i, local: u, bob, core, beams, mote, invoice, ripple, stations, labels, card };
+  return {
+    t,
+    prompt: i,
+    local: u,
+    bob,
+    core,
+    beams,
+    mote,
+    invoice,
+    ripple,
+    stations,
+    labels,
+    card,
+  };
 };

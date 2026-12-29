@@ -1,0 +1,382 @@
+// styles/emailTriageHeroMobile.module.scss
+// Phone version of the AI email triage hero (under 767 px), the desktopOnly
+// wrapper for the 3D scene and the phone caption rotation. CSS only: transform
+// and opacity are animated, all on one loop.
+//
+// Beats (30 s loop, a fifth each):
+//   0-20%    unread mail in the order it arrived
+//   20-40%   a light reads down the list and tags each email
+//   40-60%   the list reorders itself by priority
+//   60-80%   each subject gives way to what was done with it
+//   80-100%  holds, then shuffles back for the next day's mail
+
+@use "sass:list";
+@use "sass:map";
+@use "globals" as *;
+
+$loop: 30s;
+$row: 4.25rem; // one email plus its gap
+$tags: 24%, 27.5%, 31%, 34.5%; // when the reader reaches each row
+// arrives: position in the unread list. sorts: position by priority
+$emails: (
+  enquiry: (arrives: 0, sorts: 2, colour: $success),
+  later: (arrives: 1, sorts: 3, colour: $text-muted),
+  urgent: (arrives: 2, sorts: 0, colour: $error),
+  invoice: (arrives: 3, sorts: 1, colour: $accent-on-dark),
+);
+
+// Every animated element shares the loop. --still freezes it for reduced motion
+@mixin run($name) {
+  animation: $name $loop linear var(--still, 0s) infinite both;
+}
+
+// ── Switching between the 3D scene and this one ─────────────────────────────
+// display: contents keeps the 3D scene's pieces as grid items of the hero
+.desktopOnly {
+  display: contents;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.phone {
+  grid-area: stage;
+
+  @include tabletUp {
+    display: none;
+  }
+}
+
+// ── Inbox ───────────────────────────────────────────────────────────────────
+.scene {
+  margin-top: 1rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.75rem;
+}
+
+.inbox {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.status {
+  display: grid;
+  justify-items: end;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $accent-on-dark;
+
+  span {
+    grid-area: 1 / 1;
+  }
+}
+
+.unread {
+  @include run(unread);
+}
+
+.sorted {
+  @include run(sorted);
+}
+
+.list {
+  position: relative;
+  height: calc(#{$row} * 4);
+}
+
+.row {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: 0.2rem 0.5rem;
+  height: calc(#{$row} - 0.5rem);
+  padding: 0 0.9rem;
+  border-radius: 0.75rem;
+  background: $dark-surface;
+  border: 1px solid $white-12;
+}
+
+.from {
+  font-size: 0.8125rem;
+  color: $white-65;
+}
+
+.tag {
+  padding: 0.05rem 0.6rem;
+  border-radius: $radius-pill;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $dark-bg;
+}
+
+.line {
+  display: grid;
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+  font-weight: 700;
+
+  span {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+}
+
+.subject {
+  @include run(subject);
+}
+
+.action {
+  color: $accent-on-dark;
+  @include run(action);
+}
+
+.reader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(#{$row} - 0.5rem);
+  border-radius: 0.75rem;
+  background: linear-gradient(transparent, rgba($accent-on-dark, 0.28), transparent);
+  pointer-events: none;
+  @include run(reader);
+}
+
+// ── Each email: its place, its colour and its own keyframes ─────────────────
+@each $tone, $email in $emails {
+  $from: map.get($email, arrives);
+  $to: map.get($email, sorts);
+  $colour: map.get($email, colour);
+  $on: list.nth($tags, $from + 1);
+
+  .#{$tone} {
+    @include run(move-#{$tone});
+
+    .tag {
+      // White text on the darker red keeps it readable
+      @if $tone == urgent {
+        color: $white;
+      }
+
+      background: $colour;
+      @include run(tag-#{$tone});
+    }
+  }
+
+  @keyframes move-#{$tone} {
+    0%,
+    42% {
+      transform: translateY(calc(#{$row} * #{$from}));
+      animation-timing-function: ease-in-out;
+    }
+
+    50%,
+    92% {
+      transform: translateY(calc(#{$row} * #{$to}));
+      animation-timing-function: ease-in-out;
+    }
+
+    98%,
+    100% {
+      transform: translateY(calc(#{$row} * #{$from}));
+    }
+  }
+
+  @keyframes tag-#{$tone} {
+    0%,
+    #{$on} {
+      opacity: 0;
+      transform: scale(1.4);
+    }
+
+    #{$on + 2%},
+    92% {
+      opacity: 1;
+      transform: none;
+    }
+
+    95%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+// ── Shared keyframes ────────────────────────────────────────────────────────
+@keyframes reader {
+  0%,
+  21% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  23% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  36% {
+    opacity: 1;
+    transform: translateY(calc(#{$row} * 3));
+  }
+
+  39%,
+  100% {
+    opacity: 0;
+    transform: translateY(calc(#{$row} * 3));
+  }
+}
+
+@keyframes unread {
+  0%,
+  44%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+
+  47%,
+  93% {
+    opacity: 0;
+  }
+}
+
+@keyframes sorted {
+  0%,
+  46%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+
+  50%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes subject {
+  0%,
+  60%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+
+  62%,
+  92% {
+    opacity: 0;
+  }
+}
+
+@keyframes action {
+  0%,
+  61%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+
+  64%,
+  91% {
+    opacity: 1;
+  }
+}
+
+// ── Captions: rotate in step with the list on phones ────────────────────────
+@keyframes caption {
+  0% {
+    opacity: 0;
+    visibility: visible;
+  }
+
+  1.2%,
+  18.8% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  20%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.caption {
+  @include mobile {
+    // Caption --i takes its own fifth of the loop
+    animation: caption $loop linear calc((var(--i) / 5 - 1) * #{$loop} + var(--still, 0s)) infinite both;
+  }
+}
+
+// ── Pause without JavaScript (WCAG 2.2.2) ───────────────────────────────────
+// Sits at the right-hand end of the CTA row
+.toggle {
+  position: absolute;
+  z-index: 3;
+  right: 1.25rem;
+  bottom: 4rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $white-12;
+  cursor: pointer;
+
+  // Pause bars, or a play triangle once paused
+  &::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.8rem;
+    background: linear-gradient(90deg, $white 35%, transparent 35% 65%, $white 65%);
+  }
+
+  &:has(.pause:checked)::before {
+    background: $white;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  }
+
+  &:has(.pause:focus-visible) {
+    outline: 2px solid $white;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+.pause,
+.hidden {
+  @include visually-hidden;
+}
+
+section:has(.pause:checked) {
+  .scene *,
+  .caption {
+    animation-play-state: paused;
+  }
+}
+
+// ── Reduced motion: hold on the sorted list with its actions ────────────────
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .caption {
+    --still: calc(#{$loop} * -0.75);
+  }
+
+  .scene *,
+  .caption {
+    animation-play-state: paused;
+  }
+}
