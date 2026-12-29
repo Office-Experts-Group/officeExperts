@@ -55,10 +55,21 @@
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(90deg, rgba($dark-bg, 0.92) 0%, rgba($dark-bg, 0.6) 34%, transparent 52%);
+    background: linear-gradient(
+      90deg,
+      rgba($dark-bg, 0.92) 0%,
+      rgba($dark-bg, 0.6) 34%,
+      transparent 52%
+    );
   }
 
-  > * {
+  // The 3D scene's pieces sit inside .desktopOnly (display: contents), so they
+  // aren't direct children: name them here or the canvas paints over them
+  > *,
+  .stage,
+  .demoRow,
+  .steps,
+  .pause {
     position: relative;
     z-index: 2;
   }
@@ -75,7 +86,11 @@
       "actions";
 
     &::before {
-      background: linear-gradient(180deg, rgba($dark-bg, 0.85) 0%, transparent 22%);
+      background: linear-gradient(
+        180deg,
+        rgba($dark-bg, 0.85) 0%,
+        transparent 22%
+      );
     }
   }
 
@@ -182,7 +197,11 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse at 60% 45%, rgba($accent-on-dark, 0.1), transparent 62%),
+      radial-gradient(
+        ellipse at 60% 45%,
+        rgba($accent-on-dark, 0.1),
+        transparent 62%
+      ),
       linear-gradient($white-08 1px, transparent 1px) 0 0 / 48px 48px,
       linear-gradient(90deg, $white-08 1px, transparent 1px) 0 0 / 48px 48px;
     mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);

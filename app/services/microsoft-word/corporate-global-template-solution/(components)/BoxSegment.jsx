@@ -106,7 +106,7 @@ export default function BoxSegment() {
             </div>
             <div className={styles.contentBox}>
               <h2>
-                We'll Put You
+                We&apos;ll Put You
                 <br />
                 Back In Control!
               </h2>
@@ -159,7 +159,7 @@ export default function BoxSegment() {
             </div>
             <div className={styles.contentBox}>
               <h2>
-                We'll Put You
+                We&apos;ll Put You
                 <br />
                 Back In Control!
               </h2>

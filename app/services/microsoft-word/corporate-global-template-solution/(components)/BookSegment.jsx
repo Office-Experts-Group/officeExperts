@@ -31,11 +31,11 @@ const BookSegment = () => {
         <span className={styles.accent}>Template Services</span>
       </h2>
       <p>
-        With Office Experts, you're not just getting a template, you're getting
-        a long term solution for consistent branding, efficient workflows and
-        polished communication. Every document your team creates will be
-        consistently visually striking, professionally formatted and hassle
-        free.
+        With Office Experts, you&apos;re not just getting a template,
+        you&apos;re getting a long term solution for consistent branding,
+        efficient workflows and polished communication. Every document your team
+        creates will be consistently visually striking, professionally formatted
+        and hassle free.
       </p>
       <FlipBook
         images={[

@@ -20,10 +20,12 @@ const AppDevHero = () => {
     <section className={styles.hero}>
       <div className={styles.inner}>
         <div className={styles.content}>
-          <span className={styles.eyebrow}>Custom app development</span>
+          <span className={styles.eyebrow}>
+            Built for Australian businesses
+          </span>
           <h1 className={styles.heading}>
-            Stuck with a site, system or app that{" "}
-            <span className={styles.accent}>no longer fits?</span>
+            Custom app and{" "}
+            <span className={styles.accent}>software development</span>
           </h1>
           <p className={styles.text}>
             Most people come to us when something is already costing them time

@@ -18,8 +18,8 @@ const PageSegmentMain = () => {
           <div className={styles.content}>
             <p>Our Expertise</p>
             <h1>
-              Unlock the Power of
-              <span className={styles.accent}> Office 365</span>
+              Microsoft 365 and{" "}
+              <span className={styles.accent}> Office 365</span> consultants
             </h1>
             <p>
               Most businesses are using a fraction of what Office 365 can do.

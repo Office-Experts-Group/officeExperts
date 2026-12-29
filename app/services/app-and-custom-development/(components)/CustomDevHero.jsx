@@ -13,10 +13,10 @@ const CustomDevHero = () => (
   // data-beat="0" so the first caption shows before (or without) JavaScript
   <section className={styles.hero} data-beat="0">
     <div className={styles.intro}>
-      <p className={styles.eyebrow}>Custom app development</p>
+      <p className={styles.eyebrow}>Built for your business</p>
       <h1 className={styles.title}>
-        Stuck with a site, system or app that{" "}
-        <span className={styles.accent}>no longer fits?</span>
+        Custom app and{" "}
+        <span className={styles.accent}>software development</span>
       </h1>
       <p className={styles.lede}>
         We work out why it is under-performing, then build the fix: a new
@@ -34,7 +34,8 @@ const CustomDevHero = () => (
       <li className={styles.caption} data-i="1">
         We rebuild ageing tools as fast Next.js and React applications, with
         validated forms and automatic calculations, like this{" "}
-        <Link href="/case-studies/custom-quoting-tool">React quoting tool</Link>.
+        <Link href="/case-studies/custom-quoting-tool">React quoting tool</Link>
+        .
       </li>
       <li className={styles.caption} data-i="2">
         SQL Server, SharePoint, your CRM and AI agents are joined through{" "}
@@ -63,7 +64,13 @@ const CustomDevHero = () => (
       </a>
       <a href="#how-we-can-help" className={styles.link}>
         See how we can help
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 20 20"
+          fill="none"
+          aria-hidden="true"
+        >
           <path
             d="M4 10h12M12 5l5 5-5 5"
             stroke="currentColor"
